@@ -398,8 +398,8 @@
     "id": "grok-ledger",
     "tool": "grok-ledger/grok_ledger.py",
     "invoke": "grok_ledger.py record|report|brake",
-    "version": "1.0.0",
-    "content_hash": "7a03cc088b459a526e5757173990f85d47da19f6583dd603fed06b31f5b9f4ee",
+    "version": "1.0.1",
+    "content_hash": "9dd154ea52eac6d1c207a730dbb6cf14a7d986138a7f302f50f89e9222d0b1e4",
     "battery": "8/8",
     "battery_drafted_by": null,
     "promoted_at": "2026-11-29T11:30:51Z",
@@ -416,13 +416,13 @@
       "version": "1.0.0",
       "content_hash": "7a03cc088b459a526e5757173990f85d47da19f6583dd603fed06b31f5b9f4ee",
       "promoted_at": "2026-11-29T11:29:37Z",
-      "status": "active"
+      "status": "archived"
      },
      {
       "version": "1.0.1",
       "content_hash": "9dd154ea52eac6d1c207a730dbb6cf14a7d986138a7f302f50f89e9222d0b1e4",
       "promoted_at": "2026-11-29T11:30:51Z",
-      "status": "demoted"
+      "status": "active"
      }
     ],
     "history": [
@@ -441,12 +441,49 @@
       "from": "1.0.1",
       "to": "1.0.0",
       "ts": "2026-11-29T11:30:55Z"
+     },
+     {
+      "event": "reinstate",
+      "version": "1.0.1",
+      "ts": "2026-11-29T11:31:12Z"
      }
     ],
     "sync_status": {
      "phone": "fail: ore=shutil.ignore_patterns(\"__pycache__\", \"build\", \"factory-sync.zip\"))\n  File \"/usr/lib/python3.12/shutil.py\", line 598, in copytree\n    with os.scandir(src) as itr:\n         ^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/home/hatch/workspace/toolshop/agent-system-notes'\n"
     },
     "sync_pending": true
+   }
+  ],
+  "pipeline": [
+   {
+    "id": "promotion_pipeline",
+    "tool": "promotion-pipeline/pipeline.py",
+    "invoke": "pipeline.py sweep|run|demote|report|status",
+    "factors": [
+     "intake claim + journaled state machine",
+     "boot camp gates: manifest, fingerprint (hard block), secrets, launchers",
+     "automatic battery: author-supplied or checker-drafted, harness mutation differential",
+     "promotion: hash-pinned write-once versions, registry under lock, factory-sync pack, GitHub push queue",
+     "demotion: hash-verified restore of an archived version",
+     "usage accounting: wrapper draws + cadence-aware dead/stale flags"
+    ],
+    "verdict": false,
+    "battery": "6/6",
+    "destinations": [
+     "phone"
+    ]
+   },
+   {
+    "id": "usage_helper",
+    "tool": "promotion-pipeline/usage.py",
+    "invoke": "from usage import log_usage; log_usage(tool_id)",
+    "factors": [
+     "self-log for directly invoked tools; no-ops when the wrapper already logged (TOOLSHOP_LOGGED) or in tests (TOOLSHOP_NOLOG)"
+    ],
+    "verdict": false,
+    "destinations": [
+     "phone"
+    ]
    }
   ]
  },
