@@ -1,0 +1,29 @@
+name: batteries-nightly
+on:
+  schedule:
+    # 08:15 UTC = 02:15 CST / 03:15 CDT — overnight US Central, off the top of the hour.
+    - cron: "15 8 * * *"
+  workflow_dispatch:
+jobs:
+  batteries:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run batteries
+        run: bash run_batteries.sh
+      - name: Upload battery results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: battery-results-nightly
+          path: |
+            battery-results.log
+            batteries/*/battery/RESULTS.txt
+            batteries/*/RESULTS.txt
+          if-no-files-found: ignore
+          retention-days: 14
