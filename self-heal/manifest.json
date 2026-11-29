@@ -1,0 +1,20 @@
+{
+ "name": "self-heal",
+ "purpose": "Self-healing bindings for the keep-working loop: a decision table over connector-state flags (unlisted and rate-limit flags refused, self-guard, probe-confirmed real blocks burn no attempts), a flock-protected blocker ledger with an atomic attempt cap of 2 and escalation once per fingerprint, and last-known-good snapshot recovery that preserves attempt caps across ledger corruption and refuses all healing when the state is unrecoverable.",
+ "entry": "self_heal.py",
+ "invoke": "self_heal.py BLOCKED_FLAG BLOCKED_JOB CALLER_JOB",
+ "inputs": "blocked flag, blocked job, caller job, probe and fire callables; a blocker ledger path",
+ "outputs": "a SelfHealResult (heal, no_op, escalate, refuse, refuse_rate_limit, refuse_self, error) with attempt and escalation state",
+ "replaces": "Hand-written per-loop heal attempts whose in-memory caps a corrupt ledger or a second process could reset or overrun",
+ "evidence": [
+  "agent-system-notes/backlog/SELFHEAL-BINDINGS-DRAFT-REV3-2026-11-29.md",
+  "agent-system-notes/backlog/RESULTS-REV3-2026-11-29.md",
+  "agent-system-notes/backlog/CHECK-REV3-2026-11-29.md"
+ ],
+ "author_seat": "grok",
+ "cadence": "ad-hoc",
+ "destinations": [
+  "phone"
+ ],
+ "touches_launchers": false
+}
