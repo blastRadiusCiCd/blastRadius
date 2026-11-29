@@ -1,0 +1,20 @@
+{
+ "name": "ymfm-door-restore",
+ "purpose": "Classify the ymfm node door state from live probes (ping, SSH, service states, Ollama HTTP, heartbeat freshness with an operator-configured path and threshold), emit the human step only for the WSL-down class, perform the restart for the services-down class, and verify recovery before claiming it; no filesystem writes at import time.",
+ "entry": "door_restore.py",
+ "invoke": "door_restore.py",
+ "inputs": "probe results through the SSH door; optional configuration via DOOR_RESTORE_HEARTBEAT_PATH and DOOR_RESTORE_HEARTBEAT_MAX_AGE_S",
+ "outputs": "a classification (HEALTHY, TAILNET-DOWN, WSL-DOWN, SERVICES-DOWN, OLLAMA-APP-DOWN), actions taken, and a verified recovery claim or a failure exit",
+ "replaces": "Manual door diagnosis and restart improvisation each time the ymfm SSH door drops",
+ "evidence": [
+  "toolshop/door-restore/DRAFT-REV3-2026-11-29.md",
+  "toolshop/door-restore/RESULTS-REV3-2026-11-29.md",
+  "toolshop/door-restore/CHECK-REV3-2026-11-29.md"
+ ],
+ "author_seat": "grok",
+ "cadence": "ad-hoc",
+ "destinations": [
+  "phone"
+ ],
+ "touches_launchers": false
+}
