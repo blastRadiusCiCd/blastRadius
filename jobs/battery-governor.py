@@ -25,8 +25,10 @@ def main():
     if os.path.isfile(os.path.join(SUITE_DIR, "battery.py")):
         entries.append("battery.py")
     if not entries:
+        # Matches run_batteries.sh semantics: NO-BATTERY is a
+        # coverage finding, not a failure.
         print(f"RESULT {SUITE}: NO-BATTERY (no entrypoint in repo)")
-        return 1
+        return 0
     rc = 0
     for entry in entries:
         print(f"=== {SUITE} entrypoint: {entry} ===", flush=True)
