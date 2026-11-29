@@ -103,6 +103,7 @@ def cmd_report(a):
         agg = by_route[route]
         print(f"ROUTE {route} passes={agg['passes']} cost={agg['cost_usd']:.4f}")
     print(f"TOTAL passes={passes} cost={total:.4f}")
+    print(f"HEADROOM {cap() - total:.4f}")
     print(f"INFLECTION {inflection():.2f} CAP {cap():.2f}")
     mode = "STOP" if total >= cap() else ("TRICKLE" if total >= inflection()
                                            else "BURN")
