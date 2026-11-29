@@ -1,0 +1,60 @@
+name: job-runner
+
+on:
+  workflow_dispatch:
+    inputs:
+      job_id:
+        description: "Queue job id"
+        required: true
+        type: string
+      script:
+        description: "Payload script path in this repo (must be under jobs/)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  run-job:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate payload path
+        shell: bash
+        run: |
+          case "${{ inputs.script }}" in
+            jobs/*.py|jobs/*.sh) ;;
+            *) echo "refused: script must be a .py or .sh file under jobs/"; exit 1 ;;
+          esac
+          test -f "${{ inputs.script }}" || { echo "refused: script not in repo"; exit 1; }
+
+      - name: Run payload
+        shell: bash
+        run: |
+          mkdir -p results
+          {
+            echo "job_id=${{ inputs.job_id }}"
+            echo "script=${{ inputs.script }}"
+          } > results/job.txt
+          set +e
+          case "${{ inputs.script }}" in
+            *.py) python3 "${{ inputs.script }}" ;;
+            *.sh) bash "${{ inputs.script }}" ;;
+          esac > results/output.txt 2>&1
+          code=$?
+          set -e
+          echo "exit_code=$code" >> results/job.txt
+          cat results/output.txt
+          exit $code
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: job-${{ inputs.job_id }}
+          path: results/
+          retention-days: 30
