@@ -4,3 +4,14 @@ factory-sync Sync tool; a clean checkout has no live factory target and no crede
 imperatives-sync Sync tool; a clean checkout has no live imperatives target and no credentials.
 dispatcher Dispatch tool; CI has no ymfm SSH door and no access to Robb's machines.
 weights weights/weights.json is not pushed; the battery likely reads it and cannot pass on a clean checkout.
+agent-report Reads the live registers-state.json roster (runtime state, deliberately not pushed).
+agents-panel Battery exercises the live panel generator against phone-workspace paths and agent-system-notes data.
+assignment Reads the live ASSIGNMENT-BOARD.json from the phone workspace (agent-system-notes), not repo content.
+dashboard-keeper Its feed-tool check runs against real local feeds absent from a clean checkout.
+fingerprint-gate Needs the live precedent registry under agent-system-notes/fleet/registry (phone workspace, not toolshop).
+imperatives-panel Reads the live imperatives.json from the phone workspace (agent-system-notes), not repo content.
+mining-register Needs live register state created by init on Robb's machine; not repo content.
+packaging Verifies the transform against the real GAP-LOG.md and precedent registry (live files, deliberately not pushed).
+seat-poker Battery reads live config.json, which never crosses to the public repo.
+spine-ledger Reads live grok-reply records from the phone workspace (agent-system-notes), not repo content.
+watcher Requires the Muse platform binary /opt/hatch/bin/hatch_gws_cli, which is never repo content.
