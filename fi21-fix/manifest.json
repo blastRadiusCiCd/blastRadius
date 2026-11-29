@@ -1,0 +1,20 @@
+{
+ "name": "fi21-fix",
+ "purpose": "Corrected idle-watch helpers: ntfy topic loading with error handling, Drive folder listing through the drive-worker client with a tolerant parser (no banned CLI), and send_ntfy with shlex-quoted remote command construction, a 3-attempt ack discipline, and structured failure classes.",
+ "entry": "fi21_fix.py",
+ "invoke": "fi21_fix.py (library module: ntfy_topic, list_drive_folder, send_ntfy)",
+ "inputs": "a Drive folder id for listing; a title and body for notifications; the topic from the kick-watch ntfy config",
+ "outputs": "parsed (name, timestamp) items; a structured send result with status DELIVERED or RETRY plus a failure_class",
+ "replaces": "The defective idle-watch helpers whose unquoted ntfy interpolation and banned-CLI shell-out were defect FI-21",
+ "evidence": [
+  "agent-system-notes/spine/FI-21-DIAGNOSIS-REV2-2026-11-29.md",
+  "agent-system-notes/spine/RESULTS-REV2-2026-11-29.md",
+  "agent-system-notes/spine/CHECK-REV2-2026-11-29.md"
+ ],
+ "author_seat": "grok",
+ "cadence": "ad-hoc",
+ "destinations": [
+  "phone"
+ ],
+ "touches_launchers": false
+}
