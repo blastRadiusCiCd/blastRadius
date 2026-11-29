@@ -1,28 +1,26 @@
 name: batteries
-
 on:
   push:
   workflow_dispatch:
-
 jobs:
   batteries:
     runs-on: ubuntu-latest
     steps:
       - name: Check out
         uses: actions/checkout@v4
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
       - name: Run batteries
         run: bash run_batteries.sh
-
       - name: Upload battery results
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: battery-results
-          path: batteries/*/battery/RESULTS.txt
+          path: |
+            battery-results.log
+            batteries/*/battery/RESULTS.txt
+            batteries/*/RESULTS.txt
           if-no-files-found: ignore
