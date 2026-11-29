@@ -1,0 +1,20 @@
+{
+ "name": "package-verifier",
+ "purpose": "Verify a filed package's stated SHA-256 against its declared HASH-SCOPE: BODY scope uses the embedded STATED-HASH; WHOLE-FILE is accepted only with a sidecar hash; malformed scope/hash combinations are refused before any hash is computed, and scope confusion is diagnosed explicitly.",
+ "entry": "verify_package.py",
+ "invoke": "verify_package.py PACKAGE [--sidecar SIDECAR.json]",
+ "inputs": "a package text file; optional sidecar JSON carrying the whole-file sha256 under a named key",
+ "outputs": "a verdict (VERIFIED, mismatch, or MALFORMED) with DIAGNOSTIC and PROBABLE-CAUSE lines; exit 0 verified, 2 mismatch, 4 malformed",
+ "replaces": "Manual hash-scope eyeballing of filed packages after a scope-confusion incident made one package's stated hash unverifiable",
+ "evidence": [
+  "toolshop/packaging/PKG-VERIFIER-DRAFT-REV3-2026-11-29.md",
+  "toolshop/packaging/RESULTS-REV3-2026-11-29.md",
+  "toolshop/packaging/CHECK-REV3-2026-11-29.md"
+ ],
+ "author_seat": "grok",
+ "cadence": "ad-hoc",
+ "destinations": [
+  "phone"
+ ],
+ "touches_launchers": false
+}
