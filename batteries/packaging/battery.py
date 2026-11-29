@@ -27,6 +27,8 @@ def _load(name, path):
 
 
 F = _load("fingerprint_scan", os.path.join(TS, "fingerprint-gate", "fingerprint_scan.py"))
+PRECEDENT = F.load_precedent(F.default_precedent_path())
+CITE_CACHE = {}
 
 P1 = "Pho" + "enix"
 P2 = "Gr" + "ok"
@@ -94,7 +96,7 @@ tmp = tempfile.mkdtemp()
 out_text = S.sanitize(FIXTURE)
 out_path = os.path.join(tmp, "fixture-clean.md")
 open(out_path, "w", encoding="utf-8").write(out_text)
-hard, _exc = F.scan(out_path)
+res = F.scan(out_path, PRECEDENT, CITE_CACHE); hard = res["hard"]
 check("fixture sanitizes to zero HARD fingerprint hits", hard == [])
 check("fixture entry count preserved (4)", entries(FIXTURE) == entries(out_text) == 4)
 check("fixture dates, ids and scores preserved",
@@ -116,7 +118,7 @@ real_src = open(os.path.join(TS, "GAP-LOG.md"), encoding="utf-8").read()
 real_out = S.sanitize(real_src)
 real_path = os.path.join(tmp, "gap-log-clean.md")
 open(real_path, "w", encoding="utf-8").write(real_out)
-real_hard, _e = F.scan(real_path)
+res = F.scan(real_path, PRECEDENT, CITE_CACHE); real_hard = res["hard"]
 check("the real GAP-LOG sanitizes to zero HARD hits, entries preserved",
       real_hard == [] and entries(real_src) == entries(real_out))
 
@@ -140,7 +142,7 @@ r = subprocess.run([sys.executable, os.path.join(HERE, "pipeline_gate.py"),
                     "--sanitize", fx], capture_output=True, text=True)
 gate_hard = None
 if os.path.isfile(fx + ".sanitized"):
-    gate_hard, _e = F.scan(fx + ".sanitized")
+    res = F.scan(fx + ".sanitized", PRECEDENT, CITE_CACHE); gate_hard = res["hard"]
 check("pipeline_gate --sanitize runs the transform and the result scans clean",
       r.returncode == 0 and gate_hard == [])
 
