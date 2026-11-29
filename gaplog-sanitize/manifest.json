@@ -1,0 +1,20 @@
+{
+ "name": "gaplog-sanitize",
+ "purpose": "Packager-side sanitize transform for prose logs in factory-sync bundles: replaces scanner-flagged spans using a human-authored replacement table keyed by (file, line, SHA-256 of the original line), collects every replacement against the original content so multiple hits on one line work, then re-scans and reports verified_clean only when no HARD hits remain in prose files.",
+ "entry": "sanitize_prose.py",
+ "invoke": "sanitize_prose.py (library module: apply_sanitize_transform)",
+ "inputs": "a staged bundle tree path and a scanner callable returning hit records",
+ "outputs": "a transform record: files changed, original line hashes, result hashes, verified_clean flag",
+ "replaces": "Hand-sanitizing bundle-bound prose logs line by line before factory-sync drops",
+ "evidence": [
+  "toolshop/factory-sync/GAPLOG-SANITIZE-DRAFT-REV2-2026-11-29.md",
+  "toolshop/factory-sync/RESULTS-REV2-2026-11-29.md",
+  "toolshop/factory-sync/CHECK-REV2-2026-11-29.md"
+ ],
+ "author_seat": "grok",
+ "cadence": "ad-hoc",
+ "destinations": [
+  "phone"
+ ],
+ "touches_launchers": false
+}
