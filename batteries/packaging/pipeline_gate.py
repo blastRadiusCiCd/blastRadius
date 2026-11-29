@@ -94,6 +94,8 @@ def sanitize_mode(paths):
         os.path.join(here, "..", "fingerprint-gate")))
     import sanitize_gap_log as S
     import fingerprint_scan as F
+    precedent = F.load_precedent(F.default_precedent_path())
+    cite_cache = {}
     bad = 0
     for path in paths:
         with open(path, encoding="utf-8") as f:
@@ -101,7 +103,7 @@ def sanitize_mode(paths):
         outpath = path + ".sanitized"
         with open(outpath, "w", encoding="utf-8") as f:
             f.write(result)
-        hard, _exc = F.scan(outpath)
+        hard = F.scan(outpath, precedent, cite_cache)["hard"]
         if hard:
             bad = 1
             print(f"FAIL {outpath}: {len(hard)} fingerprint hit(s) remain after sanitize")
