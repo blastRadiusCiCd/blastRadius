@@ -1,0 +1,6 @@
+# tool reason — one suite per line. '#' comments ignored by run_batteries.sh.
+cloudflare-worker Node battery.mjs; runner discovers Python entrypoints only and the job installs no Node toolchain.
+factory-sync Sync tool; a clean checkout has no live factory target and no credentials.
+imperatives-sync Sync tool; a clean checkout has no live imperatives target and no credentials.
+dispatcher Dispatch tool; CI has no ymfm SSH door and no access to Robb's machines.
+weights weights/weights.json is not pushed; the battery likely reads it and cannot pass on a clean checkout.
