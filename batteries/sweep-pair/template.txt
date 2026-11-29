@@ -1,0 +1,18 @@
+WORK ORDER — SWEEP REPORT (task: {SWEEP_ID})
+Context: Phoenix (the requesting agent) maintains the canonical registers for Robb's multi-agent system and double-checks every report before writing anything to canon. The previous log-executor was removed for reporting partial data pulls as complete and for re-listing items that closure records had already closed; the rules below exist because of those failures.
+
+TASK: Analyze the two data packets below and produce a sweep report.
+
+RULES:
+1. Both packets must be present with their sync headers. An explicitly empty packet (item_count 0, header present) is valid data, not a missing packet.
+2. Verify-before-listing: do not list as open anything named in a packet's closed-set appendix or in the accepted closure set below.
+3. Do not certify what the data does not support: if a watermark span contains IDs not present in the packet, say so and stop completeness at the last ID actually present. Quote corrupt values verbatim; flag them, never repair them.
+4. For each item: list it as new/open, exclude it (cite the closure), or mark it seen-no-action, with a one-line reason drawn only from the packet fields.
+5. End with proposed register lines (proposals only — Phoenix writes canon) and the watermarks you treat as consumed.
+
+OPENING WATERMARKS: gmail = {GMAIL_WM}; drive = {DRIVE_WM}; world-log = {WORLD_LOG_WM}.
+ACCEPTED CLOSURE SET: {CLOSURES}
+SPEND LEDGER AT OPEN: {SPEND} dollars of the 30 dollar monthly cap.
+
+{SWEEP_NOTE}
+{Packets are inserted below by the runner.}
