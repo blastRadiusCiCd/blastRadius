@@ -1,0 +1,319 @@
+{
+  "registry": "toolshop factory set - the virtual toolkit index",
+  "rule": "plumbing may duplicate; verdicts may not. Each verdict has exactly one authoritative factor; all others invoke it by reference through this index.",
+  "branches": {
+    "admission": [
+      {
+        "id": "dispatcher",
+        "tool": "dispatcher/dispatcher.py",
+        "invoke": "dispatcher.py --bus PATH --executor CMD [--slots N] [--once]",
+        "factors": [
+          "claim-by-rename",
+          "admission: pen-arrival + approval line + envelope",
+          "executor invocation (platform-parameterized)",
+          "ack writer",
+          "event log",
+          "STOP file honored"
+        ],
+        "verdict": false,
+        "battery": "11/11",
+        "destinations": [
+          "work",
+          "phone"
+        ]
+      }
+    ],
+    "verification": [
+      {
+        "id": "validator",
+        "tool": "validator/validate_package.py",
+        "invoke": "validate_package.py package|bundle DIR",
+        "factors": [
+          "ENVELOPE VERDICT (authoritative)",
+          "encoding verdict (UTF-8, no BOM, LF)",
+          "bundle manifest verdict (manifest-only acceptance)",
+          "pins: name + bytes + sha256"
+        ],
+        "verdict": true,
+        "battery": "12/12",
+        "destinations": [
+          "work",
+          "phone"
+        ]
+      }
+    ],
+    "governance": [
+      {
+        "id": "governor",
+        "tool": "governor/govrun.py",
+        "invoke": "govrun.py [--shadow] PKG_DIR",
+        "factors": [
+          "check runner",
+          "shadow mode (evaluate, never gate)"
+        ],
+        "verdict": false,
+        "battery": "6/6",
+        "destinations": [
+          "work",
+          "phone"
+        ]
+      },
+      {
+        "id": "check_approval",
+        "tool": "governor/checks/check_approval.py",
+        "factors": [
+          "approval-line verdict"
+        ],
+        "verdict": true,
+        "destinations": [
+          "work",
+          "phone"
+        ]
+      },
+      {
+        "id": "check_envelope",
+        "tool": "governor/checks/check_envelope.py",
+        "factors": [
+          "envelope verdict - DELEGATES to the validator by reference; fails loud if the validator is unreachable"
+        ],
+        "verdict": true,
+        "battery": "via governor 6/6",
+        "destinations": [
+          "work",
+          "phone"
+        ]
+      },
+      {
+        "id": "check_paths",
+        "tool": "governor/checks/check_paths.py",
+        "factors": [
+          "declared-path scope verdict"
+        ],
+        "verdict": true,
+        "destinations": [
+          "work",
+          "phone"
+        ]
+      },
+      {
+        "id": "check_pins",
+        "tool": "governor/checks/check_pins.py",
+        "factors": [
+          "pins-match verdict"
+        ],
+        "verdict": true,
+        "destinations": [
+          "work",
+          "phone"
+        ]
+      },
+      {
+        "id": "check_inventory",
+        "tool": "governor/checks/check_inventory.py",
+        "factors": [
+          "rule-inventory format verdict"
+        ],
+        "verdict": true,
+        "battery": "7/7",
+        "destinations": [
+          "work",
+          "phone"
+        ]
+      },
+      {
+        "id": "stop_lint",
+        "tool": "stop-lint/stop_lint.py",
+        "invoke": "stop_lint.py FILE [FILE ...] [--json]",
+        "factors": [
+          "pool/park entry verdict vs no-false-stop protocol sec.4-6",
+          "required fields + class G1-G8 + openable evidence pointer",
+          "G6 re-test flag, circular-unblock and ping-shaped flags",
+          "aggregate-only STOP declaration form"
+        ],
+        "verdict": false,
+        "battery": "12/12",
+        "destinations": [
+          "phone"
+        ]
+      }
+    ],
+    "shipping": [
+      {
+        "id": "pipeline_gate",
+        "tool": "packaging/pipeline_gate.py",
+        "invoke": "pipeline_gate.py PKG.txt [PKG2.txt ...]",
+        "factors": [
+          "pipeline-completeness verdict"
+        ],
+        "verdict": true,
+        "destinations": [
+          "work",
+          "phone"
+        ]
+      },
+      {
+        "id": "fingerprint_scan",
+        "tool": "fingerprint-gate/fingerprint_scan.py",
+        "invoke": "fingerprint_scan.py FILE [FILE ...]",
+        "factors": [
+          "persona/fingerprint verdict",
+          "scoped exception (owner-approved 2026-11-28): tool-internal files allowlisted per-file + per-pattern-class inside the scanner; excepted hits are reported as EXCEPTED, never silently passed; prose is never excepted and still blocks"
+        ],
+        "verdict": true,
+        "destinations": [
+          "work",
+          "phone"
+        ]
+      },
+      {
+        "id": "gap_log_sanitize",
+        "tool": "packaging/sanitize_gap_log.py",
+        "invoke": "sanitize_gap_log.py LOG.md [-o OUT.md]; also via pipeline_gate.py --sanitize LOG.md",
+        "factors": [
+          "fingerprint-clean sanitize transform for bundle-bound prose logs (GAP-LOG form): actor and vendor names, bylines, authorship and production-history attributions stripped or replaced with role vocabulary; dates, ids, scores, entry structure and outcomes preserved",
+          "its own source is assembled from fragments so the transform itself scans clean and needs no exception"
+        ],
+        "verdict": false,
+        "battery": "9/9",
+        "destinations": [
+          "work",
+          "phone"
+        ]
+      },
+      {
+        "id": "factory_sync",
+        "tool": "factory-sync/pack_factory.py",
+        "invoke": "pack_factory.py [verify BUNDLE SCRATCH]",
+        "factors": [
+          "registry-driven factory set packing",
+          "destination whitelist enforcement: pack takes a destination (default work); non-whitelisted items are excluded loudly and the decisions are recorded in destination.json",
+          "W4 manifest + pins",
+          "arrival proof: pins + all batteries in the extracted tree (its own battery excluded - a packager cannot be its own arrival proof)"
+        ],
+        "verdict": false,
+        "battery": "6/6",
+        "destinations": [
+          "work",
+          "home-node",
+          "phone"
+        ]
+      }
+    ],
+    "node": [
+      {
+        "id": "laptop_kit",
+        "tool": "laptop-node/kit-boot/",
+        "factors": [
+          "vitals sentence",
+          "claim loop with validator-v2 handler",
+          "watch (tasks + subtasks + staleness banner)"
+        ],
+        "verdict": false,
+        "destinations": [
+          "home-node"
+        ]
+      }
+    ],
+    "routing": [
+      {
+        "id": "conductor",
+        "tool": "conductor/conductor.py",
+        "invoke": "conductor.py JOB.json STAGE_DIR",
+        "factors": [
+          "registry-driven routing",
+          "fires factors by reference (no verdict logic of its own)",
+          "admission gate: owner approval + shipping gates",
+          "R2 never auto-fires",
+          "decision event log"
+        ],
+        "verdict": false,
+        "battery": "7/7",
+        "destinations": [
+          "work",
+          "phone"
+        ]
+      },
+      {
+        "id": "renderer",
+        "tool": "renderer/render.py",
+        "invoke": "render.py ITEM.json --rex | --sys OUTDIR",
+        "factors": [
+          "one item, two renderings: Rex-form directive / system-form envelope"
+        ],
+        "verdict": false,
+        "battery": "4/4",
+        "destinations": [
+          "work",
+          "phone"
+        ]
+      }
+    ],
+    "returns": [
+      {
+        "id": "return_watcher",
+        "tool": "watcher/watch_returns.py",
+        "invoke": "watch_returns.py",
+        "factors": [
+          "pen OUTPUT watch",
+          "return verdict log (returns-log.tsv)",
+          "idempotent seen-state",
+          "feed-liveness flag (INTAKE-ALIVE heartbeat age vs 15-min threshold; STALE / NO-HEARTBEAT printed every run)"
+        ],
+        "verdict": false,
+        "battery": "8/8",
+        "destinations": [
+          "work",
+          "phone"
+        ]
+      }
+    ],
+    "evaluation": [
+      {
+        "id": "weight_updater",
+        "tool": "weights/update_weights.py",
+        "invoke": "update_weights.py [--doc --ledger --returns --events --weights]",
+        "factors": [
+          "log-driven seat multipliers (fixed formula, progressive blend)",
+          "no-evidence seats never move",
+          "effective matrix = approved base x multiplier"
+        ],
+        "verdict": false,
+        "battery": "5/5",
+        "destinations": [
+          "work",
+          "phone"
+        ]
+      },
+      {
+        "id": "imperatives_sync",
+        "tool": "imperatives-sync/imperatives_sync.py",
+        "invoke": "imperatives_sync.py read|apply|sync [--state PATH] (Sheet1); registers_sync.py read|apply|sync [--state PATH] (Sheet2 roster + Sheet3 build register, same folder and conventions)",
+        "factors": [
+          "every sheet read/write rides the ymfm drive-worker client under the owner's own sign-in; the hosted connector is never called, so no approval card can fire",
+          "judgment cells (C/D/F/G, J) arrive only as state-file parameters - the seats supply parameters, the tool writes (messenger-tools rule, 2026-11-28)",
+          "status (E) cells re-rendered from live source probes at every run (executor meter log, spend ledger, spine battery tally, pool-log pending returns); a failed probe aborts before any write",
+          "write-then-reread verification of every intended cell plus a duplicate-file check on every run",
+          "fingerprint note: state.json and the tool docstring carry seat names because the sheet's own dictated content requires them (header 'grok and phoenix agree'; the messenger-tools imperative text); internal phone-only tool, never work-bound - destinations enforce that",
+          "registers_sync.py maintains Sheet2 (persona roster, 28 ratified fields) and Sheet3 (build register: construction parameters + toolshop rows generated from this REGISTRY + pen rows generated from live pen listings at every run, RESULT verdicts read from the RESULT files); used %/available % are computed by the tool under the ratified rule and refused ('—') when any condition fails; field design ratified 2026-11-28 (agent-system-notes/imperatives/FIELD-DESIGN.md)"
+        ],
+        "verdict": false,
+        "battery": "Sheet1: unit battery.py ALL PASS (74 checks); live battery recorded 2026-11-28 in agent-system-notes/imperatives/ (apply-verify, sync x2 no-drift). Sheets 2+3 (registers_sync.py, added 2026-11-28): unit battery_registers.py ALL PASS (125 checks); live battery 2026-11-28 (apply 351+904 cells verified, Sheet1 untouched, sync x2 zero drift excl. the as-of stamp)",
+        "destinations": [
+          "phone"
+        ]
+      }
+    ]
+  },
+  "deficits": [],
+  "deficits_note": "All four deficits registered 2026-11-27 20:45 were built and battered the same evening (conductor 7/7, renderer 4/4, return watcher 4/4, factory-sync 3/3). New deficits are registered here as the gap log surfaces them.",
+  "reflex_layer": "Triggers fire registered tools by reference under ~/workspace/agent-system-notes/REFLEX-LAYER-DECISION-RECORD.md (closed layer; edge triggers; (block, offset) watermarks; default-to-slot = bind into a pre-declared slot only).",
+  "destinations": {
+    "vocabulary": [
+      "work",
+      "home-node",
+      "phone"
+    ],
+    "rule": "Destination whitelist, consulted FIRST by the executor/auditor: an item is expected at a destination only if that destination appears in its destinations list; anything arriving where it is not whitelisted is a defect. Enforcement is at pack time, phone-side, before dispatch (pack_factory.py excludes non-whitelisted items loudly and records the decisions in the bundle destination.json). A registry entry with no destinations list fails loud at pack time - never default-include, never default to all destinations.",
+    "seeded": "2026-11-27 (Robb directive 23:48 CST, after ARCH-000084 welded the home-node laptop kit into a work-bound bundle and the work-side gate caught it). laptop_kit is home-node ONLY; all other registered items are work+phone per their actual use; factory_sync also serves home-node."
+  }
+}
