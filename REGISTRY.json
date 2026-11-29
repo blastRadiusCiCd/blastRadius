@@ -402,7 +402,7 @@
     "content_hash": "7a03cc088b459a526e5757173990f85d47da19f6583dd603fed06b31f5b9f4ee",
     "battery": "8/8",
     "battery_drafted_by": null,
-    "promoted_at": "2026-11-29T11:29:37Z",
+    "promoted_at": "2026-11-29T11:30:51Z",
     "author_seat": "phoenix",
     "replaces": "Manual month-to-date spend estimation assembled from scattered per-route call logs before every burn decision, and per-route-only cap bookkeeping that left direct fires with no shared counter and no mechanism that could stop a runaway route at the cap.",
     "cadence": "ad-hoc",
@@ -417,6 +417,12 @@
       "content_hash": "7a03cc088b459a526e5757173990f85d47da19f6583dd603fed06b31f5b9f4ee",
       "promoted_at": "2026-11-29T11:29:37Z",
       "status": "active"
+     },
+     {
+      "version": "1.0.1",
+      "content_hash": "9dd154ea52eac6d1c207a730dbb6cf14a7d986138a7f302f50f89e9222d0b1e4",
+      "promoted_at": "2026-11-29T11:30:51Z",
+      "status": "demoted"
      }
     ],
     "history": [
@@ -424,6 +430,17 @@
       "event": "promote",
       "version": "1.0.0",
       "ts": "2026-11-29T11:29:37Z"
+     },
+     {
+      "event": "promote",
+      "version": "1.0.1",
+      "ts": "2026-11-29T11:30:51Z"
+     },
+     {
+      "event": "demote",
+      "from": "1.0.1",
+      "to": "1.0.0",
+      "ts": "2026-11-29T11:30:55Z"
      }
     ],
     "sync_status": {
