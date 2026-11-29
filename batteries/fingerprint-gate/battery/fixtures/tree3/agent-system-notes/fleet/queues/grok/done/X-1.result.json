@@ -1,0 +1,8 @@
+{
+  "item_id": "X-1",
+  "actor": "grok",
+  "ts": "t",
+  "attempt": 1,
+  "output": "the seat was idle while work waited",
+  "operator_note": "move the seat plan forward"
+}
