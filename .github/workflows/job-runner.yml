@@ -11,6 +11,10 @@ on:
         description: "Payload script path in this repo (must be under jobs/)"
         required: true
         type: string
+  push:
+    branches: [main]
+    paths:
+      - "dispatch/*.json"
 
 permissions:
   contents: read
@@ -22,28 +26,49 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Resolve job spec
+        id: spec
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "job_id=${{ inputs.job_id }}" >> "$GITHUB_OUTPUT"
+            echo "script=${{ inputs.script }}" >> "$GITHUB_OUTPUT"
+          else
+            spec_file="$(git diff --name-only HEAD~1 HEAD -- 'dispatch/*.json' | head -n 1)"
+            test -n "$spec_file" || { echo "no dispatch file in push"; exit 1; }
+            python3 - "$spec_file" >> "$GITHUB_OUTPUT" << 'EOF'
+          import json, sys
+          with open(sys.argv[1], encoding="utf-8") as f:
+              spec = json.load(f)
+          print(f"job_id={spec['job_id']}")
+          print(f"script={spec['script']}")
+          EOF
+          fi
 
       - name: Validate payload path
         shell: bash
         run: |
-          case "${{ inputs.script }}" in
+          case "${{ steps.spec.outputs.script }}" in
             jobs/*.py|jobs/*.sh) ;;
             *) echo "refused: script must be a .py or .sh file under jobs/"; exit 1 ;;
           esac
-          test -f "${{ inputs.script }}" || { echo "refused: script not in repo"; exit 1; }
+          test -f "${{ steps.spec.outputs.script }}" || { echo "refused: script not in repo"; exit 1; }
 
       - name: Run payload
         shell: bash
         run: |
           mkdir -p results
           {
-            echo "job_id=${{ inputs.job_id }}"
-            echo "script=${{ inputs.script }}"
+            echo "job_id=${{ steps.spec.outputs.job_id }}"
+            echo "script=${{ steps.spec.outputs.script }}"
           } > results/job.txt
           set +e
-          case "${{ inputs.script }}" in
-            *.py) python3 "${{ inputs.script }}" ;;
-            *.sh) bash "${{ inputs.script }}" ;;
+          case "${{ steps.spec.outputs.script }}" in
+            *.py) python3 "${{ steps.spec.outputs.script }}" ;;
+            *.sh) bash "${{ steps.spec.outputs.script }}" ;;
           esac > results/output.txt 2>&1
           code=$?
           set -e
@@ -55,6 +80,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: job-${{ inputs.job_id }}
+          name: job-${{ steps.spec.outputs.job_id }}
           path: results/
           retention-days: 30
