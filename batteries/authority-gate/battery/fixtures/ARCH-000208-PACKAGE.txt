@@ -1,0 +1,5 @@
+PACKAGE_ID: ARCH-000208
+ACTION_CLASS: QUEUE_STATUS
+OUTSIDE_EVIDENCE: SR SR-queue@1
+
+Report the current queue status.

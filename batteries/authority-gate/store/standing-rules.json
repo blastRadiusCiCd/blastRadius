@@ -1,0 +1,32 @@
+{
+  "classes": [
+    "QUEUE_STATUS",
+    "EXECUTE"
+  ],
+  "rules": [
+    {
+      "classes": [
+        "QUEUE_STATUS"
+      ],
+      "content_hash": "6cd4174c5835d39f16ce94efb9e29800a437d2c682148139a4643ad687cc41c1",
+      "effective_from": "2026-01-01T00:00:00Z",
+      "effective_to": null,
+      "rev": 1,
+      "ruleid": "queue",
+      "status": "superseded",
+      "superseded_by": 2
+    },
+    {
+      "classes": [
+        "QUEUE_STATUS"
+      ],
+      "content_hash": "f8b4efbb44bd85203a7cf11fb9f818b8ae17003370b1b3abe546014838978181",
+      "effective_from": "2026-01-01T00:00:00Z",
+      "effective_to": null,
+      "rev": 2,
+      "ruleid": "queue",
+      "status": "active",
+      "superseded_by": null
+    }
+  ]
+}

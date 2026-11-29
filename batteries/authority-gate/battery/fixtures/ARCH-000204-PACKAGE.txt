@@ -1,0 +1,6 @@
+PACKAGE_ID: ARCH-000204
+ACTION_CLASS: QUEUE_STATUS
+
+Report the current queue status.
+
+APPROVED: ROBERT
