@@ -1,0 +1,111 @@
+{
+ "stamp": {
+  "rule_set": "RULESET:00000001",
+  "version": 1,
+  "pin": "RULESET:00000001@1:e3fd9332e2bf9ada",
+  "index_hash": "e3fd9332e2bf9ada",
+  "index_slot": "IDX:0000001D",
+  "compiled_at": "2026-12-03T07:23:15Z",
+  "compiled_from": "indexes/incoming/aql_params.json (classifier section) citing indexes/system/param-index.acl"
+ },
+ "rules": [
+  {
+   "rule_id": "R-001",
+   "class": "BAD_INPUT",
+   "sub_cause": null,
+   "condition": "refusal_line_present_and_no_permission_evidence",
+   "cites_episode": "standing rule 2026-11-20 + taxonomy fixture bad-input"
+  },
+  {
+   "rule_id": "R-002",
+   "class": "OPERATIONAL",
+   "sub_cause": "permissions",
+   "condition": "permission_error_evidence",
+   "cites_episode": "BRK-20261203-005655 dispatcher break"
+  },
+  {
+   "rule_id": "R-003",
+   "class": "OPERATIONAL",
+   "sub_cause": "stale_lock",
+   "condition": "lock_staleness_test_passes",
+   "cites_episode": "charter v1 decision tree"
+  },
+  {
+   "rule_id": "R-004",
+   "class": "OPERATIONAL",
+   "sub_cause": "job_failure",
+   "condition": "job_failed_deterministic_inputs_unchanged",
+   "cites_episode": "charter v1 decision tree"
+  },
+  {
+   "rule_id": "R-005",
+   "class": "OPERATIONAL",
+   "sub_cause": "log_runaway",
+   "condition": "log_size_over_threshold",
+   "cites_episode": "charter v1 decision tree"
+  },
+  {
+   "rule_id": "R-006",
+   "class": "OPERATIONAL",
+   "sub_cause": "missing_file",
+   "condition": "missing_file_named_in_evidence",
+   "cites_episode": "taxonomy 2026-12-03 01:10"
+  },
+  {
+   "rule_id": "R-007",
+   "class": "OPERATIONAL",
+   "sub_cause": "full_disk",
+   "condition": "disk_pct_gte_90",
+   "cites_episode": "taxonomy 2026-12-03 01:10"
+  },
+  {
+   "rule_id": "R-008",
+   "class": "ENVIRONMENT_CHANGED",
+   "sub_cause": "permissions",
+   "condition": "fingerprint_env_diff_with_modes_or_permission_evidence",
+   "cites_episode": "BRK-20261203-005655 dispatcher break (canonical)"
+  },
+  {
+   "rule_id": "R-009",
+   "class": "ENVIRONMENT_CHANGED",
+   "sub_cause": null,
+   "condition": "fingerprint_env_diff_non_modes",
+   "cites_episode": "ruling 2026-12-03 01:18"
+  },
+  {
+   "rule_id": "R-010",
+   "class": "MISSING_CAPABILITY",
+   "sub_cause": null,
+   "condition": "not_implemented_or_unsupported_evidence",
+   "cites_episode": "taxonomy 2026-12-03 01:10"
+  },
+  {
+   "rule_id": "R-011",
+   "class": "EXTERNAL",
+   "sub_cause": null,
+   "condition": "dependency_confirmed_down",
+   "cites_episode": "taxonomy 2026-12-03 01:10"
+  },
+  {
+   "rule_id": "R-012",
+   "class": "CODE_BUG",
+   "sub_cause": null,
+   "condition": "traceback_into_own_code_on_valid_input_env_ok",
+   "cites_episode": "taxonomy 2026-12-03 01:10 (positive diagnosis only)"
+  },
+  {
+   "rule_id": "R-013",
+   "class": "OPERATIONAL",
+   "sub_cause": "service_down",
+   "condition": "unit_down_and_no_substantive_match",
+   "cites_episode": "charter v1 (diagnosis of exclusion, operational only)"
+  },
+  {
+   "rule_id": "R-014",
+   "class": "NO_FAULT",
+   "sub_cause": null,
+   "condition": "subject_healthy_and_no_substantive_match",
+   "cites_episode": "ruling 2026-12-03 01:19 (break report itself was wrong)"
+  }
+ ]
+}
