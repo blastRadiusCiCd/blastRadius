@@ -1,0 +1,16 @@
+{
+ "author_seat": "robert",
+ "cadence": "ad-hoc",
+ "destinations": [
+  "home-node"
+ ],
+ "entry": "classifier.py",
+ "inputs": "one JSON payload on stdin: {manifest (break manifest), journalist (evidence bundle fetched via the Journalist, incl. probes)}",
+ "invoke": "classifier.py --stdin",
+ "name": "break-classifier",
+ "no_window_verification": null,
+ "outputs": "one diagnosis record JSON on stdout: {classification, sub_cause, deciding_evidence, rule_ids, conflicts, rules_version}",
+ "purpose": "Deterministic break diagnosis: classifies a break manifest + promotion fingerprint + Journalist evidence into exactly one cause class (OPERATIONAL sub-classes, ENVIRONMENT CHANGED, BAD INPUT, MISSING CAPABILITY, EXTERNAL, CODE BUG, NO FAULT, UNKNOWN) with the deciding evidence cited. No model calls; rules are versioned data (rules.json) inside the tool folder.",
+ "replaces": "Human/agent judgment on routine break diagnosis - only UNKNOWN and CODE BUG repair-vs-replace proposals reach the evaluator agent.",
+ "touches_launchers": false
+}
