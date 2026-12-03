@@ -99,6 +99,60 @@ def main():
     case("in-place-edit-refused", r.get("outcome") == "REFUSED"
          and acl_text(root) == before, str(r))
 
+    # -- serving-flag invariant + demotion (steer 2026-12-03 01:28) --
+    r = run(root, {**base, "action": "demote", "demote_version": 2,
+                   "restore_version": 1})
+    aql_now = json.load(open(os.path.join(
+        root, "incoming", "aql_params.json")))
+    case("demote-restores-v1", r.get("outcome") == "WRITTEN"
+         and r.get("version") == 1
+         and aql_now["classifier"]["version"] == 1
+         and "restore v1" in acl_text(root), str(r))
+
+    # two active serving flags on one ID: seeded by hand, no
+    # supersedes citation retiring the first claim.
+    root2 = tempfile.mkdtemp(prefix="wrench-battery2-")
+    seed(root2)
+    with open(os.path.join(root2, "system", "param-index.acl"),
+              "a") as f:
+        f.write("IDX:00000002 | CLASSIFIER_RULESET_00000009 | "
+                "RULESET | RULESET:00000009 version=1 rules=1 "
+                "pin=RULESET:00000009@1:aaaa serving=S | F | "
+                "2026-01-01T00:00:00Z\n")
+        f.write("IDX:00000003 | CLASSIFIER_RULESET_00000009 | "
+                "RULESET | RULESET:00000009 version=2 rules=1 "
+                "pin=RULESET:00000009@2:bbbb serving=S | F | "
+                "2026-01-01T00:00:00Z\n")
+    before2 = acl_text(root2)
+    r = run(root2, {**base, "action": "supersede", "rules": RULES_V2,
+                    "intended_difference": "x",
+                    "regression_evidence": "y"})
+    case("two-serving-flags-refused",
+         r.get("outcome") == "REFUSED" and "DEFECT" in
+         r.get("reason", "") and acl_text(root2) == before2, str(r))
+
+    # restore places the flag on a pre-flag (bootstrap) version.
+    root3 = tempfile.mkdtemp(prefix="wrench-battery3-")
+    seed(root3)
+    with open(os.path.join(root3, "system", "param-index.acl"),
+              "a") as f:
+        f.write("IDX:00000002 | CLASSIFIER_RULESET_00000009 | "
+                "RULESET | RULESET:00000009 version=1 rules=1 "
+                "pin=RULESET:00000009@1:a9ff573f561e39d3 | F | "
+                "2026-01-01T00:00:00Z\n")
+    with open(os.path.join(root3, "incoming", "aql_params.json"),
+              "w") as f:
+        json.dump({"classifier": {
+            "rule_set": "RULESET:00000009", "version": 1,
+            "pin": "RULESET:00000009@1:a9ff573f561e39d3",
+            "rules": RULES_V1}}, f)
+    r = run(root3, {**base, "action": "restore", "restore_version": 1})
+    case("restore-places-serving-flag",
+         r.get("outcome") == "WRITTEN" and "serving=S" in
+         acl_text(root3) and os.path.exists(os.path.join(
+             root3, "system", "ruleset-archive",
+             "RULESET_00000009@v1.json")), str(r))
+
     return 1 if failures else 0
 
 
