@@ -935,11 +935,11 @@
     "id": "the-wrench",
     "tool": "the-wrench/wrench.py",
     "invoke": "wrench.py <registration-request.json>",
-    "version": "1.0.2",
-    "content_hash": "4aedd501ce83aa5685db3f1d3a12e2569b3f1e9300327cbe2b167f32b6215ca2",
-    "battery": "12/12",
+    "version": "1.0.3",
+    "content_hash": "5b26cf2b76e6ca0e11d87dd85a794caca82c082935af0faab98c4b3dae5d4901",
+    "battery": "29/29",
     "battery_drafted_by": null,
-    "promoted_at": "2026-12-03T07:32:29Z",
+    "promoted_at": "2026-12-03T08:36:02Z",
     "author_seat": "robert",
     "replaces": "Direct hand appends to the parameter index (the classifier rule set v1 registration of 2026-12-03 predates this tool and is its bootstrap exception).",
     "cadence": "ad-hoc",
@@ -965,6 +965,12 @@
       "version": "1.0.2",
       "content_hash": "4aedd501ce83aa5685db3f1d3a12e2569b3f1e9300327cbe2b167f32b6215ca2",
       "promoted_at": "2026-12-03T07:32:29Z",
+      "status": "archived"
+     },
+     {
+      "version": "1.0.3",
+      "content_hash": "5b26cf2b76e6ca0e11d87dd85a794caca82c082935af0faab98c4b3dae5d4901",
+      "promoted_at": "2026-12-03T08:36:02Z",
       "status": "active"
      }
     ],
@@ -983,12 +989,17 @@
       "event": "promote",
       "version": "1.0.2",
       "ts": "2026-12-03T07:32:29Z"
+     },
+     {
+      "event": "promote",
+      "version": "1.0.3",
+      "ts": "2026-12-03T08:36:02Z"
      }
     ],
     "born_terminable": {
      "cycle": "pass",
      "presence_hash": "4481055cf70714d69372fe4f801449c8a06b321e8d74bfad051fc5ddb7de4f0c",
-     "cycle_at": "2026-12-03T07:32:28Z"
+     "cycle_at": "2026-12-03T08:36:02Z"
     },
     "sync_status": {
      "home-node": "ok"
