@@ -20,7 +20,12 @@
     "destinations": [
      "work",
      "phone"
-    ]
+    ],
+    "born_terminable": {
+     "cycle": "pass",
+     "presence_hash": "5d858c73e681906b4fa06f244baef7c1205062037677f025c03a84dbc9497b6e",
+     "cycle_at": "2026-11-29T21:30:06Z"
+    }
    }
   ],
   "verification": [
@@ -39,7 +44,12 @@
     "destinations": [
      "work",
      "phone"
-    ]
+    ],
+    "born_terminable": {
+     "cycle": "pass",
+     "presence_hash": "62d2f732f5d79130de546f67284f7ede919529b71b54e5823e265fd5ea9b58f5",
+     "cycle_at": "2026-11-29T21:30:03Z"
+    }
    }
   ],
   "governance": [
@@ -148,7 +158,12 @@
     "battery": "12/12 (2026-11-29 re-dispatch; SPEC reconciled to code contract per CONSISTENCY.md)",
     "destinations": [
      "phone"
-    ]
+    ],
+    "born_terminable": {
+     "cycle": "pass",
+     "presence_hash": "86a5370e9dbd6263ff65b9e3386470148bcf5c77482651e9e318277c6f7aa659",
+     "cycle_at": "2026-11-29T21:30:21Z"
+    }
    },
    {
     "id": "claim_binder",
@@ -209,7 +224,7 @@
    },
    {
     "id": "screenplay",
-    "tool": "agent-system-notes/SCREENPLAY.md",
+    "tool": "screenplay/SCREENPLAY.md",
     "invoke": "read before any screen-driven run; runs execute a filed procedure + filed click plan ratified under its Section 10",
     "factors": [
      "click plan as ratified artifact (same pass as the commands it drives)",
@@ -286,6 +301,25 @@
      "work",
      "home-node",
      "phone"
+    ],
+    "born_terminable": {
+     "cycle": "pass",
+     "presence_hash": "5b983c80849ffe324cdae692e71188910bdec71210114c34e574146e498e7dde",
+     "cycle_at": "2026-11-29T23:25:58Z"
+    }
+   },
+   {
+    "id": "fingerprint_sweep",
+    "tool": "fingerprint-sweeper/fp_sweep.py",
+    "invoke": "fp_sweep.py scan|scrub|strip PATH [PATH ...] [--log FILE] [--envelope-only]",
+    "factors": [
+     "mechanical sweep, merged v2+envelope+strip build: three encoded tables (scrub, flag, envelope) plus strip mode; scan reports HIT/FLAG per file, line and class (incl. PSACTOR actor-split flags); scrub rewrites in place with a JSONL change log and residue recheck; strip removes head blocks, PROVENANCE/ENVELOPE sections and narration lines whole, pins/appendix bytes untouched; deterministic, no network"
+    ],
+    "verdict": false,
+    "battery": "43/43",
+    "destinations": [
+     "work",
+     "phone"
     ]
    }
   ],
@@ -354,7 +388,12 @@
     "destinations": [
      "work",
      "phone"
-    ]
+    ],
+    "born_terminable": {
+     "cycle": "pass",
+     "presence_hash": "22ca46c89f5c748a8c6474599f2d3d7de9b387611fadc446c324d71b7f18f9a6",
+     "cycle_at": "2026-11-29T21:31:32Z"
+    }
    }
   ],
   "evaluation": [
@@ -449,9 +488,501 @@
      }
     ],
     "sync_status": {
-     "phone": "fail: ore=shutil.ignore_patterns(\"__pycache__\", \"build\", \"factory-sync.zip\"))\n  File \"/usr/lib/python3.12/shutil.py\", line 598, in copytree\n    with os.scandir(src) as itr:\n         ^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/home/hatch/workspace/toolshop/agent-system-notes'\n"
+     "phone": "ok"
     },
-    "sync_pending": true
+    "sync_pending": false
+   },
+   {
+    "id": "github-worker",
+    "tool": "github-worker/keeper.py",
+    "invoke": "keeper.py enqueue|scan|run-once|loop|status",
+    "factors": [
+     "file queue of job manifests under github-worker/queue/",
+     "zero-risk-only admission verdict (risk_class + restricted-content markers + repo jobs/ existence)",
+     "workflow dispatch with push-commit fallback (token lacks Actions permission)",
+     "run polling + artifact harvest into queue/results/<id>/",
+     "retry-once then park-failed"
+    ],
+    "verdict": true,
+    "battery": "11/11",
+    "destinations": [
+     "phone"
+    ]
+   },
+   {
+    "id": "dashboard-manager",
+    "tool": "dashboard-manager/dashboard_manager.py",
+    "invoke": "dashboard_manager.py verify|apply|status|keeper [--spec PATH]",
+    "factors": [
+     "declarative dashboard spec (dashboard-spec.json): columns, roster source, feed freshness",
+     "drift verdict: roster completeness vs registers-state.json, TIME IN STATE presence/advance, feed staleness, frame alignment, keeper heartbeat",
+     "generator-level repair via dashboard-keeper/feed_push.py with spec-fingerprint guard + rollback",
+     "keeper mode: 5-min cycle, auto-apply fixable drift, silent unless unfixable"
+    ],
+    "verdict": true,
+    "battery": "10/10",
+    "destinations": [
+     "phone"
+    ]
+   },
+   {
+    "id": "grok-feeder",
+    "tool": "grok-feeder/feeder.py",
+    "invoke": "feeder.py enqueue|run-once|wave|status|resume|spend",
+    "factors": [
+     "manifest queue under grok-feeder/queue/ (one manifest per item: kind, subject pointers, passes, priority, owner)",
+     "automatic complete-context packet assembly from templates (subject never truncated; evidence truncation banners, never silent)",
+     "parallel dispatch engine: priority order, concurrency set by live spend brake (full 64 / trickle 3 / hard stop 0)",
+     "spend brake reads month-to-date live from grok-seat spend-ledger.tsv ($75 trickle, $100 cap, in-flight reservations)",
+     "429 = whole-provider park, no retry storm; resume is a recorded operator action",
+     "two-call checker chaining for check/ratify passes=2; UNVERIFIED verdicts park",
+     "results per item + by-owner routing + completion-index.jsonl; stale-claim crash recovery",
+     "keeper: cron grok-feeder-keeper, 1-min silent run-once cycle"
+    ],
+    "verdict": true,
+    "battery": "5/5",
+    "destinations": [
+     "phone"
+    ]
+   },
+   {
+    "id": "fi21-fix",
+    "tool": "fi21-fix/fi21_fix.py",
+    "invoke": "fi21_fix.py (library module: ntfy_topic, list_drive_folder, send_ntfy)",
+    "version": "1.0.0",
+    "content_hash": "3135392cddd706232e2389924fa244a57f67856cf99ba112688b0259a4a2e00e",
+    "battery": "12/12",
+    "battery_drafted_by": null,
+    "promoted_at": "2026-11-29T21:01:21Z",
+    "author_seat": "grok",
+    "replaces": "The defective idle-watch helpers whose unquoted ntfy interpolation and banned-CLI shell-out were defect FI-21",
+    "cadence": "ad-hoc",
+    "risk_class": "standard",
+    "destinations": [
+     "phone"
+    ],
+    "status": "production",
+    "versions": [
+     {
+      "version": "1.0.0",
+      "content_hash": "3135392cddd706232e2389924fa244a57f67856cf99ba112688b0259a4a2e00e",
+      "promoted_at": "2026-11-29T21:01:21Z",
+      "status": "active"
+     }
+    ],
+    "history": [
+     {
+      "event": "promote",
+      "version": "1.0.0",
+      "ts": "2026-11-29T21:01:21Z"
+     }
+    ],
+    "sync_status": {
+     "phone": "ok"
+    },
+    "sync_pending": false
+   },
+   {
+    "id": "gaplog-sanitize",
+    "tool": "gaplog-sanitize/sanitize_prose.py",
+    "invoke": "sanitize_prose.py (library module: apply_sanitize_transform)",
+    "version": "1.0.0",
+    "content_hash": "f5ecf6343cff46230dd34dceb06c08f1046b23df7be615d28b08d3bafd8eb6c4",
+    "battery": "8/8",
+    "battery_drafted_by": null,
+    "promoted_at": "2026-11-29T21:01:23Z",
+    "author_seat": "grok",
+    "replaces": "Hand-sanitizing bundle-bound prose logs line by line before factory-sync drops",
+    "cadence": "ad-hoc",
+    "risk_class": "standard",
+    "destinations": [
+     "phone"
+    ],
+    "status": "production",
+    "versions": [
+     {
+      "version": "1.0.0",
+      "content_hash": "f5ecf6343cff46230dd34dceb06c08f1046b23df7be615d28b08d3bafd8eb6c4",
+      "promoted_at": "2026-11-29T21:01:23Z",
+      "status": "active"
+     }
+    ],
+    "history": [
+     {
+      "event": "promote",
+      "version": "1.0.0",
+      "ts": "2026-11-29T21:01:23Z"
+     }
+    ],
+    "sync_status": {
+     "phone": "ok"
+    },
+    "sync_pending": false
+   },
+   {
+    "id": "graph-gate",
+    "tool": "graph-gate/graph_tool.py",
+    "invoke": "graph_tool.py validate <backlog-graph.jsonl> | graph_tool.py ready <backlog-graph.jsonl> [more-graphs...]",
+    "version": "1.0.0",
+    "content_hash": "2fe66dcbba0ba5e423bcf81c8168250194d2b933019a2956826f9aff0cb3dc66",
+    "battery": "11/11",
+    "battery_drafted_by": null,
+    "promoted_at": "2026-11-29T21:01:28Z",
+    "author_seat": "grok",
+    "replaces": "Hand-checked backlog graph edits: done-status claims accepted on prose evidence, and the inverted rollup direction that falsely blocked ordinary dependency chains",
+    "cadence": "ad-hoc",
+    "risk_class": "standard",
+    "destinations": [
+     "phone"
+    ],
+    "status": "production",
+    "versions": [
+     {
+      "version": "1.0.0",
+      "content_hash": "2fe66dcbba0ba5e423bcf81c8168250194d2b933019a2956826f9aff0cb3dc66",
+      "promoted_at": "2026-11-29T21:01:28Z",
+      "status": "active"
+     }
+    ],
+    "history": [
+     {
+      "event": "promote",
+      "version": "1.0.0",
+      "ts": "2026-11-29T21:01:28Z"
+     }
+    ],
+    "sync_status": {
+     "phone": "ok"
+    },
+    "sync_pending": false
+   },
+   {
+    "id": "package-verifier",
+    "tool": "package-verifier/verify_package.py",
+    "invoke": "verify_package.py PACKAGE [--sidecar SIDECAR.json]",
+    "version": "1.0.0",
+    "content_hash": "c786c815d73f6f684be21ab6df68628fe2ce095eab86e3b11f6b74c1ed2bb5d4",
+    "battery": "8/8",
+    "battery_drafted_by": null,
+    "promoted_at": "2026-11-29T21:01:31Z",
+    "author_seat": "grok",
+    "replaces": "Manual hash-scope eyeballing of filed packages after a scope-confusion incident made one package's stated hash unverifiable",
+    "cadence": "ad-hoc",
+    "risk_class": "standard",
+    "destinations": [
+     "phone"
+    ],
+    "status": "production",
+    "versions": [
+     {
+      "version": "1.0.0",
+      "content_hash": "c786c815d73f6f684be21ab6df68628fe2ce095eab86e3b11f6b74c1ed2bb5d4",
+      "promoted_at": "2026-11-29T21:01:31Z",
+      "status": "active"
+     }
+    ],
+    "history": [
+     {
+      "event": "promote",
+      "version": "1.0.0",
+      "ts": "2026-11-29T21:01:31Z"
+     }
+    ],
+    "sync_status": {
+     "phone": "ok"
+    },
+    "sync_pending": false
+   },
+   {
+    "id": "self-heal",
+    "tool": "self-heal/self_heal.py",
+    "invoke": "self_heal.py BLOCKED_FLAG BLOCKED_JOB CALLER_JOB",
+    "version": "1.0.0",
+    "content_hash": "4c4962ff8e52d4b74bf1ec53c37f84d37874f2d9b744c73eb071bf039366b72e",
+    "battery": "13/13",
+    "battery_drafted_by": null,
+    "promoted_at": "2026-11-29T21:01:33Z",
+    "author_seat": "grok",
+    "replaces": "Hand-written per-loop heal attempts whose in-memory caps a corrupt ledger or a second process could reset or overrun",
+    "cadence": "ad-hoc",
+    "risk_class": "standard",
+    "destinations": [
+     "phone"
+    ],
+    "status": "production",
+    "versions": [
+     {
+      "version": "1.0.0",
+      "content_hash": "4c4962ff8e52d4b74bf1ec53c37f84d37874f2d9b744c73eb071bf039366b72e",
+      "promoted_at": "2026-11-29T21:01:33Z",
+      "status": "active"
+     }
+    ],
+    "history": [
+     {
+      "event": "promote",
+      "version": "1.0.0",
+      "ts": "2026-11-29T21:01:33Z"
+     }
+    ],
+    "sync_status": {
+     "phone": "ok"
+    },
+    "sync_pending": false
+   },
+   {
+    "id": "ymfm-door-restore",
+    "tool": "ymfm-door-restore/door_restore.py",
+    "invoke": "door_restore.py",
+    "version": "1.0.0",
+    "content_hash": "be4b32ceffe7f2df72dce3e18facf3dc6086f90201624b2e153e1e5829d94cd1",
+    "battery": "12/12",
+    "battery_drafted_by": null,
+    "promoted_at": "2026-11-29T21:01:35Z",
+    "author_seat": "grok",
+    "replaces": "Manual door diagnosis and restart improvisation each time the ymfm SSH door drops",
+    "cadence": "ad-hoc",
+    "risk_class": "standard",
+    "destinations": [
+     "phone"
+    ],
+    "status": "production",
+    "versions": [
+     {
+      "version": "1.0.0",
+      "content_hash": "be4b32ceffe7f2df72dce3e18facf3dc6086f90201624b2e153e1e5829d94cd1",
+      "promoted_at": "2026-11-29T21:01:35Z",
+      "status": "active"
+     }
+    ],
+    "history": [
+     {
+      "event": "promote",
+      "version": "1.0.0",
+      "ts": "2026-11-29T21:01:35Z"
+     }
+    ],
+    "sync_status": {
+     "phone": "ok"
+    },
+    "sync_pending": false
+   },
+   {
+    "id": "grok-autotuner",
+    "tool": "grok-autotuner/autotuner.py",
+    "invoke": "autotuner.py tune|status (also invoked by grok-feeder execute_wave every keeper tick)",
+    "factors": [
+     "closed loop on the feeder keeper cadence: reads completion index, queue snapshot, feeder status, feed-sentinel depth, router mix",
+     "adjusts total concurrency + per-class (DESIGN/PRODUCTION) claim caps, per-wave batch limit, caller-error retry attempts/backoff",
+     "predictive charter supply: fires PRODUCTION authoring manifests when projected queue coverage < 20 min at measured burn rate (feed sentinel fires only after a starvation alarm)",
+     "hard bounds: provider 429 park = tuner inert; spend brake wins via engine min(tuner, guard) \u2014 $75 trickle / $100 cap untouched",
+     "every adjustment logged with inputs and rule to grok-autotuner-state/tuner-log.jsonl; oscillating parameters are damped (step halved, interval doubled), never chased",
+     "effective parameters written to grok-feeder/state/autotune.json; absent file = legacy feeder behavior (born-terminable teardown is that file's removal)"
+    ],
+    "verdict": true,
+    "battery": "8/8",
+    "destinations": [
+     "phone"
+    ]
+   },
+   {
+    "id": "draft-assembler",
+    "tool": "draft-assembler/draft_assembler.py",
+    "invoke": "draft_assembler.py",
+    "factors": [
+     "draft-to-package assembly: completed floor-tier PRODUCTION drafts -> gated ARCH packages staged in arch-drafts + PENDING promotion-queue entries",
+     "scope exclusions: kill-switch payload draft and DR test drafts untouched, unrecorded",
+     "park verdicts with reasons: empty draft, DRAFT-HOLD, plain-language topic, gate failure"
+    ],
+    "verdict": false,
+    "battery": "9/9",
+    "destinations": [
+     "phone"
+    ],
+    "born_terminable": {
+     "cycle": "pass",
+     "presence_hash": "deda6ab8dcbba26404a39100570c1cf1ca6391fd4b95d08e1ba4d66c0fa9c3a8",
+     "cycle_at": "2026-11-29T22:29:42Z"
+    }
+   },
+   {
+    "id": "repetition-scanner",
+    "tool": "repetition-scanner/repetition_scanner.py",
+    "invoke": "repetition_scanner.py",
+    "factors": [
+     "repetition mining: feeder completion index + queue manifests -> (kind, subject_stem, instruction_fingerprint) patterns",
+     "referral rule: count >= 3, zero-risk >= 1, unrecorded risk = non-zero + noted (Robb 2026-11-29)",
+     "dedupe: REGISTRY exact-stem already-tooled + referred-once state (rides along)",
+     "referral filing: state/referrals.jsonl + drop-ledger summary, reconciled at startup; boot camp route named, nothing dropped into intake"
+    ],
+    "verdict": false,
+    "battery": "16/16",
+    "destinations": [
+     "phone"
+    ],
+    "born_terminable": {
+     "cycle": "pass",
+     "presence_hash": "17640b0a8cce4961a754848433c862ffee11ff2f2925475b742baa73500ac647",
+     "cycle_at": "2026-11-29T22:49:23Z"
+    }
+   },
+   {
+    "id": "rex-spawn-watch",
+    "tool": "rex-spawn-watch/rex_spawn_watch.py",
+    "invoke": "rex_spawn_watch.py",
+    "factors": [
+     "spawn threshold: feed-sentinel claimable depth >= 10 pages Robb via the established ntfy route, once per episode (Robb 2026-11-29)",
+     "blocker lifecycle: owns the REX NO WORK entry in agents-panel blockers.json \u2014 cleared on the first ARCH-000150 claim/movement, depth noted on it if the threshold hits first",
+     "rating discipline: never writes human_rating; the entry renders UNRATED until Robb rates it"
+    ],
+    "verdict": false,
+    "battery": "13/13",
+    "destinations": [
+     "phone"
+    ],
+    "born_terminable": {
+     "cycle": "pass",
+     "presence_hash": "5e04360664a099a940ad3c6b9b6b75dbfe94f27abfa83d8cd9e0c51ca0fce82d",
+     "cycle_at": "2026-11-29T23:17:00Z"
+    }
+   },
+   {
+    "id": "graph-dispatcher",
+    "tool": "graph-dispatcher/graph_dispatcher.py",
+    "invoke": "graph_dispatcher.py",
+    "factors": [
+     "graph->feeder on-ramp: graph-tool ready set -> per-task feeder manifests (authoring=draft/PRODUCTION, checker=check/DESIGN+decision_ref, <=2 new checker claims/run; phoenix/cli recorded ready-not-feeder, never manifested)",
+     "promotion: PROMOTABLE queued tasks advanced queued->ready through the same append-only transition path (updated record in work-graph.jsonl + event in backlog-events.jsonl)",
+     "completion: feeder success closes in-flight->done with result-folder evidence; parked results stay in-flight, logged once, never auto-re-dispatched",
+     "brakes: provider 429 park + SpendGuard on the corrected ledger ($75 trickle = 1 dispatch/run, $100 = none); per-run cap 12"
+    ],
+    "verdict": false,
+    "battery": "14/14",
+    "destinations": [
+     "phone"
+    ],
+    "born_terminable": {
+     "cycle": "pass",
+     "presence_hash": "381f4e60844045897d3d4568cc0c01500ecfe9161d40b816e767870437034ff0",
+     "cycle_at": "2026-11-29T22:56:16Z"
+    }
+   },
+   {
+    "id": "toolshop-backlog",
+    "tool": "toolshop-backlog/toolshop_backlog.py",
+    "invoke": "toolshop_backlog.py [status|enqueue <json>]",
+    "factors": [
+     "toolshop queue of record: scanner referrals + enqueued build demand -> append-only backlog store (queued/building/boot-camp/battery/promoted/parked-with-reason), every transition evidence-carrying",
+     "consumer (keep-working step 19E): feeder build dispatch + response materialization into intake, boot-camp outcomes resolved from the pipeline's own record (REGISTRY/failed/rejected/journal)",
+     "conveyor lanes: lanes = 1 at depth <= 3, else min(4, ceil(depth/2)); lanes bound per-run advances through the parallel stages (build dispatch, materialization) only \u2014 pipeline sweep, battery/cycle, REGISTRY writes stay serial (one sweep/run)",
+     "depth + growth alarm: depth and trailing-24h arrivals/completions written to state/depth.json every run; growing-depth episode (depth > target with net growth, or depth >= 10) pages once per episode via the ntfy route \u2014 same signal opens the lanes (alarm warns, lanes act)",
+     "brakes: provider 429 park + SpendGuard on the corrected ledger ($75 trickle = 1 dispatch/run, $100 = none)"
+    ],
+    "verdict": false,
+    "battery": "24/24",
+    "destinations": [
+     "phone"
+    ],
+    "born_terminable": {
+     "cycle": "pass",
+     "presence_hash": "21b9aeb6c8948ba23adb4cd7635c6752be47639b57764b4c396522e990d3870c",
+     "cycle_at": "2026-11-29T23:10:03Z"
+    }
+   },
+   {
+    "id": "break-classifier",
+    "tool": "break-classifier/classifier.py",
+    "invoke": "classifier.py --stdin",
+    "version": "1.0.0",
+    "content_hash": "1e4872207025aea4e55fbb8255a2cf73db30a8038e5dba4f5e74c02569900c1d",
+    "battery": "8/8",
+    "battery_drafted_by": null,
+    "promoted_at": "2026-12-03T07:25:27Z",
+    "author_seat": "robert",
+    "replaces": "Human/agent judgment on routine break diagnosis - only UNKNOWN and CODE BUG repair-vs-replace proposals reach the evaluator agent.",
+    "cadence": "ad-hoc",
+    "risk_class": "standard",
+    "destinations": [
+     "home-node"
+    ],
+    "status": "production",
+    "versions": [
+     {
+      "version": "1.0.0",
+      "content_hash": "1e4872207025aea4e55fbb8255a2cf73db30a8038e5dba4f5e74c02569900c1d",
+      "promoted_at": "2026-12-03T07:25:27Z",
+      "status": "active"
+     }
+    ],
+    "history": [
+     {
+      "event": "promote",
+      "version": "1.0.0",
+      "ts": "2026-12-03T07:25:27Z"
+     }
+    ],
+    "born_terminable": {
+     "cycle": "pass",
+     "presence_hash": "2e3fae26360673e27563dd8ea0082c7d814004efe10a22374323641fa830fd94",
+     "cycle_at": "2026-12-03T07:25:27Z"
+    },
+    "sync_status": {
+     "home-node": "ok"
+    },
+    "sync_pending": false
+   },
+   {
+    "id": "the-wrench",
+    "tool": "the-wrench/wrench.py",
+    "invoke": "wrench.py <registration-request.json>",
+    "version": "1.0.1",
+    "content_hash": "16da149f7b9ce37a9bd377c2ce5aacfa28a85a1d43249d1605fd75a006e7939f",
+    "battery": "8/8",
+    "battery_drafted_by": null,
+    "promoted_at": "2026-12-03T07:30:45Z",
+    "author_seat": "robert",
+    "replaces": "Direct hand appends to the parameter index (the classifier rule set v1 registration of 2026-12-03 predates this tool and is its bootstrap exception).",
+    "cadence": "ad-hoc",
+    "risk_class": "standard",
+    "destinations": [
+     "home-node"
+    ],
+    "status": "production",
+    "versions": [
+     {
+      "version": "1.0.0",
+      "content_hash": "cb75184e04ab968d26ce5b715744c522005a05b66d9e4b17df24b97f37d75a40",
+      "promoted_at": "2026-12-03T07:27:22Z",
+      "status": "archived"
+     },
+     {
+      "version": "1.0.1",
+      "content_hash": "16da149f7b9ce37a9bd377c2ce5aacfa28a85a1d43249d1605fd75a006e7939f",
+      "promoted_at": "2026-12-03T07:30:45Z",
+      "status": "active"
+     }
+    ],
+    "history": [
+     {
+      "event": "promote",
+      "version": "1.0.0",
+      "ts": "2026-12-03T07:27:22Z"
+     },
+     {
+      "event": "promote",
+      "version": "1.0.1",
+      "ts": "2026-12-03T07:30:45Z"
+     }
+    ],
+    "born_terminable": {
+     "cycle": "pass",
+     "presence_hash": "4481055cf70714d69372fe4f801449c8a06b321e8d74bfad051fc5ddb7de4f0c",
+     "cycle_at": "2026-12-03T07:30:45Z"
+    },
+    "sync_status": {
+     "home-node": "ok"
+    },
+    "sync_pending": false
    }
   ],
   "pipeline": [
