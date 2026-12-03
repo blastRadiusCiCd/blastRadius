@@ -3,9 +3,11 @@
  "entry": "wrench.py",
  "author_seat": "robert",
  "cadence": "ad-hoc",
- "destinations": ["home-node"],
- "inputs": "one registration request JSON: {action: register|supersede, rule_set, rules[], cites_episode, filing_id, intended_difference + regression_evidence (supersede only)}; index dir from WRENCH_INDEX_DIR (default the ymfm indexes tree)",
- "outputs": "WRITTEN {pin, slot, version, archive} or REFUSED {reason}; appends one record to param-index.acl, archives the version's full rules under system/ruleset-archive/, points the aql_params.json classifier section at the live version, logs the write Shape A",
+ "destinations": [
+  "home-node"
+ ],
+ "inputs": "one registration request JSON: {action: register|supersede|demote|restore|retire|backfill_rules, rule_set or record or slot (retire), rules[], cites_episode, filing_id, intended_difference + regression_evidence (supersede only)}; --validate-record <record.json>; --citation-status <IDX:slot|RULESET:id|TOOL:id|RULESET:id:R-nnn@ver:hash> (exit 1 loud on retired, exit 2 loud on unresolvable rule citation); index dir from WRENCH_INDEX_DIR (default the ymfm indexes tree)",
+ "outputs": "WRITTEN {pin, slot, version, archive} or REFUSED {reason}; appends one record to param-index.acl (every record carries the retirement bit field, 0 active / 1 retired; promotion appends carry flag fields G00+S00, demotion F00+S00), archives the version's full rules under system/ruleset-archive/, points the aql_params.json classifier section at the live version, logs the write Shape A. Ruleset register/supersede also appends delta RULE lines (one per added/changed rule, one per removed rule; unchanged rules mint none) so individual rules are citable as RULESET:id:R-nnn@ver:hash; backfill_rules registers that delta one-time for a version appended before the RULE form existed",
  "purpose": "The sole writer of the phone-side parameter index: append-only classifier rule-set registrations and supersessions from queued pipeline filings. Correct-by-supersede only (no in-place edit action exists); every append bumps the rule-set version, preserves the superseded version citable in the archive, and cites the teaching episode and the authorizing filing. Nothing else writes the index.",
  "replaces": "Direct hand appends to the parameter index (the classifier rule set v1 registration of 2026-12-03 predates this tool and is its bootstrap exception).",
  "invoke": "wrench.py <registration-request.json>",
