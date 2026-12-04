@@ -1,0 +1,5 @@
+{
+  "job_id": "forge-batt-harvester-mx2-20261204",
+  "script": "jobs/battery-harvester.py",
+  "nonce": "1-2026-12-04T20:05:11+00:00"
+}
