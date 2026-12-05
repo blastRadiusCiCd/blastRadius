@@ -60,6 +60,19 @@ RE_CAPABILITY = re.compile(
     r"not implemented|notimplementederror|unsupported (operation|"
     r"command)|no such (capability|command|view)|command not "
     r"supported", re.I)
+RE_MISSING_TRIGGER = re.compile(
+    r"trigger (was )?never (wired|installed|scheduled)|"
+    r"no recurrence (mechanism|trigger)|missing[- ]trigger|"
+    r"recurrence trigger (is )?(absent|missing|never)|"
+    r"trigger (is )?(absent|unwired)", re.I)
+RE_LAUNCH_ENV_SCRUBBED = re.compile(
+    r"environment is scrubbed|scrubbed of proxy|"
+    r"proxy vars?[^.]{0,80}scrubbed|launch environment[^.]{0,60}"
+    r"(scrubbed|missing|absent)", re.I)
+RE_LAUNCH_ENV_CONFIG_FIX = re.compile(
+    r"fill\w* proxy vars? from (machine config|recorded)|"
+    r"proxy vars? from recorded (machine )?configuration|"
+    r"_env_with_proxy", re.I)
 RE_TRACEBACK = re.compile(r"Traceback \(most recent call last\)", re.I)
 RE_CODE_ERR = re.compile(
     r"\b(NameError|TypeError|AttributeError|SyntaxError|KeyError|"
@@ -196,6 +209,45 @@ def classify(manifest, jdata, pid_alive=None, exclude_sub=None,
     cap = [ln for ln in lines if RE_CAPABILITY.search(ln)]
     if cap:
         add("R-010", f"capability line: {cap[0].strip()[:200]}")
+    trig = [ln for ln in lines if RE_MISSING_TRIGGER.search(ln)]
+    if trig:
+        add("R-015", f"missing-trigger line: {trig[0].strip()[:200]}")
+    # R-016: launch-environment repair gap. The wider evidence text
+    # (error summary, cause hint, background) is in scope for this
+    # rule only: the gap is a property of the launch path, recorded
+    # by the filer, not of the crash lines themselves. Both anchors
+    # must hold — the launch environment is scrubbed of the values,
+    # AND the recorded fix pattern takes values from recorded
+    # machine configuration (a config application, no code change).
+    wide = "\n".join([blob, str(ev.get("error_summary") or ""),
+                      str(manifest.get("suspected_cause_hint") or ""),
+                      str(manifest.get("background") or "")])
+    grant_proposal = None
+    if RE_LAUNCH_ENV_SCRUBBED.search(wide) \
+            and RE_LAUNCH_ENV_CONFIG_FIX.search(wide):
+        add("R-016", "launch environment scrubbed of proxy vars; "
+                     "recorded fix fills them from machine "
+                     "configuration; no Maintenance grant covers "
+                     "launch-environment repair")
+        comp = subj.get("component_id") or subj.get("tool") \
+            or "unknown"
+        tool = subj.get("tool") or comp
+        launcher = "kick-runner" if "kick-runner" in wide \
+            else "the subject's launcher"
+        pattern = " (the _env_with_proxy pattern)" \
+            if "_env_with_proxy" in wide else ""
+        grant_proposal = {
+            "work_type_id": "launch-environment repair",
+            "holder": "ACT:0000001C",
+            "function": f"fill proxy environment variables from "
+                        f"recorded machine configuration into the "
+                        f"{launcher} launch environment for "
+                        f"{tool}{pattern}; values only from "
+                        f"recorded machine configuration; no "
+                        f"tool-code changes",
+            "scope": f"{launcher} launch environment serving {comp}",
+            "verification": manifest.get("close_condition") or
+                "a run of the subject completes with exit 0"}
     dep = ev.get("dependency") or {}
     if dep.get("confirmed_down"):
         add("R-011", f"dependency {dep.get('name')} confirmed down "
@@ -237,15 +289,18 @@ def classify(manifest, jdata, pid_alive=None, exclude_sub=None,
     if len(classes) == 1:
         (cls, sub), = classes
         rids = [m[0] for m in matches if (m[1], m[2]) == (cls, sub)]
-        return {"classification": cls, "sub_cause": sub,
-                "deciding_evidence": [e for _, c, s, e in matches
-                                      if (c, s) == (cls, sub)],
-                "rule_ids": rids,
-                "rule_citations": rule_citations(rules, by_id, rids),
-                "conflicts": [],
-                "rules_version": rules["version"],
-                "rule_set_pin": rules.get("pin"),
-                "serving_buid": serving_buid}
+        out = {"classification": cls, "sub_cause": sub,
+               "deciding_evidence": [e for _, c, s, e in matches
+                                     if (c, s) == (cls, sub)],
+               "rule_ids": rids,
+               "rule_citations": rule_citations(rules, by_id, rids),
+               "conflicts": [],
+               "rules_version": rules["version"],
+               "rule_set_pin": rules.get("pin"),
+               "serving_buid": serving_buid}
+        if grant_proposal is not None and "R-016" in rids:
+            out["grant_proposal"] = grant_proposal
+        return out
 
     # Fallbacks (never substantive): NO FAULT when the subject is
     # healthy now; service_down by exclusion when it is down.
