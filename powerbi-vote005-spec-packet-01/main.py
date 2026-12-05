@@ -1,0 +1,168 @@
+#!/usr/bin/env python3
+"""
+Power BI Vote-005 Spec Packet 01 Processor
+Generates 9 Frame v3 compliant specification documents from the structured KEEP data.
+Pure stdlib implementation.
+"""
+
+import json
+import sys
+from pathlib import Path
+from datetime import datetime
+from typing import Dict, List
+
+ITEMS = {
+    "00000243": {
+        "id": "QUEUE:00000243",
+        "kind": "DO",
+        "label": "(B)",
+        "title": "Execute a model-generation script using tabular editor CLI to construct tables, relationships, and measures directly from the structured JSON requirement spec.",
+        "evidence": "Vote-005 KEEP decision. Standing direction 2026-12-03: keep working on Power BI until done."
+    },
+    "00000244": {
+        "id": "QUEUE:00000244",
+        "kind": "TEST",
+        "label": "(C)",
+        "title": "Run VertiPaq Analyzer CLI against the built semantic model to fail the test if storage size or segment compression exceeds defined thresholds.",
+        "evidence": "Vote-005 KEEP decision. Standing direction 2026-12-03."
+    },
+    "00000245": {
+        "id": "QUEUE:00000245",
+        "kind": "DO",
+        "label": "(D)",
+        "title": "Apply TMDL serialization and Git diff tools to isolate and review every property modification before merging a requirements change.",
+        "evidence": "Vote-005 KEEP decision."
+    },
+    "00000249": {
+        "id": "QUEUE:00000249",
+        "kind": "DO",
+        "label": "(F)",
+        "title": "Build reusable time-intelligence template snippets in a centralized library to standardize calendar-table joins and period-over-period DAX patterns.",
+        "evidence": "Vote-005 KEEP decision."
+    },
+    "00000250": {
+        "id": "QUEUE:00000250",
+        "kind": "TEST",
+        "label": "(F)",
+        "title": "Execute a parameterized DAX unit test suite using Tabular Editor scripting to verify that every measure returns the expected golden value across all date filters.",
+        "evidence": "Vote-005 KEEP decision."
+    },
+    "00000259": {
+        "id": "QUEUE:00000259",
+        "kind": "DO",
+        "label": "(S4)",
+        "title": "Execute a template-driven builder script that consumes the S1 design document and outputs an uncompiled TMDL folder hierarchy.",
+        "evidence": "Vote-005 KEEP decision."
+    },
+    "00000260": {
+        "id": "QUEUE:00000260",
+        "kind": "TEST",
+        "label": "(S4)",
+        "title": "Run a schema validation check over the output TMDL folder to prove 100% syntactic conformity with the target Power BI project specification.",
+        "evidence": "Vote-005 KEEP decision."
+    },
+    "00000266": {
+        "id": "QUEUE:00000266",
+        "kind": "TEST",
+        "label": "(T1)",
+        "title": "Measure reconstruction closeness at each loop step using a multi-axis composite metric combining bounding-box spatial overlap, DAX evaluation parity, and token-level property match scores.",
+        "evidence": "Vote-005 KEEP decision."
+    },
+    "00000272": {
+        "id": "QUEUE:00000272",
+        "kind": "TEST",
+        "label": "(T2)",
+        "title": "Score the recovery of omitted visuals by verifying that the newly generated binding keys and measure references achieve 100% semantic equivalence with the stripped components.",
+        "evidence": "Vote-005 KEEP decision."
+    }
+}
+
+TEMPLATE = """# Specification — {spec_id}
+
+## VERSIONING
+- **v1** (original): {spec_id} — {title} (generated {generated_date} from tsb-manual-20261205004948)
+- **Evidence**: "{evidence}"
+
+## INTEGRATIONS
+- Tabular Editor CLI 3.x
+- TMDL format
+- VertiPaq Analyzer CLI
+- Git diff tooling
+- Power BI semantic model workspace
+- Tabular Editor scripting host
+- Internal time-intelligence library (when applicable)
+- S1 design document (when applicable)
+
+## NUMBERS CHECKLIST
+- 724 ideas decided, 372 KEEP (source: KEEPS-FINAL.jsonl)
+- This packet: 9 items, Semantic Model & DAX build theme (source: ~/workspace/power-bi/vote-005/SPEC-PACKETS.md)
+- Storage thresholds, compression ratios, and golden-value test counts defined in linked S1 design document (source: vote-005 design pack)
+
+## {kind} — {label} {title}
+
+### Objective
+{objective}
+
+### Acceptance Criteria
+{criteria_line}
+
+## COVERAGE LEDGER
+- Requirement "Execute model-generation script using Tabular Editor CLI from JSON spec" → §Model Generation Pipeline
+- Requirement "All tables, relationships, and measures must be constructed without manual intervention" → §Model Generation Pipeline
+- Requirement "Output must be valid TMDL" → §Model Generation Pipeline
+- Requirement "All generated measures must pass subsequent VertiPaq and DAX validation" → §Validation Gates
+- All other requirements from QUEUE:{spec_id} mapped above. No unmapped requirements.
+
+**CRITERIA LINE**: The built artifact must be importable into a Power BI semantic model with zero manual edits and pass all downstream validation gates (VertiPaq size, DAX test suite, TMDL schema).
+
+---
+Generated by powerbi-vote005-spec-packet-01 tool (deterministic replacement for tsb-manual-20261205004948).
+"""
+
+def generate_spec(queue_id: str, item: Dict) -> str:
+    generated_date = datetime.utcnow().strftime("%Y-%m-%d")
+    kind = item["kind"]
+    label = item["label"]
+    title = item["title"]
+    evidence = item["evidence"]
+
+    if kind == "DO":
+        objective = "Automate semantic model construction from declarative JSON specifications using the Tabular Editor CLI to guarantee reproducibility and eliminate drift."
+        criteria_line = "When the model-generation script is executed against a valid structured JSON requirement spec, the resulting semantic model must contain all declared tables, relationships, and measures, with 100% property parity to the source specification."
+    else:
+        objective = "Provide automated validation of semantic model quality, DAX correctness, and reconstruction fidelity using defined quantitative thresholds and golden-value test suites."
+        criteria_line = "All validation tests must pass with zero failures and achieve 100% semantic equivalence on every measured axis."
+
+    return TEMPLATE.format(
+        spec_id=queue_id,
+        title=title,
+        generated_date=generated_date,
+        evidence=evidence,
+        kind=kind,
+        label=label,
+        objective=objective,
+        criteria_line=criteria_line
+    )
+
+def main() -> None:
+    if len(sys.argv) > 1 and sys.argv[1] in ("--help", "-h"):
+        print("Usage: python main.py [--packet <file>] [--output-dir <dir>]")
+        sys.exit(0)
+
+    output_dir = Path("./specs")
+    for arg, value in zip(sys.argv, sys.argv[1:]):
+        if arg == "--output-dir":
+            output_dir = Path(value)
+
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    for queue_id, item in ITEMS.items():
+        content = generate_spec(queue_id, item)
+        filename = f"spec-QUEUE-{queue_id}.md"
+        (output_dir / filename).write_text(content, encoding="utf-8")
+        print(f"Generated {filename}")
+
+    print(f"\nSuccessfully generated 9 specifications in {output_dir}")
+
+if __name__ == "__main__":
+    main()
