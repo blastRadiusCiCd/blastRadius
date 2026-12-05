@@ -11,7 +11,14 @@ classifier sits between the break manifest and any agent:
            (the actor fetches; the classifier only reasons over data —
            no model calls, no I/O beyond its rules table).
   output : a DIAGNOSIS RECORD {classification, sub_cause,
-           deciding_evidence[], rule_ids[], conflicts[]}.
+           deciding_evidence[], rule_ids[], rule_citations[],
+           conflicts[], serving_buid}. rule_citations[] carries the
+           fully-qualified individual-rule citation per deciding
+           rule (RULESET:<id>:R-nnn@<ruleset-version>:<rulehash16>,
+           tool-RULE construction DESIGN-2026-12-03 S3) alongside
+           the set pin; serving_buid cites the exact promoted build
+           (BUID, DESIGN S4) when the manifest's promotion
+           fingerprint record carries one, else null.
 
 Determinations (rules.json, versioned): OPERATIONAL sub-classes,
 ENVIRONMENT CHANGED (fingerprint comparison), BAD INPUT, EXTERNAL,
@@ -36,6 +43,7 @@ Standalone use:
       test standalone and is reported in deciding_evidence)
 """
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -69,7 +77,27 @@ def load_rules(path=RULES_PATH):
         compiled = json.load(f)
     return {"version": compiled["stamp"]["version"],
             "pin": compiled["stamp"]["pin"],
+            "rule_set": compiled["stamp"]["rule_set"],
             "rules": compiled["rules"]}
+
+
+def rule_citations(rules, by_id, rule_ids):
+    """Fully-qualified citation per deciding rule:
+    RULESET:<id>:R-nnn@<ruleset-version>:<rulehash16>, the hash
+    being sha256 of the canonically serialized individual rule
+    object (DESIGN-2026-12-03 S3.2) — the same objects the wrench
+    registered as delta RULE lines, so a diagnosis citation
+    resolves against the parameter index archives."""
+    out = []
+    for rid in rule_ids:
+        rule = by_id.get(rid)
+        if rule is None:
+            continue
+        serialized = json.dumps(rule, sort_keys=True,
+                                separators=(",", ":"))
+        h = hashlib.sha256(serialized.encode()).hexdigest()[:16]
+        out.append(f"{rules['rule_set']}:{rid}@{rules['version']}:{h}")
+    return out
 
 
 def _fp_verdict(ev):
@@ -92,6 +120,8 @@ def classify(manifest, jdata, pid_alive=None, exclude_sub=None,
     rules = rules or load_rules()
     by_id = {r["rule_id"]: r for r in rules["rules"]}
     ev = manifest.get("evidence", {}) or {}
+    serving_buid = ((ev.get("fingerprint") or {}).get("promotion")
+                    or {}).get("buid")
     signals = set(manifest.get("signals", []) or [])
     lines = [str(x) for x in ev.get("log_lines", [])]
     blob = "\n".join(lines)
@@ -193,24 +223,29 @@ def classify(manifest, jdata, pid_alive=None, exclude_sub=None,
         classes = {(c, s) for _, c, s, _ in matches}
 
     if len(classes) > 1:
+        rids = [m[0] for m in matches]
         return {"classification": "UNKNOWN", "sub_cause": None,
                 "deciding_evidence": [
                     f"CONFLICT {rid} -> {c}/{s}: {e}"
                     for rid, c, s, e in matches],
-                "rule_ids": [m[0] for m in matches],
+                "rule_ids": rids,
+                "rule_citations": rule_citations(rules, by_id, rids),
                 "conflicts": sorted(f"{c}/{s}" for c, s in classes),
                 "rules_version": rules["version"],
-                "rule_set_pin": rules.get("pin")}
+                "rule_set_pin": rules.get("pin"),
+                "serving_buid": serving_buid}
     if len(classes) == 1:
         (cls, sub), = classes
+        rids = [m[0] for m in matches if (m[1], m[2]) == (cls, sub)]
         return {"classification": cls, "sub_cause": sub,
                 "deciding_evidence": [e for _, c, s, e in matches
                                       if (c, s) == (cls, sub)],
-                "rule_ids": [m[0] for m in matches
-                             if (m[1], m[2]) == (cls, sub)],
+                "rule_ids": rids,
+                "rule_citations": rule_citations(rules, by_id, rids),
                 "conflicts": [],
                 "rules_version": rules["version"],
-                "rule_set_pin": rules.get("pin")}
+                "rule_set_pin": rules.get("pin"),
+                "serving_buid": serving_buid}
 
     # Fallbacks (never substantive): NO FAULT when the subject is
     # healthy now; service_down by exclusion when it is down.
@@ -221,9 +256,13 @@ def classify(manifest, jdata, pid_alive=None, exclude_sub=None,
                     "no substantive rule matched — the break report "
                     "itself was wrong, or the fault cleared before "
                     "arrival"],
-                "rule_ids": ["R-014"], "conflicts": [],
+                "rule_ids": ["R-014"],
+                "rule_citations": rule_citations(rules, by_id,
+                                                 ["R-014"]),
+                "conflicts": [],
                 "rules_version": rules["version"],
-                "rule_set_pin": rules.get("pin")}
+                "rule_set_pin": rules.get("pin"),
+                "serving_buid": serving_buid}
     down = (row is not None and row.get("alive") is False) or \
         ev.get("unit_state") in ("failed", "inactive", "activating")
     if down and "service_down" not in exclude_sub and signals & {
@@ -235,15 +274,20 @@ def classify(manifest, jdata, pid_alive=None, exclude_sub=None,
                     "unit down per Journalist/evidence; churn/silence "
                     "signals present; no substantive rule matched "
                     "(diagnosis of exclusion, operational only)"],
-                "rule_ids": ["R-013"], "conflicts": [],
+                "rule_ids": ["R-013"],
+                "rule_citations": rule_citations(rules, by_id,
+                                                 ["R-013"]),
+                "conflicts": [],
                 "rules_version": rules["version"],
-                "rule_set_pin": rules.get("pin")}
+                "rule_set_pin": rules.get("pin"),
+                "serving_buid": serving_buid}
     return {"classification": "UNKNOWN", "sub_cause": None,
             "deciding_evidence": [
                 "no rule matched; guessing is forbidden"],
-            "rule_ids": [], "conflicts": [],
+            "rule_ids": [], "rule_citations": [], "conflicts": [],
             "rules_version": rules["version"],
-                "rule_set_pin": rules.get("pin")}
+            "rule_set_pin": rules.get("pin"),
+            "serving_buid": serving_buid}
 
 
 def main(argv=None):
