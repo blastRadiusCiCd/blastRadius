@@ -1,0 +1,16 @@
+{
+  "name": "routing-index-consumer-enumeration",
+  "purpose": "Deterministically enumerates every component that makes a routing, seat_order, caps, kind, grant, or destination decision and therefore must read the routing index. Produces the consumer registry section required by the routing-index spec (Jewel) and closes the consumer-enumeration leg of the Robb challenge.",
+  "entry": "enumerate_consumers.py",
+  "invoke": "python3 enumerate_consumers.py",
+  "inputs": "the routing-decision consumer set identified from the function index and live code sweeps (dispatcher, graph-dispatcher, record-append, the-wrench, grok-feeder, assignment, burst/vote drivers, break_filer, burst-collect, courier, Maintenance, coverage-checker, queue-watcher), embedded in enumerate_consumers.py at build time; the tool reads no files at runtime",
+  "outputs": [
+    "consumer-registry.json",
+    "sweep-report.md"
+  ],
+  "author_seat": "grok",
+  "replaces": "tsb-manual-20261204163308",
+  "destinations": [
+    "phone"
+  ]
+}
