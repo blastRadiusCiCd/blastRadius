@@ -1,0 +1,21 @@
+{
+  "name": "packet-002-journalist-specs-elon",
+  "purpose": "Deterministic, repeatable production of complete specifications for PHX-PACKET-002 Journalist gap fixes (JV04-G2 aql-state producer with proposed definition, G3 dead index registration, G4 holds register, G5 pen expiry source). Replaces all prior repeated manual passes.",
+  "entry": "entry.py",
+  "invoke": [
+    "python3",
+    "entry.py"
+  ],
+  "inputs": "the PHX-PACKET-002 Journalist gap definitions (JV04-G2 aql-state producer, G3 dead index registration, G4 holds register, G5 pen expiry source), embedded in entry.py at build time; the tool reads no files at runtime",
+  "outputs": [
+    "output/g2-aql-state-producer.spec.md",
+    "output/g3-dead-index-registration.spec.md",
+    "output/g4-holds-register.spec.md",
+    "output/g5-pen-expiry-source.spec.md"
+  ],
+  "author_seat": "grok",
+  "replaces": "tsb-manual-20261204165735 repeated pass shape (kind=spec subject=packet-002-journalist-specs-elon)",
+  "destinations": [
+    "phone"
+  ]
+}
