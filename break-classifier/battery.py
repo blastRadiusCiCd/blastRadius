@@ -116,6 +116,51 @@ def main():
         print(f"CASE {name} {'PASS' if ok else 'FAIL'} must")
         print(f"  detail: {diag.get('classification')}/{diag.get('sub_cause')}")
         failures += 0 if ok else 1
+
+    # -- individual-rule citations (DESIGN-2026-12-03 S3/S6 step 3) --
+    import hashlib as _hl
+    compiled = json.load(open(os.path.join(HERE,
+                                           "rules.compiled.json")))
+    by_id = {r["rule_id"]: r for r in compiled["rules"]}
+
+    def expected_citation(rid):
+        s = json.dumps(by_id[rid], sort_keys=True,
+                       separators=(",", ":"))
+        h = _hl.sha256(s.encode()).hexdigest()[:16]
+        return (f"{compiled['stamp']['rule_set']}:{rid}@"
+                f"{compiled['stamp']['version']}:{h}")
+
+    def run_cli(manifest, journalist):
+        payload = json.dumps({"manifest": manifest,
+                              "journalist": journalist})
+        p = subprocess.run([sys.executable, ENTRY, "--stdin"],
+                           input=payload, capture_output=True,
+                           text=True, timeout=30)
+        return json.loads(p.stdout)
+
+    diag = run_cli(CASES[0][1], CASES[0][2])
+    ok = diag.get("rule_citations") == [expected_citation("R-008")] \
+        and diag.get("rule_ids") == ["R-008"] \
+        and diag.get("serving_buid") is None
+    print(f"CASE rule-citation-form {'PASS' if ok else 'FAIL'} must")
+    print(f"  detail: {diag.get('rule_citations')}")
+    failures += 0 if ok else 1
+
+    m2 = M(signals=["error_pattern"],
+           evidence={"log_lines": ["upstream request failed"],
+                     "dependency": {"name": "provider-x",
+                                    "confirmed_down": True},
+                     "fingerprint": {"promotion": {
+                         "buid": "BUID:0000001E@v1#1",
+                         "component_hash": "c0ffee"},
+                         "live": {"component_hash": "c0ffee"}}})
+    diag = run_cli(m2, {"daemons": DOWN})
+    ok = diag.get("classification") == "EXTERNAL" \
+        and diag.get("serving_buid") == "BUID:0000001E@v1#1" \
+        and diag.get("rule_citations") == [expected_citation("R-011")]
+    print(f"CASE serving-buid-cited {'PASS' if ok else 'FAIL'} must")
+    print(f"  detail: serving_buid={diag.get('serving_buid')}")
+    failures += 0 if ok else 1
     return 1 if failures else 0
 
 
