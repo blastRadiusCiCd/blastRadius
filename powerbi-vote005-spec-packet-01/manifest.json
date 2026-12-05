@@ -1,0 +1,24 @@
+{
+  "name": "powerbi-vote005-spec-packet-01",
+  "purpose": "Deterministically converts the 9 Semantic Model & DAX Build KEEP items from Vote-005 (packet 1 of 42) into complete Frame v3 specification documents. Replaces the manual tsb-manual-20261205004948 pass with a reproducible, auditable pipeline that enforces VERSIONING, INTEGRATIONS, NUMBERS CHECKLIST, CRITERIA LINE, and COVERAGE LEDGER sections on every output spec.",
+  "entry": "main.py",
+  "invoke": "python3 main.py --packet keeps.jsonl --output-dir ./specs",
+  "inputs": [
+    "keeps.jsonl",
+    "SPEC-PACKETS.md"
+  ],
+  "outputs": [
+    "spec-QUEUE-00000243.md",
+    "spec-QUEUE-00000244.md",
+    "spec-QUEUE-00000245.md",
+    "spec-QUEUE-00000249.md",
+    "spec-QUEUE-00000250.md",
+    "spec-QUEUE-00000259.md",
+    "spec-QUEUE-00000260.md",
+    "spec-QUEUE-00000266.md",
+    "spec-QUEUE-00000272.md"
+  ],
+  "author_seat": "grok",
+  "replaces": "tsb-manual-20261205004948",
+  "destinations": ["phone"]
+}
