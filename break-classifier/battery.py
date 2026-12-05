@@ -109,7 +109,7 @@ def main():
             ok = diag.get("classification") == want_cls and \
                 (want_sub is None or diag.get("sub_cause") == want_sub) \
                 and str(diag.get("rule_set_pin", "")).startswith(
-                    "RULESET:00000001@1:")
+                    "RULESET:00000001@2:")
             detail = f"{diag.get('classification')}/{diag.get('sub_cause')}"
         except Exception as e:
             ok, detail = False, f"error: {e}"
