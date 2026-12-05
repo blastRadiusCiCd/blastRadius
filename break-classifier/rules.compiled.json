@@ -1,12 +1,12 @@
 {
  "stamp": {
   "rule_set": "RULESET:00000001",
-  "version": 1,
-  "pin": "RULESET:00000001@1:e3fd9332e2bf9ada",
-  "index_hash": "e3fd9332e2bf9ada",
+  "version": 2,
+  "pin": "RULESET:00000001@2:bdebd7f98035d3db",
+  "index_hash": "bdebd7f98035d3db",
   "index_slot": "IDX:0000001D",
-  "compiled_at": "2026-12-03T07:23:15Z",
-  "compiled_from": "indexes/incoming/aql_params.json (classifier section) citing indexes/system/param-index.acl"
+  "compiled_at": "2026-12-05T19:30:42Z",
+  "compiled_from": "live break-classifier compiled rule set RULESET:00000001 v2 (build 1.1.0) + rule R-016 appended, under Robb's live-test order 2026-12-05 (grant-proposal chain test, first case BRK-20261205T185538Z-forge-maxout-ssl-crash). Stamp version HELD at 2 in place: the v1->v2 precedent shipped its bump as a new build (1.1.0) whose battery was re-pinned to @2 in the same motion, and this tool's battery pins RULESET:00000001@2 in every case; the version goes to 3 when the set is next recompiled into a new build. Index hash recomputed over the 16-rule array per the pin convention. Still NOT recompiled from the parameter index \u2014 index slot IDX:0000001D holds the auditor's rule set."
  },
  "rules": [
   {
@@ -106,6 +106,20 @@
    "sub_cause": null,
    "condition": "subject_healthy_and_no_substantive_match",
    "cites_episode": "ruling 2026-12-03 01:19 (break report itself was wrong)"
+  },
+  {
+   "rule_id": "R-015",
+   "class": "MISSING_CAPABILITY",
+   "sub_cause": "missing_trigger",
+   "condition": "expected_recurrence_trigger_absent_or_unwired_evidence",
+   "cites_episode": "BRK-20261204T202112Z-journalist-ingest; Robb manual override 2026-12-05"
+  },
+  {
+   "rule_id": "R-016",
+   "class": "MISSING_CAPABILITY",
+   "sub_cause": "launch_env_repair",
+   "condition": "launch_env_scrubbed_and_recorded_config_fix_evidence",
+   "cites_episode": "BRK-20261205T185538Z-forge-maxout-ssl-crash; Robb live-test order 2026-12-05"
   }
  ]
 }
