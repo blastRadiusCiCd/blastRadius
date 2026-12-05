@@ -240,6 +240,23 @@
      "home-node",
      "work"
     ]
+   },
+   {
+    "id": "break-filer",
+    "tool": "watch-tools/break_filer.py",
+    "invoke": "break_filer.py --input INPUT.json [--config CFG] (or JSON on stdin)",
+    "factors": [
+     "watcher-to-Maintenance auto-router: composes charter-1 break manifests from structured gap/break input",
+     "BRK episode_id assignment (UTC timestamp + producer slug, collision-suffixed)",
+     "idempotent dedupe by subject+signal across inbox/done/originals",
+     "write verified by read-back before the FILED verdict",
+     "refuses invalid input (unknown signal, missing evidence.error_summary) with nothing written"
+    ],
+    "verdict": false,
+    "battery": "29/29 watch-tools bundle battery (6 break_filer cases: file, charter-1 form, dedupe NOOP, signal-in-key, invalid-input refusal) + live-inbox smoke 2026-12-04 (filed, read-back verified, dedupe NOOP, test manifest removed)",
+    "destinations": [
+     "phone"
+    ]
    }
   ],
   "shipping": [
@@ -541,6 +558,26 @@
     ],
     "verdict": true,
     "battery": "5/5",
+    "destinations": [
+     "phone"
+    ]
+   },
+   {
+    "id": "seat-burst",
+    "tool": "seat-burst/seat_burst.py",
+    "invoke": "seat_burst.py --seats <list|all> --returns <dir> [--packet <file> fallback/fixture only]",
+    "factors": [
+     "one command bursts one question to many seats in parallel (ThreadPoolExecutor); pattern copied from grok-feeder (declarative input, parallel fire, harvest to files + manifest)",
+     "VIEW FIRST: payload pulled at fire time from the ymfm Journalist view pbi-burst via journalist_ask.py transport; fails closed if the view cannot be pulled fresh; --packet is fallback/fixture only, never the normal path",
+     "dropped call (nonzero exit, timeout, transport error, empty output) retries immediately to --max-retries; 429/rate-limit signal stops that seat's scope only, other seats complete",
+     "manifest.json per burst: seat, started/finished, success, status (ok|failed|rate_limited|queued|unavailable|credential_gate), attempts, model, return_file, error; payload.txt records the exact payload fired",
+     "pre-fire credential gate (hard gate 2): a seat with credential_file set does not fire unless the file is 0o600 or stricter",
+     "fleet seats: flare enqueues a fleet item pair; dart/sage/luna/forge/obsidian/atlas are unavailable with the fleet-adapter gap as the recorded reason (no invented routes)",
+     "pack_burst_return.py: packs a burst return into a BURST-RETURN bundle for Relay's queue-intake (sha256 of the exact return-file bytes, ideas parsed, ACT-ID from the verified table grok ACT:00000008 / groq ACT:00000011 or explicit --act-id, never invented; failed seats refused)",
+     "end state is single-home Relay on ymfm (spec section 9); phone-side config is the INTERIM firing path, exit = YMFM-API-SEATS gate"
+    ],
+    "verdict": false,
+    "battery": "13/13",
     "destinations": [
      "phone"
     ]
@@ -893,11 +930,11 @@
     "id": "break-classifier",
     "tool": "break-classifier/classifier.py",
     "invoke": "classifier.py --stdin",
-    "version": "1.0.0",
-    "content_hash": "1e4872207025aea4e55fbb8255a2cf73db30a8038e5dba4f5e74c02569900c1d",
-    "battery": "8/8",
+    "version": "1.0.2",
+    "content_hash": "0dc0dd2b2f56872cc0f99b4b4b621007f2cc075cac0abed521a781ee269f57de",
+    "battery": "10/10",
     "battery_drafted_by": null,
-    "promoted_at": "2026-12-03T07:25:27Z",
+    "promoted_at": "2026-12-05T06:29:15Z",
     "author_seat": "robert",
     "replaces": "Human/agent judgment on routine break diagnosis - only UNKNOWN and CODE BUG repair-vs-replace proposals reach the evaluator agent.",
     "cadence": "ad-hoc",
@@ -911,6 +948,18 @@
       "version": "1.0.0",
       "content_hash": "1e4872207025aea4e55fbb8255a2cf73db30a8038e5dba4f5e74c02569900c1d",
       "promoted_at": "2026-12-03T07:25:27Z",
+      "status": "archived"
+     },
+     {
+      "version": "1.0.1",
+      "content_hash": "8be7d55b37971f19ad6299bcf6be79a059a93f7c1ccadc11ade4f8ad2316c25e",
+      "promoted_at": "2026-12-03T08:38:33Z",
+      "status": "archived"
+     },
+     {
+      "version": "1.0.2",
+      "content_hash": "0dc0dd2b2f56872cc0f99b4b4b621007f2cc075cac0abed521a781ee269f57de",
+      "promoted_at": "2026-12-05T06:29:15Z",
       "status": "active"
      }
     ],
@@ -919,17 +968,47 @@
       "event": "promote",
       "version": "1.0.0",
       "ts": "2026-12-03T07:25:27Z"
+     },
+     {
+      "event": "promote",
+      "version": "1.0.1",
+      "ts": "2026-12-03T08:38:33Z"
+     },
+     {
+      "event": "promote",
+      "version": "1.0.2",
+      "ts": "2026-12-05T06:29:15Z"
      }
     ],
     "born_terminable": {
      "cycle": "pass",
      "presence_hash": "2e3fae26360673e27563dd8ea0082c7d814004efe10a22374323641fa830fd94",
-     "cycle_at": "2026-12-03T07:25:27Z"
+     "cycle_at": "2026-12-05T06:29:15Z"
     },
     "sync_status": {
-     "home-node": "ok"
+     "home-node": "fail: ^\n  File \"/home/hatch/workspace/toolshop/factory-sync/pack_factory.py\", line 85, in whitelist_decisions\n    raise ValueError(f\"registry entry '{entry['id']}' names unknown destinations {bad}\")\nValueError: registry entry 'image-converter' names unknown destinations ['any envelope-named destination']\n"
     },
-    "sync_pending": false
+    "sync_pending": true,
+    "builds": [
+     {
+      "buid": "BUID:0000001E@v1.0.1#1",
+      "tool": "break-classifier",
+      "tool_hex": "0000001E",
+      "version": "1.0.1",
+      "kind": "bootcamp",
+      "record_pin": "RULESET:00000001@1:e3fd9332e2bf9ada",
+      "artifact_sha256": "8be7d55b37971f19ad6299bcf6be79a059a93f7c1ccadc11ade4f8ad2316c25e",
+      "battery": "10/10",
+      "verdict": "promoted",
+      "promotion_fingerprint": {
+       "artifact_sha256": "8be7d55b37971f19ad6299bcf6be79a059a93f7c1ccadc11ade4f8ad2316c25e",
+       "dependency_fingerprint": "5f3177a0cffad18bb4f9a23ea182ee3f46d7cae1987a8e01b6b257f7270726a8"
+      },
+      "filing": "TOOL-RULE-BUILD-2026-12-03",
+      "episode": "DESIGN-2026-12-03 S6 steps 3-4: classifier citation-switch promotion run",
+      "ts": "2026-12-03T08:39:31Z"
+     }
+    ]
    },
    {
     "id": "the-wrench",
@@ -1005,6 +1084,41 @@
      "home-node": "ok"
     },
     "sync_pending": false
+   },
+   {
+    "id": "view-builder",
+    "tool": "view-builder/view_builder.py",
+    "invoke": "view_builder.py build --spec SPEC.json --out-dir DIR [--view-index PATH]",
+    "factors": [
+     "view definition authoring as a parameter record (S9 VIEW form + JV-form IDX parameter records)",
+     "registrar governance scan mirror (CLEAR / COLLAPSE-INTO / DUPLICATE)",
+     "composed-view preview (AQL colon-encoded rows, text by reference only)",
+     "Relay handoff manifest (ACT:0000000D mover; named intake-class gap)"
+    ],
+    "verdict": false,
+    "battery": "17/17",
+    "destinations": [
+     "phone",
+     "home-node"
+    ]
+   },
+   {
+    "id": "image-converter",
+    "tool": "image-converter/converter.py",
+    "invoke": "converter.py --envelope ENV.json | --input F --conversion TO-PNG --destination DIR [--flag FLAG]",
+    "factors": [
+     "envelope: input + conversion + destination (address indicator, required, never inferred)",
+     "Pillow conversion TO-PNG/TO-JPG/TO-WEBP/TO-BMP/TO-TIFF",
+     "output format verified by re-open",
+     "no overwrite (skip rule)",
+     "receipt to state/receipts.jsonl",
+     "flag optional only under recorded waiver 2026-12-03; follow-up makes per-conversion flags required"
+    ],
+    "verdict": false,
+    "battery": "6/6",
+    "destinations": [
+     "any envelope-named destination"
+    ]
    }
   ],
   "pipeline": [
