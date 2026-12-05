@@ -1,0 +1,11 @@
+{
+  "name": "routing-index-spec-authoring",
+  "purpose": "Deterministically authors the complete, consolidated routing index specification covering the Total Routing Index, Work Type Index, Function Index, Rules Index, Actor-ID Journalist View, and all related design decisions from the 2026-12-04 routing consolidation. Replaces all prior manual spec-authoring passes with a single deterministic tool.",
+  "entry": "main.py",
+  "invoke": ["python3", "main.py"],
+  "inputs": "the 2026-12-04 routing consolidation design record set (total routing index schema, work-type table, caps and seat_order rulings, function index and rules index decisions), embedded at build time as the SPEC text in main.py; the tool reads no files at runtime",
+  "outputs": ["routing-index-spec.md"],
+  "author_seat": "grok",
+  "replaces": "tsb-manual-20261204163914 and all prior repeated routing-index-spec-authoring passes",
+  "destinations": ["phone"]
+}
