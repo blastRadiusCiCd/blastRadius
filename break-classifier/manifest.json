@@ -9,7 +9,7 @@
  "invoke": "classifier.py --stdin",
  "name": "break-classifier",
  "no_window_verification": null,
- "outputs": "one diagnosis record JSON on stdout: {classification, sub_cause, deciding_evidence, rule_ids, conflicts, rules_version}",
+ "outputs": "one diagnosis record JSON on stdout: {classification, sub_cause, deciding_evidence, rule_ids, rule_citations, conflicts, rules_version, rule_set_pin, serving_buid} — rule_citations carries the fully-qualified individual-rule citation per deciding rule (RULESET:id:R-nnn@version:rulehash16) alongside the set pin; serving_buid cites the promoted build (BUID) when the manifest's promotion fingerprint record carries one, else null",
  "purpose": "Deterministic break diagnosis: classifies a break manifest + promotion fingerprint + Journalist evidence into exactly one cause class (OPERATIONAL sub-classes, ENVIRONMENT CHANGED, BAD INPUT, MISSING CAPABILITY, EXTERNAL, CODE BUG, NO FAULT, UNKNOWN) with the deciding evidence cited. No model calls; rules are versioned data (rules.json) inside the tool folder.",
  "replaces": "Human/agent judgment on routine break diagnosis - only UNKNOWN and CODE BUG repair-vs-replace proposals reach the evaluator agent.",
  "touches_launchers": false
