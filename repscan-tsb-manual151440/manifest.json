@@ -1,0 +1,13 @@
+{
+ "name": "repscan-tsb-manual151440",
+ "purpose": "Scans for repetitions of the tsb-manual151440 draft pattern (fingerprint d94425c744602e9f) that has occurred 5 times at a cost of $0.2298. Aggregates occurrence counts, example passes, and spend totals, then emits a structured repetition-report.json to drive deterministic replacement tooling. Replaces all prior manual drafting of this exact shape.",
+ "entry": "main.py",
+ "invoke": "python3 main.py",
+ "inputs": "Toolshop backlog state or historical pass records containing draft passes with subject=tsb-manual151440 (falls back to charter-embedded known data)",
+ "outputs": "repetition-report.json (plus stdout summary) containing occurrence count, spend total, example passes, fingerprint, and build recommendation",
+ "author_seat": "grok",
+ "replaces": "kind=draft subject=tsb-manual151440 fingerprint=d94425c744602e9f",
+ "destinations": [
+  "phone"
+ ]
+}
