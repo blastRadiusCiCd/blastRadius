@@ -1,0 +1,11 @@
+{
+  "name": "fingerprint-source-prevention-supplement",
+  "purpose": "Implements Track C (SOURCE PREVENTION) per Robb ruling 2026-12-04. Corrects all upstream templates, headers, handoff strings, and authoring instructions that previously injected fingerprinting prose. Provides deterministic authoring-time validation that prevents injection into code, docs, comments, logs, and handoff strings. Backstops (fingerprint_scan.py, fingerprint-sweeper) remain in place but are no longer the primary control. Preserves scoped exceptions for tool-internal pattern/weight/registry files. Replaces tsb-manual-20261204013956.",
+  "entry": "fingerprint_prevention.py",
+  "invoke": "python3 fingerprint_prevention.py",
+  "inputs": ["artifact_dir"],
+  "outputs": ["scan_report.json"],
+  "author_seat": "grok",
+  "replaces": "tsb-manual-20261204013956",
+  "destinations": ["phone"]
+}
