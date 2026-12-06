@@ -1,0 +1,13 @@
+{
+ "name": "maintenance-fix-5-dispatch-unification",
+ "purpose": "Implements a single module-level DISPATCH table in the maintenance actor keyed only by sub_cause. Episode.run() logs the class as advisory then selects the handler by sub_cause alone. Implemented handlers perform the complete do_repair/verify/close sequence returning distinct repaired_via_* results. Any sub_cause without an implemented handler (or whose internal predicates fail) logs the explicit no repair implemented message and returns no_repair_implemented:<sub_cause> with state closed_no_repair. This eliminates the prior dual tables and the silent degradation to build-item filing for repair-class episodes.",
+ "entry": "main.py",
+ "invoke": "python3 main.py",
+ "inputs": "maintenance episode manifest dictionary with keys cls (or class), sub_cause, capability, trigger, repair_code, kind and source",
+ "outputs": "maintenance-fix-5.log (at the workspace root) containing full actor logs and Final result lines for all demo cases; identical content echoed to stdout",
+ "author_seat": "grok",
+ "replaces": "the repeated hand-written dispatch pass shape for maintenance-fix-5-dispatch-unification",
+ "destinations": [
+  "phone"
+ ]
+}
