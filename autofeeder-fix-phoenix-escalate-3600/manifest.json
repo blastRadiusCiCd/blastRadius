@@ -1,0 +1,15 @@
+{
+  "name": "autofeeder-fix-phoenix-escalate-3600",
+  "purpose": "AF-FIX-4: Changes PHOENIX_ESCALATE_S default from 86400 to 3600 for JUDGMENT-marker items and records S12. Replaces all prior non-deterministic ladder-ratification-2026-11-29 passes with a deterministic, born-terminable tool.",
+  "entry": "main.py",
+  "invoke": ["python", "main.py"],
+  "inputs": {
+    "items": "JSON array (file or stdin) of ladder/backlog items to process"
+  },
+  "outputs": {
+    "result": "JSON object containing updated_items array and structured report"
+  },
+  "author_seat": "grok",
+  "replaces": "ladder-ratification-2026-11-29:autofeeder-fix-phoenix-escalate-3600",
+  "destinations": ["phone"]
+}
