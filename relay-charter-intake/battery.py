@@ -65,7 +65,7 @@ Regression test for the orphan coverage-checker charter that had no backlog job 
         # {"job_id": ...} on stdout, job row appended to $TB_BACKLOG) so
         # the entry's real behaviour — parse, record build, enqueue
         # invocation, confirmation — is still exercised hermetically.
-        real_backlog = Path.home() / "workspace" / "toolshop" / "toolshop-backlog" / "toolshop_backlog.py"
+        real_backlog = work_tree.parent / "toolshop-backlog" / "toolshop_backlog.py"
         if real_backlog.is_file():
             env["TB_BACKLOG_SCRIPT"] = str(real_backlog)
         else:
