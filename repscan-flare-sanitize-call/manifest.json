@@ -1,0 +1,11 @@
+{
+  "name": "repscan-flare-sanitize-call",
+  "purpose": "Deterministic sanitization and fingerprinting of flare call payloads. Replaces the repeated flare-activity pattern (subject=flare-sanitize-call, fingerprint=947fc4a5e327e0de) observed 206 times, enabling caching, batching, and repetition scanning.",
+  "entry": "entry.py",
+  "invoke": "python3 entry.py",
+  "inputs": ["payload"],
+  "outputs": ["sanitized", "fingerprint"],
+  "author_seat": "grok",
+  "replaces": "flare-sanitize-call:947fc4a5e327e0de (call-log-L3, call-log-L5, call-log-L6, call-log-L7, call-log-L10856, ...)",
+  "destinations": ["phone"]
+}
