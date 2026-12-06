@@ -1,0 +1,15 @@
+{
+  "name": "repscan-rex-intake-alive-heartbeat",
+  "purpose": "Deterministic processor that ingests rex-activity events with subject=rex-intake-alive-heartbeat and fingerprint=e280070bb1889122, validates the alive signal, emits a standardized live-heartbeat artifact, and routes to phone destinations. Eliminates all future manual pen passes on INTAKE-ALIVE output snapshots.",
+  "entry": "main.py",
+  "invoke": "python3 main.py",
+  "inputs": {
+    "activity": "rex-activity:rex-intake-alive-heartbeat"
+  },
+  "outputs": {
+    "heartbeat": "live-heartbeat"
+  },
+  "author_seat": "grok",
+  "replaces": "kind=rex-activity subject=rex-intake-alive-heartbeat fingerprint=e280070bb1889122",
+  "destinations": ["phone"]
+}
