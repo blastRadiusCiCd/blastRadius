@@ -1,0 +1,17 @@
+{
+  "name": "repscan-courier-inbox-diff",
+  "purpose": "Deterministically computes the difference between a previous and current courier inbox snapshot. Identifies added, changed, and removed messages. Replaces all 1001 occurrences of the phoenix-activity pattern (subject=courier-inbox-diff, fingerprint=f2aca75d43713a48).",
+  "entry": "entry.py",
+  "invoke": ["python", "entry.py"],
+  "inputs": {
+    "previous": "json",
+    "current": "json"
+  },
+  "outputs": {
+    "diff": "json",
+    "summary": "text"
+  },
+  "author_seat": "grok",
+  "replaces": "phoenix-activity subject=courier-inbox-diff fingerprint=f2aca75d43713a48",
+  "destinations": ["phone"]
+}
