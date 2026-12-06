@@ -1,0 +1,13 @@
+{
+ "name": "maintenance-fix-3-grant-target-match",
+ "purpose": "Iterates all launch-env-repair grant rows inside Episode.repair_launch_env and selects the row whose target (job + tool + code) matches the manifest before predicate evaluation. This ensures both the FORGEMAX grant and the FORGE keeper grant are respected instead of the first row always winning. The tool replaces the repeated pass shape that produced battery and born-terminable cycle failures across multiple rework attempts.",
+ "entry": "fix.py",
+ "invoke": "python3 fix.py",
+ "inputs": "maintenance_actor.py containing the Episode class, the set of launch-env-repair grant rows, and the current manifest target details",
+ "outputs": "corrected repair logic together with a repair log that records the selected grant and actions taken",
+ "author_seat": "grok",
+ "replaces": "the repeated pass shape with kind=None subject=None fingerprint=None",
+ "destinations": [
+  "phone"
+ ]
+}
