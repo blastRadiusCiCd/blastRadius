@@ -1,0 +1,18 @@
+{
+  "name": "work-type-id-stamping-amendment",
+  "purpose": "Deterministic intake stamping of work_type_id per the amended rules (Robb 2026-12-04). Preserves ID when present in the payload envelope. For legacy payloads without an ID, maps from kind when possible; otherwise applies UNKNOWN stamp and break-filer flag. Replaces all previous manual passes (tsb-manual-20261204161857).",
+  "entry": "stamp.py",
+  "invoke": "stamp.py",
+  "inputs": [
+    "payload.json"
+  ],
+  "outputs": [
+    "payload.json",
+    "report.json"
+  ],
+  "author_seat": "grok",
+  "replaces": "tsb-manual-20261204161857",
+  "destinations": [
+    "phone"
+  ]
+}
