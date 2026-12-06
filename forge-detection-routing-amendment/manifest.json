@@ -1,0 +1,17 @@
+{
+  "name": "forge-detection-routing-amendment",
+  "purpose": "Extend the existing guardian-cycle health check / daemon-health discovery tool (2026-12-03 maintenance design) to detect FORGE keeper (@FORGEMAX on ymfm) silence. FORGE is an ACTOR (CMP:00000011), not a pipeline component. Primary detection route is the break manifest to Maintenance (ACT:0000001C), not the pipeline stuck-detector (tsb-manual-20261204001205) \u2014 cross-reference only. Emit standardized break manifest on stall with no Robb involvement. Answer why the prior discovery tool missed the 4.2-day stall.",
+  "entry": "route_forge_stall.py",
+  "invoke": "python route_forge_stall.py",
+  "inputs": [
+    "optional CLI argument --last-harvest-iso <ISO-8601 timestamp>: the last FORGE harvest time (defaults to now, i.e. healthy, when omitted)"
+  ],
+  "outputs": [
+    "break-manifest.json"
+  ],
+  "author_seat": "grok",
+  "replaces": "tsb-manual-20261204003117",
+  "destinations": [
+    "phone"
+  ]
+}
