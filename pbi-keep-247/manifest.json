@@ -1,0 +1,17 @@
+{
+  "name": "pbi-keep-247",
+  "purpose": "Deterministic generator for the complete Power BI time-intelligence template library (calendar table design, relationships, and period-over-period DAX measures) defined in Jewel-SPEC-247.",
+  "entry": "generate_time_intel.py",
+  "invoke": "python generate_time_intel.py",
+  "inputs": [
+    "none (the Jewel-SPEC-247 time-intelligence template content is embedded in the entry script)"
+  ],
+  "outputs": [
+    "time_intelligence_library.md"
+  ],
+  "author_seat": "grok",
+  "replaces": "tsb-manual-20261204165909",
+  "destinations": [
+    "phone"
+  ]
+}
