@@ -1,0 +1,13 @@
+{
+ "name": "watcherfix-canary-d",
+ "purpose": "Emits the exact line CANARY-OK watcherfix-canary-d to stdout and exits with code zero. This provides the deterministic observable needed for the intake watcher to correctly trigger the promotion pipeline sweep on candidate arrival.",
+ "entry": "main.py",
+ "invoke": "python3 main.py",
+ "inputs": "No inputs or arguments; the tool is self-contained and performs no reads from the environment or filesystem.",
+ "outputs": "Exactly one line on stdout and a zero exit status.",
+ "author_seat": "grok",
+ "replaces": "the repeated manual canary pass for intake watcher verification",
+ "destinations": [
+  "phone"
+ ]
+}
