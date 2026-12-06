@@ -1,0 +1,32 @@
+{
+  "name": "repscan-for-phoenix-intake-check",
+  "purpose": "Deterministic repetition scanner that replaces all manual phoenix-activity passes with subject=for-phoenix-intake-check and fingerprint=f65f0bdd133db035. Analyzes activity logs, counts matching occurrences, and produces an intake recommendation.",
+  "entry": "repscan.py",
+  "invoke": ["python3", "repscan.py"],
+  "inputs": {
+    "phoenix_activity_log": {
+      "type": "file",
+      "format": "jsonl",
+      "description": "Activity log to be scanned for repetition patterns"
+    },
+    "fingerprint": {
+      "type": "string",
+      "default": "f65f0bdd133db035",
+      "description": "Pattern fingerprint to match"
+    }
+  },
+  "outputs": {
+    "scan_result": {
+      "type": "json",
+      "description": "Scan outcome containing status, occurrence count, recommendation, and supporting metadata"
+    },
+    "scan_report": {
+      "type": "file",
+      "format": "md",
+      "description": "Human-readable repetition scan report"
+    }
+  },
+  "author_seat": "grok",
+  "replaces": "phoenix-activity subject=for-phoenix-intake-check fingerprint=f65f0bdd133db035",
+  "destinations": ["phone"]
+}
