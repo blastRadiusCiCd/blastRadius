@@ -1,0 +1,11 @@
+{
+  "name": "repscan-sentinel-heartbeat-missing-violation",
+  "purpose": "Deterministically processes sentinel-heartbeat-missing-violation events (fingerprint 2875a6b35aa5f173) originating from repetition-scanner/sentinel-activity. Replaces all prior proof-L1 through proof-L5 manual passes with a fixed, auditable decision path that routes critical heartbeat loss to phone notification.",
+  "entry": "main.py",
+  "invoke": "python3 main.py",
+  "inputs": ["event.json"],
+  "outputs": ["decision.json"],
+  "author_seat": "grok",
+  "replaces": "repetition-scanner/sentinel-activity:subject=sentinel-heartbeat-missing-violation:fingerprint=2875a6b35aa5f173",
+  "destinations": ["phone"]
+}
