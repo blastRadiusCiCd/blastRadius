@@ -1,0 +1,33 @@
+{
+ "tool": "pipeline-battery-staging-fix",
+ "version": 1,
+ "inventory_classes": [
+  "PenCircuitCore"
+ ],
+ "artifacts": [
+  {
+   "id": "tool-tree",
+   "kind": "directory",
+   "path": "{toolshop}/pipeline-battery-staging-fix",
+   "own": true,
+   "teardown": "remove",
+   "rebuild": {
+    "method": "payload"
+   },
+   "state_class": "disposable",
+   "note": "the tool's own payload tree"
+  },
+  {
+   "id": "registry-entry",
+   "kind": "shared_entry",
+   "path": "{toolshop}/REGISTRY.json",
+   "own": false,
+   "teardown": "leave-inert",
+   "rebuild": {
+    "method": "none"
+   },
+   "state_class": "rides_along",
+   "note": "toolshop REGISTRY.json"
+  }
+ ]
+}
