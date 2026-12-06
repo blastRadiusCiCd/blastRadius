@@ -1,0 +1,13 @@
+{
+ "name": "tsb-0b714edb",
+ "purpose": "Scans the phoenix activity log for maintenance-rework entries whose subject is tsb-0b714edb. It counts matching occurrences against thresholds and emits a structured status, recommendation, occurrence count, and replacement declaration. The tool replaces the repeated manual maintenance-rework passes with deterministic behaviour that the executor invokes from the activity log.",
+ "entry": "scan.py",
+ "invoke": "python3 scan.py --log <activity-log-path>",
+ "inputs": "JSONL activity log containing maintenance-rework entries with kind and subject fields",
+ "outputs": "scan_result.json containing status, recommendation, occurrences, threshold_met, replaces and sample data; plus scan_result.md report",
+ "author_seat": "grok",
+ "replaces": "the repeated manual maintenance-rework passes for tsb-0b714edb boot-camp rejections",
+ "destinations": [
+  "phone"
+ ]
+}
