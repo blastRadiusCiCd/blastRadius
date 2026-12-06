@@ -1,0 +1,13 @@
+{
+ "name": "seat-registration-jensen",
+ "purpose": "Renders the fleet-dispatcher.helpers and seat-burst.seats rows for the registered actor from the embedded record. The rows carry the helper path, default model, environment variable, all lane constraints, and command template. Validation refuses records with a default model on the never-route list, missing lane constraints, or credential material in the rows. The --apply mode appends the rows idempotently to an operator-provided index file, refusing on any conflict. The battery exercises all required behaviors including perishable model guard and rate cap encoding.",
+ "entry": "main.py",
+ "invoke": "python3 main.py",
+ "inputs": "embedded registration RECORD dict with actor key, helper paths, default model, env var name, lane constraints, never-route list, and burst command template",
+ "outputs": "two routing index rows printed to stdout on default invocation; appended rows in the target index on successful --apply --index <path>",
+ "author_seat": "grok",
+ "replaces": "the repeated pass shape that produced build result not materializable due to no manifest.json section",
+ "destinations": [
+  "phone"
+ ]
+}
