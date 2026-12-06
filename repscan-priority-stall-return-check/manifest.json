@@ -1,0 +1,11 @@
+{
+  "name": "repscan-priority-stall-return-check",
+  "purpose": "Executes the deterministic check for whether all expected work items have a corresponding RESULT or RETURN artifact present in the pen OUTPUT directory. Produces the standardized coordinator-activity report line and a structured JSON summary. Replaces the coordinator-activity pattern executed by the coordinator session.",
+  "entry": "repscan-priority-stall-return-check.py",
+  "invoke": ["python3", "{toolshop}/intake/repscan-priority-stall-return-check/repscan-priority-stall-return-check.py", "--expected", "{expected-items-file}", "--pen-dir", "{pen-output-dir}"],
+  "inputs": ["expected-items-file: text file or JSON array listing expected work item IDs (one per line, # comments ignored)", "pen-output-dir: directory containing the return artifact files"],
+  "outputs": ["stdout: human readable stall line followed by JSON report object", "optional file written via --out containing the JSON report", "exit code: 0 if no stall, 1 if stall detected, 2 on error"],
+  "author_seat": "grok",
+  "replaces": ["phoenix-activity:priority-stall-return-check"],
+  "destinations": ["phone"]
+}
