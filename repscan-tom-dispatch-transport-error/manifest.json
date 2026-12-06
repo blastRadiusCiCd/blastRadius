@@ -1,0 +1,11 @@
+{
+  "name": "repscan-tom-dispatch-transport-error",
+  "purpose": "Deterministically resolves repeated tom-dispatch-transport-error events in the courier dispatch pipeline by applying a standard retry policy and routing notification to phone.",
+  "entry": "main.py",
+  "invoke": ["python3", "main.py"],
+  "inputs": ["dispatch_record"],
+  "outputs": ["resolution"],
+  "author_seat": "grok",
+  "replaces": "kind=tom-activity subject=tom-dispatch-transport-error fingerprint=f69956958f1f60be (occurrences: courier-L3, L4, L5, L77, L78)",
+  "destinations": ["phone"]
+}
