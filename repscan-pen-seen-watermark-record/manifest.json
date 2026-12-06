@@ -1,0 +1,21 @@
+{
+  "name": "repscan-pen-seen-watermark-record",
+  "purpose": "Deterministic replacement for the 971 observed phoenix-activity passes (subject=pen-seen-watermark-record, fingerprint=e53d2d238dabd7d4) that were previously performed by hand inside paid agent ticks. Creates a structured, idempotent record artifact when a pen has seen a watermark.",
+  "entry": "record.py",
+  "invoke": ["python3", "record.py", "--pen-id", "{pen_id}", "--watermark-id", "{watermark_id}"],
+  "inputs": {
+    "pen_id": "Unique identifier of the pen that observed the watermark",
+    "watermark_id": "Unique identifier of the watermark that was seen",
+    "timestamp": {
+      "type": "string",
+      "optional": true,
+      "description": "ISO 8601 timestamp of observation (defaults to UTC now)"
+    }
+  },
+  "outputs": {
+    "record": "JSON object containing the canonical pen-seen-watermark-record event"
+  },
+  "author_seat": "grok",
+  "replaces": "kind=phoenix-activity subject=pen-seen-watermark-record fingerprint=e53d2d238dabd7d4",
+  "destinations": ["phone"]
+}
