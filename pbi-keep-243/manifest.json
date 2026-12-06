@@ -1,0 +1,25 @@
+{
+  "name": "pbi-keep-243",
+  "purpose": "Deterministic generation of Power BI semantic model 243 via Tabular Editor CLI from a structured JSON specification (exactly as defined in the 8-section JEWEL-SPEC-243).",
+  "entry": "build_model.py",
+  "invoke": ["python", "build_model.py"],
+  "inputs": [
+    {
+      "name": "spec.json",
+      "description": "Structured JSON model specification matching the schema and semantics of JEWEL-SPEC-243"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "model.bim",
+      "description": "Tabular Object Model file produced by Tabular Editor CLI"
+    },
+    {
+      "name": "generated/",
+      "description": "Directory containing all generated artifacts and success marker"
+    }
+  ],
+  "author_seat": "grok",
+  "replaces": "tsb-manual-20261204170000-243",
+  "destinations": ["phone"]
+}
