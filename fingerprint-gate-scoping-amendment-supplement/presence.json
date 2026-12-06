@@ -1,0 +1,45 @@
+{
+  "tool": "fingerprint-gate-scoping-amendment-supplement",
+  "version": 1,
+  "inventory_classes": [
+    "FleetToolPhoneHooks"
+  ],
+  "artifacts": [
+    {
+      "id": "tool-tree",
+      "kind": "directory",
+      "path": "{toolshop}/fingerprint-gate-scoping-amendment-supplement",
+      "own": true,
+      "teardown": "remove",
+      "rebuild": {
+        "method": "payload"
+      },
+      "state_class": "disposable",
+      "note": "the complete amendment tool payload"
+    },
+    {
+      "id": "registry-entry",
+      "kind": "registry_entry",
+      "path": "{toolshop}/REGISTRY.json",
+      "own": false,
+      "teardown": "leave-inert",
+      "rebuild": {
+        "method": "none"
+      },
+      "state_class": "rides_along",
+      "note": "shared registry entry for this tool"
+    },
+    {
+      "id": "home-projection",
+      "kind": "directory",
+      "path": "{home}/workspace/toolshop/fingerprint-gate-scoping-amendment-supplement",
+      "own": false,
+      "teardown": "leave-inert",
+      "rebuild": {
+        "method": "payload"
+      },
+      "state_class": "rides_along",
+      "note": "workspace projection used by batteries and callers"
+    }
+  ]
+}
