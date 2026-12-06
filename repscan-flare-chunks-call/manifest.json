@@ -1,0 +1,11 @@
+{
+  "name": "repscan-flare-chunks-call",
+  "purpose": "Deterministic replacement for the flare-chunks-call activity shape (fingerprint ba7dcca94c61a5cb). Eliminates 57,401 repeated inline passes in the FLARE call log by providing standardized, cache-aware processing.",
+  "entry": "entry.py",
+  "invoke": "python entry.py",
+  "inputs": ["stdin:json"],
+  "outputs": ["stdout:json"],
+  "author_seat": "grok",
+  "replaces": ["call-log-L4", "call-log-L12", "call-log-L13", "call-log-L14", "call-log-L15"],
+  "destinations": ["phone"]
+}
