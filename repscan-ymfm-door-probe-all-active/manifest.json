@@ -1,0 +1,11 @@
+{
+  "name": "repscan-ymfm-door-probe-all-active",
+  "purpose": "Deterministic replacement for the repeated ymfm-activity subject=ymfm-door-probe-all-active pattern (fingerprint 9a1da2217464ab20) observed 152 times across door-watch passes. Eliminates redundant probe/check/fault-handling LLM calls.",
+  "entry": "main.py",
+  "invoke": ["python3", "main.py"],
+  "inputs": ["event"],
+  "outputs": ["resolution"],
+  "author_seat": "grok",
+  "replaces": "kind=ymfm-activity subject=ymfm-door-probe-all-active fingerprint=9a1da2217464ab20",
+  "destinations": ["phone"]
+}
