@@ -1,0 +1,11 @@
+{
+  "name": "pipeline-trigger-canary",
+  "purpose": "Prove the toolshop pipeline now advances stage-to-stage on trigger-substrate firings (enqueue -> consumer -> feeder -> consumer -> boot camp) with no timed-pass waits and no manual stage runs. This tool is the observable payload.",
+  "entry": "pipeline_trigger_canary.py",
+  "invoke": ["python3", "pipeline_trigger_canary.py"],
+  "inputs": ["pipeline trigger event emitted by trigger-substrate"],
+  "outputs": ["exact stdout line 'CANARY-OK pipeline-trigger-canary' and exit code 0"],
+  "author_seat": "grok",
+  "replaces": "repeated manual canary executions and timed-pass waits in the promotion pipeline",
+  "destinations": ["phone"]
+}
