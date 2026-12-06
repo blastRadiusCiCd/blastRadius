@@ -1,0 +1,47 @@
+{
+  "tool": "coverage-checker",
+  "version": 1,
+  "inventory_classes": ["FleetToolPhoneHooks"],
+  "artifacts": [
+    {
+      "id": "tool-tree",
+      "kind": "directory",
+      "path": "{toolshop}/intake/coverage-checker",
+      "own": true,
+      "teardown": "remove",
+      "rebuild": {"method": "payload"},
+      "state_class": "disposable",
+      "note": "the complete coverage-checker tool tree"
+    },
+    {
+      "id": "registry-entry",
+      "kind": "registry_entry",
+      "path": "{toolshop}/REGISTRY.json",
+      "own": false,
+      "teardown": "leave-inert",
+      "rebuild": {"method": "none"},
+      "state_class": "rides_along",
+      "note": "shared registry entry declaring this tool"
+    },
+    {
+      "id": "home-projection",
+      "kind": "directory",
+      "path": "{home}/workspace/toolshop/coverage-checker",
+      "own": false,
+      "teardown": "leave-inert",
+      "rebuild": {"method": "none"},
+      "state_class": "rides_along",
+      "note": "home-node projection of the tool"
+    },
+    {
+      "id": "maintenance-inbox-writes",
+      "kind": "shared_entry",
+      "path": "{home}/workspace/agent-system-notes/maintenance-actor/inbox",
+      "own": false,
+      "teardown": "leave-inert",
+      "rebuild": {"method": "none"},
+      "state_class": "disposable",
+      "note": "break manifests filed by the checker"
+    }
+  ]
+}
