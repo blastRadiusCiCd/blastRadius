@@ -1,0 +1,168 @@
+ts=2026-12-03T06:45:58Z hash=5ff51659aed6f328 entity=dispatcher action=continuity_check item_id=dispatcher status=ok msg="continuity check" detail="continuity_monitor=ok"
+level=info msg="continuity q-check" checked=3 stale=0 acted=0 unknown=0 terminal=3
+level=info msg="continuity l-check" checked=0 stale=0 acted=0 unknown=0 terminal=0
+ts=2026-12-03T06:50:59Z hash=5ff51659aed6f328 entity=dispatcher action=continuity_check item_id=dispatcher status=ok msg="continuity check" detail="continuity_monitor=ok"
+level=info msg="continuity q-check" checked=3 stale=0 acted=0 unknown=0 terminal=3
+level=info msg="continuity l-check" checked=0 stale=0 acted=0 unknown=0 terminal=0
+ts=2026-12-03T06:56:01Z hash=5ff51659aed6f328 entity=dispatcher action=continuity_check item_id=dispatcher status=ok msg="continuity check" detail="continuity_monitor=ok"
+Traceback (most recent call last):
+  File "/home/blast-radius/workspace/toolshop/dispatcher/daemon.py", line 573, in <module>
+    main()
+  File "/home/blast-radius/workspace/toolshop/dispatcher/daemon.py", line 560, in main
+    current_snapshot = get_snapshot(WATCH_PATHS)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/blast-radius/workspace/toolshop/dispatcher/daemon.py", line 96, in get_snapshot
+    if not p.exists():
+           ^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 862, in exists
+    self.stat(follow_symlinks=follow_symlinks)
+  File "/usr/lib/python3.12/pathlib.py", line 842, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '/home/blast-radius/workspace-corpus/agent-system-notes/backlog/work-graph.jsonl'
+ts=2026-12-03T06:56:59Z hash=b5272b5a30f6dea9 entity=dispatcher action=guard_restarting item_id=none status=ok msg="guard restarting dispatcher" reason="unit not active"
+ts=2026-12-03T06:57:05Z hash=ccf2538b90410278 entity=dispatcher action=guard_restarted item_id=none status=ok msg="guard restarted dispatcher"
+ts=2026-12-03T06:57:05Z hash=3fca1c19d58e9383 entity=dispatcher action=watcher_started item_id=none status=ok msg="watcher started" debounce_s=1 poll_s=2
+Traceback (most recent call last):
+  File "/home/blast-radius/workspace/toolshop/dispatcher/daemon.py", line 573, in <module>
+    main()
+  File "/home/blast-radius/workspace/toolshop/dispatcher/daemon.py", line 541, in main
+    last_snapshot = get_snapshot(WATCH_PATHS)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/blast-radius/workspace/toolshop/dispatcher/daemon.py", line 96, in get_snapshot
+    if not p.exists():
+           ^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 862, in exists
+    self.stat(follow_symlinks=follow_symlinks)
+  File "/usr/lib/python3.12/pathlib.py", line 842, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '/home/blast-radius/workspace-corpus/agent-system-notes/backlog/work-graph.jsonl'
+ts=2026-12-03T06:57:16Z hash=3fca1c19d58e9383 entity=dispatcher action=watcher_started item_id=none status=ok msg="watcher started" debounce_s=1 poll_s=2
+Traceback (most recent call last):
+  File "/home/blast-radius/workspace/toolshop/dispatcher/daemon.py", line 573, in <module>
+    main()
+  File "/home/blast-radius/workspace/toolshop/dispatcher/daemon.py", line 541, in main
+    last_snapshot = get_snapshot(WATCH_PATHS)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/blast-radius/workspace/toolshop/dispatcher/daemon.py", line 96, in get_snapshot
+    if not p.exists():
+           ^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 862, in exists
+    self.stat(follow_symlinks=follow_symlinks)
+  File "/usr/lib/python3.12/pathlib.py", line 842, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '/home/blast-radius/workspace-corpus/agent-system-notes/backlog/work-graph.jsonl'
+ts=2026-12-03T06:57:26Z hash=3fca1c19d58e9383 entity=dispatcher action=watcher_started item_id=none status=ok msg="watcher started" debounce_s=1 poll_s=2
+Traceback (most recent call last):
+  File "/home/blast-radius/workspace/toolshop/dispatcher/daemon.py", line 573, in <module>
+    main()
+  File "/home/blast-radius/workspace/toolshop/dispatcher/daemon.py", line 541, in main
+    last_snapshot = get_snapshot(WATCH_PATHS)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/blast-radius/workspace/toolshop/dispatcher/daemon.py", line 96, in get_snapshot
+    if not p.exists():
+           ^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 862, in exists
+    self.stat(follow_symlinks=follow_symlinks)
+  File "/usr/lib/python3.12/pathlib.py", line 842, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '/home/blast-radius/workspace-corpus/agent-system-notes/backlog/work-graph.jsonl'
+ts=2026-12-03T06:57:37Z hash=3fca1c19d58e9383 entity=dispatcher action=watcher_started item_id=none status=ok msg="watcher started" debounce_s=1 poll_s=2
+Traceback (most recent call last):
+  File "/home/blast-radius/workspace/toolshop/dispatcher/daemon.py", line 573, in <module>
+    main()
+  File "/home/blast-radius/workspace/toolshop/dispatcher/daemon.py", line 541, in main
+    last_snapshot = get_snapshot(WATCH_PATHS)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/blast-radius/workspace/toolshop/dispatcher/daemon.py", line 96, in get_snapshot
+    if not p.exists():
+           ^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 862, in exists
+    self.stat(follow_symlinks=follow_symlinks)
+  File "/usr/lib/python3.12/pathlib.py", line 842, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '/home/blast-radius/workspace-corpus/agent-system-notes/backlog/work-graph.jsonl'
+ts=2026-12-03T06:57:47Z hash=3fca1c19d58e9383 entity=dispatcher action=watcher_started item_id=none status=ok msg="watcher started" debounce_s=1 poll_s=2
+Traceback (most recent call last):
+  File "/home/blast-radius/workspace/toolshop/dispatcher/daemon.py", line 573, in <module>
+    main()
+  File "/home/blast-radius/workspace/toolshop/dispatcher/daemon.py", line 541, in main
+    last_snapshot = get_snapshot(WATCH_PATHS)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/blast-radius/workspace/toolshop/dispatcher/daemon.py", line 96, in get_snapshot
+    if not p.exists():
+           ^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 862, in exists
+    self.stat(follow_symlinks=follow_symlinks)
+  File "/usr/lib/python3.12/pathlib.py", line 842, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '/home/blast-radius/workspace-corpus/agent-system-notes/backlog/work-graph.jsonl'
+ts=2026-12-03T06:57:58Z hash=3fca1c19d58e9383 entity=dispatcher action=watcher_started item_id=none status=ok msg="watcher started" debounce_s=1 poll_s=2
+Traceback (most recent call last):
+  File "/home/blast-radius/workspace/toolshop/dispatcher/daemon.py", line 573, in <module>
+    main()
+  File "/home/blast-radius/workspace/toolshop/dispatcher/daemon.py", line 541, in main
+    last_snapshot = get_snapshot(WATCH_PATHS)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/blast-radius/workspace/toolshop/dispatcher/daemon.py", line 96, in get_snapshot
+    if not p.exists():
+           ^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 862, in exists
+    self.stat(follow_symlinks=follow_symlinks)
+  File "/usr/lib/python3.12/pathlib.py", line 842, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '/home/blast-radius/workspace-corpus/agent-system-notes/backlog/work-graph.jsonl'
+ts=2026-12-03T06:58:08Z hash=3fca1c19d58e9383 entity=dispatcher action=watcher_started item_id=none status=ok msg="watcher started" debounce_s=1 poll_s=2
+Traceback (most recent call last):
+  File "/home/blast-radius/workspace/toolshop/dispatcher/daemon.py", line 573, in <module>
+    main()
+  File "/home/blast-radius/workspace/toolshop/dispatcher/daemon.py", line 541, in main
+    last_snapshot = get_snapshot(WATCH_PATHS)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/blast-radius/workspace/toolshop/dispatcher/daemon.py", line 96, in get_snapshot
+    if not p.exists():
+           ^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 862, in exists
+    self.stat(follow_symlinks=follow_symlinks)
+  File "/usr/lib/python3.12/pathlib.py", line 842, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '/home/blast-radius/workspace-corpus/agent-system-notes/backlog/work-graph.jsonl'
+ts=2026-12-03T06:58:19Z hash=3fca1c19d58e9383 entity=dispatcher action=watcher_started item_id=none status=ok msg="watcher started" debounce_s=1 poll_s=2
+Traceback (most recent call last):
+  File "/home/blast-radius/workspace/toolshop/dispatcher/daemon.py", line 573, in <module>
+    main()
+  File "/home/blast-radius/workspace/toolshop/dispatcher/daemon.py", line 541, in main
+    last_snapshot = get_snapshot(WATCH_PATHS)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/blast-radius/workspace/toolshop/dispatcher/daemon.py", line 96, in get_snapshot
+    if not p.exists():
+           ^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 862, in exists
+    self.stat(follow_symlinks=follow_symlinks)
+  File "/usr/lib/python3.12/pathlib.py", line 842, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '/home/blast-radius/workspace-corpus/agent-system-notes/backlog/work-graph.jsonl'
+ts=2026-12-03T06:58:29Z hash=3fca1c19d58e9383 entity=dispatcher action=watcher_started item_id=none status=ok msg="watcher started" debounce_s=1 poll_s=2
+Traceback (most recent call last):
+  File "/home/blast-radius/workspace/toolshop/dispatcher/daemon.py", line 573, in <module>
+    main()
+  File "/home/blast-radius/workspace/toolshop/dispatcher/daemon.py", line 541, in main
+    last_snapshot = get_snapshot(WATCH_PATHS)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/blast-radius/workspace/toolshop/dispatcher/daemon.py", line 96, in get_snapshot
+    if not p.exists():
+           ^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 862, in exists
+    self.stat(follow_symlinks=follow_symlinks)
+  File "/usr/lib/python3.12/pathlib.py", line 842, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '/home/blast-radius/workspace-corpus/agent-system-notes/backlog/work-graph.jsonl'
