@@ -1,0 +1,23 @@
+{
+  "name": "repscan-cami-check-transport-error",
+  "purpose": "Deterministic pre-check and standardized resolution for the cami-check-transport-error pattern (fingerprint e1a068564cbd6824) observed across 19 checker-activity passes.",
+  "entry": "main.py",
+  "invoke": "python3 main.py",
+  "inputs": [
+    {
+      "name": "activity_record",
+      "format": "json",
+      "description": "Checker activity record matching subject=cami-check-transport-error and the target fingerprint"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "resolution",
+      "format": "json",
+      "description": "Structured classification, recommendation, confidence, and replacement metadata"
+    }
+  ],
+  "author_seat": "grok",
+  "replaces": "kind=checker-activity subject=cami-check-transport-error fingerprint=e1a068564cbd6824",
+  "destinations": ["phone"]
+}
