@@ -1,0 +1,17 @@
+{
+  "name": "pbi-keep-249",
+  "purpose": "Deterministic house-style lint for Power BI reports: enforces top navigation on every page, slicers in the right-hand zone, and use of only approved color tokens. Consumes a versioned rule set and the parsed report graph from item 241. Replaces all prior repeated manual lint passes.",
+  "entry": "lint.py",
+  "invoke": ["python3", "lint.py", "--rules", "{rules_path}", "--graph", "{graph_path}", "--output", "{output_path}"],
+  "inputs": [
+    "Versioned house-style rule set (JSON containing nav requirements, slicer grid zone, approved color token list, and content hash)",
+    "Parsed report graph JSON produced by item 241 (pages, visuals, position data, and formatting properties)"
+  ],
+  "outputs": [
+    "Structured lint report (JSON) with per-page/per-visual results, full violation list, counts, and hashes",
+    "Append-only execution log entry written to the declared log artifact"
+  ],
+  "author_seat": "grok",
+  "replaces": "repeated pass shape for house-style lint: top nav, right slicers, approved color tokens",
+  "destinations": ["phone"]
+}
