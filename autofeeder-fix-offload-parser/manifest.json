@@ -1,0 +1,16 @@
+{
+  "name": "autofeeder-fix-offload-parser",
+  "purpose": "Harden offload markdown parser; guarantee zero unparsed items. Unparsed segments route as judgment with full tier trail. Record S12.",
+  "entry": "fix_offload_parser.py",
+  "invoke": ["python3", "fix_offload_parser.py"],
+  "inputs": {
+    "context_packet": "text/markdown"
+  },
+  "outputs": {
+    "structured": "application/json",
+    "judgments": "text/markdown"
+  },
+  "author_seat": "grok",
+  "replaces": "ladder-ratification-2026-11-29:autofeeder-fix-offload-parser",
+  "destinations": ["phone"]
+}
