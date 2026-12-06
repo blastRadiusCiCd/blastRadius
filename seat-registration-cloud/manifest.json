@@ -1,0 +1,13 @@
+{
+ "name": "seat-registration-cloud",
+ "purpose": "Renders the helpers row and burst row that register the actor with the dispatcher and seat-burst using the embedded record (helper path, default model, API invocation descriptor, and overflow-short-check lane constraints). Validates refusal of the deprecated model, encodes all lane constraints in both rows, detects credential material, and applies rows idempotently to an operator-supplied index.",
+ "entry": "main.py",
+ "invoke": "python3 main.py",
+ "inputs": "embedded registration record for validation/rendering plus operator-supplied routing index path for --apply mode",
+ "outputs": "two rendered routing index rows (with model, lane constraints, and invocation descriptor) plus updated index on successful idempotent apply",
+ "author_seat": "grok",
+ "replaces": "the repeated pass shape",
+ "destinations": [
+  "phone"
+ ]
+}
