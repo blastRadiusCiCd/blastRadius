@@ -1,0 +1,11 @@
+{
+  "name": "repscan-rex-return-file",
+  "purpose": "Deterministically processes rex-return-file artifacts identified by the repetition scanner. Replaces 13 occurrences of manual pen-output handling for RETURN.txt files with a standardized, production-grade intake step.",
+  "entry": "entry.py",
+  "invoke": "python3 entry.py",
+  "inputs": ["return-file"],
+  "outputs": ["intake-record"],
+  "author_seat": "grok",
+  "replaces": "kind=rex-activity subject=rex-return-file fingerprint=4e3e3702b07d8798",
+  "destinations": ["phone"]
+}
