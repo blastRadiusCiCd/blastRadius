@@ -1,0 +1,16 @@
+{
+  "name": "pbi-keep-246",
+  "purpose": "Index exemplar Power BI dashboards into a deterministic layout pattern index and compute frequency distributions of visual types, grid positions, sizes, slicer placement, and navigation patterns per JEWEL-SPEC-246.",
+  "entry": "index_exemplars.py",
+  "invoke": ["python3", "index_exemplars.py"],
+  "inputs": [
+    "exemplar_list JSON (dashboard ids, paths, hashes, naming metadata)",
+    "pre-parsed layout graphs from item-241 parser (pages, visuals, coordinates, bindings)"
+  ],
+  "outputs": [
+    "pbi_layout_index.json containing per-dashboard normalized layout records plus aggregate frequency distributions (counts and percentages); output is byte-identical on re-run with identical input"
+  ],
+  "author_seat": "grok",
+  "replaces": "tsb-manual-20261204170000-246 repeated manual pass shape for exemplar dashboard indexing and layout frequency distributions",
+  "destinations": ["phone"]
+}
