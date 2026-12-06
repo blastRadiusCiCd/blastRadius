@@ -1,0 +1,70 @@
+{
+ "artifacts": [
+  {
+   "id": "tool-tree",
+   "kind": "directory",
+   "note": "the promoted tool tree for bootcamp-watch (entry script + battery.py + wrappers); the home-node copy on ymfm is a factory-sync projection of this tree, hash-matched to the registry entry",
+   "own": true,
+   "path": "{toolshop}/bootcamp-watch",
+   "rebuild": {
+    "method": "payload"
+   },
+   "state_class": "disposable",
+   "teardown": "remove"
+  },
+  {
+   "id": "registry-entry",
+   "kind": "shared_entry",
+   "note": "the toolshop REGISTRY.json entry for bootcamp-watch; owned by the promotion pipeline, never hand-edited or torn down by this tool",
+   "own": false,
+   "path": "{toolshop}/REGISTRY.json",
+   "rebuild": {
+    "method": "none"
+   },
+   "state_class": "rides_along",
+   "teardown": "leave-inert"
+  },
+  {
+   "id": "ymfm-tree",
+   "kind": "directory",
+   "note": "home-node projection at /home/blast-radius/workspace/toolshop/bootcamp-watch on ymfm, delivered by factory sync and hash-verified",
+   "own": false,
+   "path": "{home}/workspace/toolshop/bootcamp-watch",
+   "rebuild": {
+    "method": "payload"
+   },
+   "state_class": "rides_along",
+   "teardown": "leave-inert"
+  },
+  {
+   "id": "backlog-records",
+   "kind": "file",
+   "note": "append-only JSONL store of backlog records the watch queries, written through the toolshop CLI (default $HOME/.toolshop/backlog-records.jsonl; $TOOLSHOP_STATE_ROOT overrides the root)",
+   "own": true,
+   "path": "{home}/.toolshop/backlog-records.jsonl",
+   "rebuild": {
+    "method": "none"
+   },
+   "state_class": "disposable",
+   "teardown": "remove"
+  },
+  {
+   "id": "filed-break-manifests",
+   "kind": "file",
+   "note": "charter-1 break manifests filed into the maintenance actor inbox by the production break-filer at this tool's direction, one per unhandled rejection, dedupe-guarded by the filer",
+   "own": true,
+   "path": "{home}/workspace/agent-system-notes/maintenance-actor/inbox/BRK-*.json",
+   "residue": true,
+   "rebuild": {
+    "method": "none"
+   },
+   "state_class": "disposable",
+   "teardown": "remove"
+  }
+ ],
+ "inventory_classes": [
+  "FleetToolPhoneHooks"
+ ],
+ "tool": "bootcamp-watch",
+ "version": 1
+}
