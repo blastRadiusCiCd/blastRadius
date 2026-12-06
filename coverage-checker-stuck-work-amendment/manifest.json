@@ -1,0 +1,11 @@
+{
+  "name": "coverage-checker-stuck-work-amendment",
+  "purpose": "Implements Part A (intake hardening that refuses any item missing work_type_id, a route row, or landing_confirmation) and Part B (class-7 stuck-work detector as backstop). Hardening occurs at the head of enqueue(record) before any append_job call. Class-7 findings are filed through the break-filer module into the target inbox. Extends the coverage-checker registry pattern with class 7.",
+  "entry": "coverage_checker_stuck_work_amendment.py",
+  "invoke": "python3 coverage_checker_stuck_work_amendment.py --live",
+  "inputs": "toolshop/toolshop-backlog/state/backlog.jsonl, toolshop/grok-feeder/queue/* and completion-index.jsonl, toolshop/dispatcher/routing_index.py route table, dwell-limit mapping table, break_filer contract, coverage-checker registry pattern",
+  "outputs": "refusals at enqueue (no record appended), class-7 break manifests filed via break_filer into maintenance inbox",
+  "author_seat": "grok",
+  "replaces": "the repeated manual coverage-checker-stuck-work-amendment pass shape and the parked pipeline-stuck-detector job",
+  "destinations": ["phone"]
+}
