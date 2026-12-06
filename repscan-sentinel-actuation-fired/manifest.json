@@ -1,0 +1,11 @@
+{
+  "name": "repscan-sentinel-actuation-fired",
+  "purpose": "Deterministic handler for repetition-scanner sentinel-activity events with subject=sentinel-actuation-fired (fingerprint 40f4e69d1c8358c8). Writes a structured log entry and emits phone notification. Replaces the 81 manual passes (actuation-L33, actuation-L39, actuation-L97, actuation-L98, actuation-L103 and equivalents).",
+  "entry": "entry.py",
+  "invoke": ["python3", "{toolshop}/intake/repscan-sentinel-actuation-fired/entry.py"],
+  "inputs": ["JSON object (on stdin or as argv[1]) containing a sentinel-activity event with subject=sentinel-actuation-fired"],
+  "outputs": ["structured line in the actuation log", "phone notification text"],
+  "author_seat": "grok",
+  "replaces": "repetition-scanner/sentinel-activity fingerprint=40f4e69d1c8358c8",
+  "destinations": ["phone"]
+}
