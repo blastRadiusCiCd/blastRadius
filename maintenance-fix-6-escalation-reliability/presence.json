@@ -1,0 +1,84 @@
+{
+ "tool": "maintenance-fix-6-escalation-reliability",
+ "version": 1,
+ "inventory_classes": [
+  "FleetToolPhoneHooks"
+ ],
+ "artifacts": [
+  {
+   "id": "tool-tree",
+   "kind": "directory",
+   "path": "{toolshop}/maintenance-fix-6-escalation-reliability",
+   "own": true,
+   "teardown": "remove",
+   "rebuild": {
+    "method": "payload"
+   },
+   "state_class": "disposable",
+   "note": "the tool's own payload tree"
+  },
+  {
+   "id": "registry-entry",
+   "kind": "shared_entry",
+   "path": "{toolshop}/REGISTRY.json",
+   "own": false,
+   "teardown": "leave-inert",
+   "rebuild": {
+    "method": "none"
+   },
+   "state_class": "rides_along",
+   "note": "the toolshop REGISTRY.json entry for this tool; owned by the promotion pipeline"
+  },
+  {
+   "id": "home-projection",
+   "kind": "directory",
+   "path": "{home}/workspace/toolshop/maintenance-fix-6-escalation-reliability",
+   "own": false,
+   "teardown": "leave-inert",
+   "rebuild": {
+    "method": "payload"
+   },
+   "state_class": "rides_along",
+   "note": "home-node projection of the tool tree, delivered by factory sync"
+  },
+  {
+   "id": "repair-report",
+   "kind": "file",
+   "path": "{workspace}/repair-report.json",
+   "own": true,
+   "teardown": "archive",
+   "archive_to": "{asn}/archives/maintenance-fix-6-escalation-reliability/repair-report.json",
+   "rebuild": {
+    "method": "recreate"
+   },
+   "state_class": "archive_only",
+   "note": "repair report — output the tool writes at runtime"
+  },
+  {
+   "id": "escalation-log",
+   "kind": "file",
+   "path": "{workspace}/escalation-log.txt",
+   "own": true,
+   "teardown": "archive",
+   "archive_to": "{asn}/archives/maintenance-fix-6-escalation-reliability/escalation-log.txt",
+   "rebuild": {
+    "method": "recreate"
+   },
+   "state_class": "archive_only",
+   "note": "escalation log — output the tool writes at runtime"
+  },
+  {
+   "id": "repair-archive",
+   "kind": "file",
+   "path": "{workspace}/agent-system-notes/archives/maintenance-fix-6-escalation-reliability.archive",
+   "own": true,
+   "teardown": "archive",
+   "archive_to": "{asn}/archives/maintenance-fix-6-escalation-reliability/repair-archive.txt",
+   "rebuild": {
+    "method": "recreate"
+   },
+   "state_class": "archive_only",
+   "note": "repair archive — output the tool writes at runtime"
+  }
+ ]
+}
