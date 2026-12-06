@@ -1,0 +1,11 @@
+{
+  "name": "repscan-util-registry-drift-flag",
+  "purpose": "Deterministically detects, reports, and resolves the util-registry-drift-flag condition (fingerprint 87e847620049cc55) in utilization-activity data. Replaces 138 prior manual passes (util-L8 through util-L12 and equivalents).",
+  "entry": "entry.py",
+  "invoke": "python3 entry.py",
+  "inputs": ["utilization:json", "registry:json"],
+  "outputs": ["drift_report:json", "status:text"],
+  "author_seat": "grok",
+  "replaces": "repetition-scanner/utilization-activity:subject=util-registry-drift-flag:fingerprint=87e847620049cc55",
+  "destinations": ["phone"]
+}
