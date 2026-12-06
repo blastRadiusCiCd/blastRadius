@@ -1,0 +1,13 @@
+{
+ "name": "battery-doc-registrar",
+ "purpose": "the battery stages the carried production doc_registrar.py (TOOL:00000002@2, resident on ymfm) into a fresh temp sandbox and exercises its real register, refusal and retire behaviour through the tool's environment knobs; staging integrity is verified against staging-manifest.json on every run; it never passes on a missing-tool report",
+ "entry": "main.py",
+ "invoke": "python3 main.py",
+ "inputs": "the carried doc_registrar.py and staging-manifest.json in its own tree; no other inputs",
+ "outputs": "the production tool's JSON outcome and an exercise status line on stdout; exit 0 only when the real behaviour verifies; all index and log output stays inside the temp sandbox",
+ "author_seat": "grok",
+ "replaces": "the earlier battery generations that asserted missing-tool behaviour against a production tool resident on another host",
+ "destinations": [
+  "phone"
+ ]
+}
