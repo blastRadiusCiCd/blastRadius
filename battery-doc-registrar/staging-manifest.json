@@ -1,0 +1,9 @@
+{
+ "tool": "doc-registrar",
+ "tool_record_pin": "TOOL:00000002@2:14ea978ca0985529",
+ "source_host": "ymfm",
+ "source_path": "~/workspace/toolshop/doc-registrar/doc_registrar.py",
+ "staged_file": "doc_registrar.py",
+ "sha256": "c923bf82cecf5075a81d9ca5f10e16e1317d1335ee53f692fa350f475146e93e",
+ "staging_method": "carried verbatim in this tree; staged into a fresh temp sandbox at runtime and driven via the DOC_INDEX_DIR and DOC_REGISTRAR_DIR environment knobs"
+}
