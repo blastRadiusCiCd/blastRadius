@@ -1,0 +1,11 @@
+{
+  "name": "repscan-imp-009",
+  "purpose": "Deterministic replacement for the repeated IMP-009 draft passes (fingerprint c5f75d1ec88d50e1) identified by the repetition scanner. Consumes a GROK FEEDER CONTEXT PACKET and emits a production-ready artifact using the exact transformation pattern previously performed manually in refill, tune, and similar passes.",
+  "entry": "repscan.py",
+  "invoke": ["python", "repscan.py"],
+  "inputs": ["context.txt"],
+  "outputs": ["artifact.md", "scan-report.json"],
+  "author_seat": "grok",
+  "replaces": "repetition-scanner:imp-009:fingerprint=c5f75d1ec88d50e1",
+  "destinations": ["phone"]
+}
