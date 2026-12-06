@@ -1,0 +1,13 @@
+{
+ "name": "maintenance-fix-2-missing-trigger-branch",
+ "purpose": "Adds the missing_trigger branch to the MISSING_CAPABILITY section of Episode.run() (modeled on the launch_env_repair do_repair -> verify -> close sequence) so the GRT-013 missing_trigger repair handler (four manifest-derived predicates, entry composed only from manifest evidence) becomes reachable from run() instead of falling through to build-item closure. The battery drives a wire manifest case through the real run() entry point.",
+ "entry": "main.py",
+ "invoke": "python3 main.py",
+ "inputs": "wire manifest triggering GRT-013 missing_trigger condition (null capability, null trigger, repair_code=GRT-013, wire kind, manifest source)",
+ "outputs": "execution log recording the path through missing_trigger -> do_repair -> verify -> close; test manifest and result indicator",
+ "author_seat": "grok",
+ "replaces": "the repeated non-materializable build result shape with no manifest.json section or with 0/3 battery must-cases green",
+ "destinations": [
+  "phone"
+ ]
+}
