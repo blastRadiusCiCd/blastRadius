@@ -1,0 +1,33 @@
+{
+  "name": "repscan-rex-result-file",
+  "purpose": "Deterministically intakes, validates, normalizes, and annotates rex-result-file artifacts (kind=rex-activity subject=rex-result-file) produced by the repetition scanner. Replaces the previous ad-hoc pen-output handling pattern that appeared in 10 occurrences.",
+  "entry": "entry.sh",
+  "invoke": "entry.sh ${INPUT_FILE} ${OUTPUT_DIR}",
+  "inputs": [
+    {
+      "name": "rex_result_file",
+      "type": "file",
+      "media_type": "application/json",
+      "description": "JSON file carrying kind=rex-activity and subject=rex-result-file"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "normalized_result",
+      "type": "file",
+      "media_type": "application/json",
+      "path": "normalized_result.json",
+      "description": "Input document with added intake metadata"
+    },
+    {
+      "name": "processing_metadata",
+      "type": "file",
+      "media_type": "application/json",
+      "path": "processing_metadata.json",
+      "description": "Intake provenance and status record"
+    }
+  ],
+  "author_seat": "grok",
+  "replaces": "kind=rex-activity subject=rex-result-file fingerprint=2858b14f8d2b3ccc",
+  "destinations": ["phone"]
+}
