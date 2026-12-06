@@ -1,0 +1,44 @@
+{
+  "name": "repscan-false-stop-stream-classification",
+  "purpose": "Deterministically classifies whether a generation stop in a stream constitutes a false stop according to repetition-scanner heuristics, replacing the manual primary-actor activity pattern false-stop-stream-classification (433 occurrences).",
+  "entry": "classify.py",
+  "invoke": ["python", "classify.py"],
+  "inputs": {
+    "format": "json",
+    "properties": {
+      "text": {
+        "type": "string",
+        "description": "The text generated in the stream up to the stop point."
+      },
+      "stop_reason": {
+        "type": "string",
+        "description": "Stop reason reported by the generation engine (eos, length, stop_sequence, etc.)."
+      },
+      "repetition_score": {
+        "type": "number",
+        "description": "Repetition metric computed by the repetition scanner (range 0.0-1.0)."
+      }
+    },
+    "required": ["text", "stop_reason", "repetition_score"]
+  },
+  "outputs": {
+    "format": "json",
+    "properties": {
+      "is_false_stop": {
+        "type": "boolean",
+        "description": "True if the stop is classified as a false positive."
+      },
+      "confidence": {
+        "type": "number",
+        "description": "Classification confidence (0.0-1.0)."
+      },
+      "reason": {
+        "type": "string",
+        "description": "Human-readable explanation of the classification decision."
+      }
+    }
+  },
+  "author_seat": "grok",
+  "replaces": "false-stop-stream-classification",
+  "destinations": ["phone"]
+}
