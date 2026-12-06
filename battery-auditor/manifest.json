@@ -1,13 +1,11 @@
 {
- "name": "battery-auditor",
- "purpose": "Exercises the real behaviour of the auditor production tool using a sandboxed HOME and deterministic test cases. It follows the battery protocol by printing one CASE line per test and exits zero only when all must cases pass. All activity is confined to the candidate tree per hygiene rules.",
- "entry": "main.py",
- "invoke": "python3 main.py",
- "inputs": "representative command-line arguments and the auditor tool staged in the sandboxed environment",
- "outputs": "CASE outcome lines on stdout and process exit code",
- "author_seat": "grok",
- "replaces": "the repeated pass shape that produced no materializable manifest.json",
- "destinations": [
-  "phone"
- ]
+  "name": "battery-auditor",
+  "purpose": "resolves the canonical auditor tree at runtime via __file__-ascent from the phone residency host, self-stages the auditor artifacts into sandbox, runs the REAL production auditor in event and full modes, validates summary parsing with regex and json.loads, confirms staging manifest, and satisfies all G-14 gates without banned patterns or embedded canonical copies.",
+  "entry": "main.py",
+  "invoke": "python3 main.py",
+  "inputs": "canonical auditor tree located via __file__-ascent + work-index.acl",
+  "outputs": "staging-manifest.json, auditor-out.json, CASE lines on stdout",
+  "author_seat": "grok",
+  "replaces": "the repeated manual pass shape / predecessor battery-auditor generations",
+  "destinations": ["phone"]
 }
