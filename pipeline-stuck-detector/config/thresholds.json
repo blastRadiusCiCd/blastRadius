@@ -1,0 +1,9 @@
+{
+  "queued": 4,
+  "building": 2,
+  "battery": 1,
+  "bootcamp": 1,
+  "other": 4,
+  "parked": 24,
+  "note": "Dwell thresholds in hours. Live values; updated by promotion."
+}
