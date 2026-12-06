@@ -1,0 +1,11 @@
+{
+ "name": "bt-ymfm-staging-fix",
+ "purpose": "Adds ymfm-canonical shared_entry staging support inside the born-terminable cycle sandbox. When a candidate carries staging-manifest.json (source_host=ymfm) and the phone-side artifact is absent, the engine (host-side) fetches via the fleet SSH door, verifies the manifest sha256, stages the bytes into the sandbox at the declared path, records ymfm-staged:<path>, and injects <TOOL>_SRC into both battery runs. Makes the clean runtime-fetch guardian design pass local cycle. Follows chosen shape (a), confined to bt.py, zero regression on existing local-shared or phone-staged candidates.",
+ "entry": "main.py",
+ "invoke": "python3 main.py",
+ "inputs": "tool_dir containing presence.json + battery.py",
+ "outputs": "JSON cycle report (ok=true when all battery cases green)",
+ "author_seat": "grok",
+ "replaces": "prior bt.py that recorded absent for ymfm canonicals and produced class-c failures on runtime-fetch candidates",
+ "destinations": ["phone"]
+}
