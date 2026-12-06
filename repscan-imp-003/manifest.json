@@ -1,0 +1,16 @@
+{
+  "name": "repscan-imp-003",
+  "purpose": "Deterministic repetition scanner and resolver for the recurring IMP-003 pattern (fingerprint c43a08fc22c40499). Replaces the three previously observed variable draft passes with a single born-terminable tool.",
+  "entry": "scan.py",
+  "invoke": "python scan.py",
+  "inputs": [
+    "input.md"
+  ],
+  "outputs": [
+    "scan-report.json",
+    "resolution.md"
+  ],
+  "author_seat": "grok",
+  "replaces": "draft:imp-003:fingerprint=c43a08fc22c40499",
+  "destinations": ["phone"]
+}
