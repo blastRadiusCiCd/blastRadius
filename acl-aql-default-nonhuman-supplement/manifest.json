@@ -1,0 +1,11 @@
+{
+  "name": "acl-aql-default-nonhuman-supplement",
+  "purpose": "Enforce ACL/AQL as the default format for all non-human-readable artifacts (Track C source-prevention). Prose is reserved exclusively for artifacts with a named human reader. Prevents fingerprint-carrying prose upstream by format structure. Implements Robb ruling 2026-12-04 01:41 CST. Reports disposition per source and respects prose-to-ACL promotion rule.",
+  "entry": "main.py",
+  "invoke": "python main.py",
+  "inputs": ["source_inventory.json"],
+  "outputs": ["disposition_report.json", "supplement_applied.marker"],
+  "author_seat": "grok",
+  "replaces": "tsb-manual-20261204014200",
+  "destinations": ["phone"]
+}
