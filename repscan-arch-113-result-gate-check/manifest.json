@@ -1,0 +1,11 @@
+{
+  "name": "repscan-arch-113-result-gate-check",
+  "purpose": "Deterministic quality gate for repetition-scanner results on architecture 113. Replaces all manual phoenix-activity passes that performed this check inside paid agent ticks.",
+  "entry": "entry.py",
+  "invoke": ["python3", "entry.py"],
+  "inputs": ["JSON document supplied on stdin containing repetition scan metrics for arch-113 (quality_score, error_rate, coverage, repetition_count)"],
+  "outputs": ["Gate verdict written to stdout (GATE: PASS or GATE: FAIL) together with explanatory reason; exit code 0 on pass, 1 on fail"],
+  "author_seat": "grok",
+  "replaces": "phoenix-activity subject=arch-113-result-gate-check fingerprint=fae237d0f7023dc6",
+  "destinations": ["phone"]
+}
