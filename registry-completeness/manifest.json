@@ -1,0 +1,20 @@
+{
+  "name": "registry-completeness",
+  "purpose": "Drives unregistered-dir defect count reported by arch_index to zero by ensuring every toolshop directory has a REGISTRY entry or explicit classification. Replaces all prior kind=None subject=None fingerprint=None manual passes with a deterministic tool.",
+  "entry": "main.py",
+  "invoke": [
+    "python",
+    "main.py"
+  ],
+  "inputs": [
+    "the toolshop directory tree and its REGISTRY.json (read from the tool tree's parent directory)"
+  ],
+  "outputs": [
+    "defects.json"
+  ],
+  "author_seat": "grok",
+  "replaces": "kind=None subject=None fingerprint=None",
+  "destinations": [
+    "phone"
+  ]
+}
