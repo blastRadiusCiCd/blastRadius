@@ -1,0 +1,16 @@
+{
+  "name": "arch-index-gitops",
+  "purpose": "GitOps reconciliation engine for the architecture claim index. Treats declarative claim sources stored under git as the single source of truth, generates a consolidated fingerprinted index, and exposes drift as a checkable diff. Eliminates the manual kind=None subject=None fingerprint=None pattern.",
+  "entry": "main.py",
+  "invoke": "reconcile",
+  "inputs": [
+    "declarative_sources"
+  ],
+  "outputs": [
+    "index/claim-index.json",
+    "drift-report.txt"
+  ],
+  "author_seat": "grok",
+  "replaces": "repeated pass shape: kind=None subject=None fingerprint=None",
+  "destinations": ["phone"]
+}
