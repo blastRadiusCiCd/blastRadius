@@ -1,0 +1,22 @@
+{
+  "name": "repscan-ymfm-door-recovery-autostart-check",
+  "purpose": "Deterministic replacement for the repeated ymfm-activity subject=ymfm-door-recovery-autostart-check pattern (fingerprint 8d194089ace18eb7). Provides a stdlib-only check that evaluates door recovery and autostart state, eliminating repeated manual probes in door-watch passes.",
+  "entry": "check.py",
+  "invoke": [
+    "python3",
+    "-u",
+    "check.py"
+  ],
+  "inputs": [
+    "/run/ymfm/door_recovery_state.json (door recovery state file, when present)",
+    "/var/log/ymfm/activity.log (ymfm activity log)"
+  ],
+  "outputs": [
+    "status"
+  ],
+  "author_seat": "grok",
+  "replaces": "kind=ymfm-activity subject=ymfm-door-recovery-autostart-check fingerprint=8d194089ace18eb7",
+  "destinations": [
+    "phone"
+  ]
+}
