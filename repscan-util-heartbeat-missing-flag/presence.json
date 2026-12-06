@@ -1,0 +1,46 @@
+{
+ "tool": "repscan-util-heartbeat-missing-flag",
+ "version": 1,
+ "inventory_classes": [
+  "FleetToolPhoneHooks"
+ ],
+ "artifacts": [
+  {
+   "id": "tool-tree",
+   "kind": "directory",
+   "note": "the tool's own payload tree (entry, battery.py, manifest.json, presence/teardown/rebuild wrappers); production copy is owned by the toolshop versions system, this manifest governs the mechanic's lifecycle",
+   "own": true,
+   "path": "{toolshop}/repscan-util-heartbeat-missing-flag",
+   "rebuild": {
+    "method": "payload"
+   },
+   "state_class": "disposable",
+   "teardown": "remove"
+  },
+  {
+   "id": "registry-entry",
+   "kind": "shared_entry",
+   "note": "the toolshop REGISTRY.json entry for this tool; owned by the promotion pipeline, never hand-edited or torn down by this tool",
+   "own": false,
+   "path": "{toolshop}/REGISTRY.json",
+   "rebuild": {
+    "method": "none"
+   },
+   "state_class": "rides_along",
+   "teardown": "leave-inert"
+  },
+  {
+   "id": "pycache",
+   "kind": "directory",
+   "note": "interpreter residue under the tool tree; swept by pattern at teardown",
+   "own": true,
+   "path": "{toolshop}/repscan-util-heartbeat-missing-flag/__pycache__",
+   "rebuild": {
+    "method": "recreate"
+   },
+   "residue": true,
+   "state_class": "disposable",
+   "teardown": "remove"
+  }
+ ]
+}
