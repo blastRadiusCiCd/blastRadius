@@ -1,0 +1,13 @@
+{
+ "name": "grok-feeder-stamp-gate",
+ "purpose": "Enforces the order_ref + work_type_id stamp contract at feeder intake. Refuses unstamped or malformed manifests before they reach processing. Battery proves all refusal and acceptance paths.",
+ "entry": "main.py",
+ "invoke": "python3 main.py",
+ "inputs": "inbox directory containing *.json manifests",
+ "outputs": "ACCEPTED/REFUSED lines, moved files in refused_dir, gate log",
+ "author_seat": "grok",
+ "replaces": "the repeated non-materializable build result shape with no manifest.json section or with 0/3 battery must-cases green",
+ "destinations": [
+  "phone"
+ ]
+}
