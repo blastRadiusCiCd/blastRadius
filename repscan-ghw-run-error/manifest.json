@@ -1,0 +1,11 @@
+{
+  "name": "repscan-ghw-run-error",
+  "purpose": "Deterministic replacement for the recurring github-worker-activity subject=ghw-run-error pattern (fingerprint e3837a392c572002). Classifies the error as transient infrastructure failure and recommends retry, eliminating the need for manual keeper review.",
+  "entry": "entry.py",
+  "invoke": "python entry.py",
+  "inputs": ["event.json"],
+  "outputs": ["decision.json"],
+  "author_seat": "grok",
+  "replaces": "keeper-L1 keeper-L3 keeper-L29",
+  "destinations": ["phone"]
+}
