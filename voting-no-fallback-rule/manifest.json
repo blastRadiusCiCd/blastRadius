@@ -1,0 +1,15 @@
+{
+  "name": "voting-no-fallback-rule",
+  "purpose": "Enforces the 2026-12-04 ruling that voting work is non-substitutable. Validates that the routing index explicitly excludes voting from any fallback actor (Elon to the fallback voter or otherwise), that voting work_types never declare has_fallback, and that incomplete ballots remain parked rather than substituted. Replaces all prior manual amendment passes for this rule.",
+  "entry": "validate.py",
+  "invoke": "python3 validate.py",
+  "inputs": [
+    "routing-index.json"
+  ],
+  "outputs": [
+    "compliance-report.json"
+  ],
+  "author_seat": "grok",
+  "replaces": "tsb-manual-20261204163103",
+  "destinations": ["phone"]
+}
