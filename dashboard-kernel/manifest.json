@@ -1,0 +1,11 @@
+{
+  "name": "dashboard-kernel",
+  "purpose": "Consolidates agents-panel/imperatives-panel/dashboard-keeper/dashboard-manager/local-dashboard-gen behind one kernel contract. Single generator of record per payload. Enforces agents.json as the sole bus payload. Eliminates repeated kind=None subject=None fingerprint=None pattern (INDEX LOOP IL-04).",
+  "entry": "kernel.py",
+  "invoke": "python kernel.py",
+  "inputs": ["payload.json"],
+  "outputs": ["agents.json"],
+  "author_seat": "grok",
+  "replaces": ["agents-panel", "imperatives-panel", "dashboard-keeper", "dashboard-manager", "local-dashboard-gen"],
+  "destinations": ["phone"]
+}
