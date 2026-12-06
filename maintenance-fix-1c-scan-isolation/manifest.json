@@ -1,0 +1,13 @@
+{
+ "name": "maintenance-fix-1c-scan-isolation",
+ "purpose": "Adds per-file try/except isolation to the inbox scan pass so that a poison manifest exceeding the repeat-wake threshold is moved to quarantine while the pass continues and later items are still processed. Items reaching any terminal disposition are moved to done/. Prevents one failing head from starving the remaining manifests.",
+ "entry": "main.py",
+ "invoke": "python3 main.py --scan-inbox inbox",
+ "inputs": "inbox directory containing manifest JSON files; fixture inboxes with planted poison manifests for testing",
+ "outputs": "quarantined manifests, done manifests, and updated maintenance actor with isolation logic",
+ "author_seat": "grok",
+ "replaces": "the scan loop without per-file isolation that allowed one failing item to halt processing of all subsequent manifests",
+ "destinations": [
+  "phone"
+ ]
+}
