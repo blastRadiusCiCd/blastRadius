@@ -1,0 +1,18 @@
+{
+  "name": "burst-process-demolition",
+  "purpose": "Deterministically executes the 2026-12-04 Robb demolition order to remove the obsolete standalone burst process. Moves seat-burst/ and relay-burst-collect/ (with live-dependent exclusions) to recoverable trash, removes corresponding REGISTRY.json entries, rehomes or exempts still-live functions, logs all actions, and verifies the watcher->dispatcher->seats flow remains unaffected.",
+  "entry": "demolish.py",
+  "invoke": "python demolish.py",
+  "inputs": [
+    "toolshop REGISTRY.json",
+    "the seat-burst/ and relay-burst-collect/ tool trees (the demolition targets named in the 2026-12-04 order)"
+  ],
+  "outputs": [
+    "demolition_report.json"
+  ],
+  "author_seat": "grok",
+  "replaces": "tsb-manual-20261204165237 and all prior manual burst-process-demolition passes",
+  "destinations": [
+    "phone"
+  ]
+}
