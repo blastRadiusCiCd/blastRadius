@@ -1,0 +1,11 @@
+{
+  "name": "fingerprint-gate-scoping-amendment",
+  "purpose": "Scopes the fingerprint gate to work-bound artifacts only. Phone-side-internal promotions bypass fingerprint hits on internal prose. Undeclared bound_class is treated as work-bound (fail-closed).",
+  "entry": "scoper.py",
+  "invoke": ["python3", "scoper.py"],
+  "inputs": ["candidate record containing explicit bound_class (work-bound, phone-side-internal, or absent) and fingerprint scan result"],
+  "outputs": ["gate verdict (PASS/REJECT) and reason; rejects only work-bound candidates carrying hits"],
+  "author_seat": "grok",
+  "replaces": "tsb-manual-20261204013832 (repeated manual amendment pass shape)",
+  "destinations": ["phone"]
+}
