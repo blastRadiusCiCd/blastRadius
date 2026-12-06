@@ -1,0 +1,1 @@
+{"tool": "grok-feeder-stamp-gate", "version": 1, "inventory_classes": ["PenCircuitCore"], "artifacts": [{"id": "tool-tree", "kind": "directory", "path": "{toolshop}/grok-feeder-stamp-gate", "own": true, "teardown": "remove", "rebuild": {"method": "payload"}, "state_class": "disposable", "note": "the tool's own payload tree"}]}
