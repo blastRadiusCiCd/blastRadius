@@ -1,0 +1,34 @@
+{
+  "tool": "bootcamp-cycle-runner-fix",
+  "version": 1,
+  "inventory_classes": ["PenCircuitCore"],
+  "artifacts": [
+    {
+      "id": "tool-tree",
+      "kind": "directory",
+      "path": "{toolshop}/bootcamp-cycle-runner-fix",
+      "own": true,
+      "teardown": "remove",
+      "rebuild": {"method": "payload"},
+      "state_class": "disposable"
+    },
+    {
+      "id": "registry-entry",
+      "kind": "shared_entry",
+      "path": "{toolshop}/REGISTRY.json",
+      "own": false,
+      "teardown": "leave-inert",
+      "rebuild": {"method": "none"},
+      "state_class": "rides_along"
+    },
+    {
+      "id": "bt-engine",
+      "kind": "shared_entry",
+      "path": "{toolshop}/born-terminable/bt.py",
+      "own": false,
+      "teardown": "leave-inert",
+      "rebuild": {"method": "none"},
+      "state_class": "rides_along"
+    }
+  ]
+}
