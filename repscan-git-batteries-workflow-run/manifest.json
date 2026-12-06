@@ -1,0 +1,21 @@
+{
+  "name": "repscan-git-batteries-workflow-run",
+  "purpose": "Deterministically normalizes and records GitHub workflow_run events matching the high-frequency git-batteries pattern (fingerprint 6cc291a473359469). Replaces 82 prior ad-hoc passes with a born-terminable, stdlib-only implementation.",
+  "entry": "entry.sh",
+  "invoke": "./entry.sh",
+  "inputs": {
+    "event": {
+      "type": "json",
+      "description": "GitHub webhook payload containing a workflow_run object (or the workflow_run object directly)"
+    }
+  },
+  "outputs": {
+    "normalized": {
+      "type": "json",
+      "description": "Normalized record with outcome classification, repository context, and processing metadata"
+    }
+  },
+  "author_seat": "grok",
+  "replaces": "kind=git-activity subject=git-batteries-workflow-run fingerprint=6cc291a473359469",
+  "destinations": ["phone"]
+}
