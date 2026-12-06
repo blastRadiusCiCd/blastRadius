@@ -1,0 +1,13 @@
+{
+ "name": "battery-daemon-health",
+ "purpose": "Exercises the real behaviour of the daemon-health production tool inside a sandboxed HOME. The tool follows H2 hygiene patterns, performs no writes outside the candidate tree, and avoids fixture files in production inboxes while providing deterministic verification that the target tool operates as expected.",
+ "entry": "main.py",
+ "invoke": "python3 main.py",
+ "inputs": "the daemon-health tool tree staged under the sandboxed workspace/toolshop/daemon-health together with a clean sandbox HOME",
+ "outputs": "per-case verdict lines on stdout (CASE <name> PASS|FAIL must|opt) plus overall exit code (0 only if every must case passes)",
+ "author_seat": "grok",
+ "replaces": "the repeated pass shape for daemon-health",
+ "destinations": [
+  "phone"
+ ]
+}
