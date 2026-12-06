@@ -1,0 +1,216 @@
+
+{
+  "comment": "Declarative trigger table for trigger_watcher.py. One entry per deterministic tool. A tool fires only when (a) its enable flag is true and (b) at least one of its triggers matches. Trigger types: files_changed (mtime+size+sha256 fingerprint of the declared file/dir set differs from the stored baseline) and state_age (the named file is older than max_age_hours, evaluated on every watcher invocation \u2014 condition-on-event, never a sleeping loop). Paths may use ~.",
+  "tools": {
+    "arch-index": {
+      "command": [
+        "python3",
+        "~/workspace/toolshop/arch-index/arch_index.py"
+      ],
+      "enabled": true,
+      "judgment_on_change": "Architecture index content changed; an index improvement loop cycle may be due (see toolshop/index-loop/index_loop.py and agent-system-notes/index-loop/METHOD.md).",
+      "timeout_seconds": 600,
+      "triggers": [
+        {
+          "id": "arch-sources-changed",
+          "paths": [
+            "~/workspace/toolshop/arch-index/arch_index.py",
+            "~/workspace/toolshop/arch-index/ratification.json",
+            "~/workspace/toolshop/REGISTRY.json",
+            "~/workspace/toolshop/kick-runner/keepers.index",
+            "~/workspace/toolshop/kick-runner/codes.tsv",
+            "~/workspace/toolshop/trigger-substrate/triggers.json",
+            "~/MEMORY.md",
+            "~/AGENTS.md",
+            "~/IDENTITY.md",
+            "~/memory/people/INDEX.md",
+            "~/workspace/agent-system-notes/backlog/work-graph.jsonl",
+            "~/workspace/agent-system-notes/backlog/constraints.json",
+            "~/workspace/agent-system-notes/fleet/node-registry.tsv"
+          ],
+          "type": "files_changed"
+        },
+        {
+          "id": "arch-index-stale-2h",
+          "max_age_hours": 2,
+          "path": "~/workspace/agent-system-notes/SYSTEM-ARCHITECTURE-INDEX.md",
+          "type": "state_age"
+        }
+      ]
+    },
+    "bootcamp-watch": {
+      "command": [
+        "/usr/bin/env",
+        "PATH=/home/hatch/workspace/toolshop/bin:/usr/local/bin:/usr/bin:/bin",
+        "python3",
+        "~/workspace/toolshop/bootcamp-watch/bootcamp_watch.py"
+      ],
+      "enabled": true,
+      "judgment_on_change": "New boot camp gate rejection(s) landed in the CLI backlog store (~/.toolshop/backlog-records.jsonl, written by the toolshop-backlog ingest bridge); bootcamp-watch already filed a break for each into the Maintenance inbox via the break-filer \u2014 Maintenance triages from there (classifier R-017 / GRT-015 rework path). No agent action needed unless the same job files repeatedly.",
+      "timeout_seconds": 600,
+      "triggers": [
+        {
+          "id": "bootcamp-rejections-landed",
+          "paths": [
+            "~/.toolshop/backlog-records.jsonl"
+          ],
+          "type": "files_changed"
+        }
+      ]
+    },
+    "dep-reverify": {
+      "command": [
+        "python3",
+        "~/workspace/toolshop/maintenance-wires/dep_reverify.py"
+      ],
+      "enabled": true,
+      "judgment_on_change": "A declared dependency of break-classifier or the maintenance actor changed on this VM; dep_reverify already re-verified (or filed a break manifest on failure) \u2014 read toolshop/maintenance-wires/state/dep-reverify.log.jsonl.",
+      "timeout_seconds": 900,
+      "triggers": [
+        {
+          "id": "dep-files-changed",
+          "paths": [
+            "~/workspace/agent-system-notes/maintenance-actor/GRANTS.json",
+            "~/workspace/toolshop/maintenance-actor/maintenance_actor.py",
+            "~/workspace/toolshop/break-classifier/rules.compiled.json",
+            "~/workspace/agent-system-notes/maintenance-actor/compile_rules.py"
+          ],
+          "type": "files_changed"
+        }
+      ]
+    },
+    "kick-runner-heal": {
+      "command": [
+        "bash",
+        "~/workspace/toolshop/kick-runner/heal_kick_runner.sh"
+      ],
+      "enabled": true,
+      "judgment_on_change": "Kick-runner timer was missing/inactive (VM replacement wipes /etc/systemd units) and trigger-substrate healed it. No agent action needed unless healing repeats or fails.",
+      "timeout_seconds": 120,
+      "triggers": [
+        {
+          "id": "kws-manifest-stale",
+          "max_age_hours": 0.25,
+          "path": "~/workspace/toolshop/keep-working-sweep/state/latest-manifest.json",
+          "type": "state_age"
+        }
+      ]
+    },
+    "maintenance-inbox": {
+      "command": [
+        "python3",
+        "~/workspace/toolshop/maintenance-actor/maintenance_actor.py",
+        "--scan-inbox"
+      ],
+      "enabled": true,
+      "judgment_on_change": "A manifest landed in (or was processed out of) the maintenance actor inbox; the actor already opened/classified any new episode - read agent-system-notes/maintenance-actor/maintenance.log tail and episodes/. UNKNOWN classifications and repair-vs-replace proposals go to the evaluator (free role: Cami primary, free-seat fallback on subject conflict; never Grok) per charter; maintenance episodes never escalate to Phoenix/Robb per-episode.",
+      "timeout_seconds": 120,
+      "triggers": [
+        {
+          "id": "maintenance-inbox-changed",
+          "paths": [
+            "~/workspace/agent-system-notes/maintenance-actor/inbox"
+          ],
+          "type": "files_changed"
+        }
+      ]
+    },
+    "pipeline-a-consumer": {
+      "command": [
+        "python3",
+        "~/workspace/toolshop/toolshop-backlog/toolshop_backlog.py"
+      ],
+      "enabled": true,
+      "judgment_on_change": "A toolshop pipeline job was enqueued or a scanner referral landed; the backlog consumer ran on the trigger and advanced the conveyor (ingest, progress, dispatch) instead of waiting for the keep-working sweep timed pass, which remains in place as backstop.",
+      "timeout_seconds": 450,
+      "triggers": [
+        {
+          "id": "pipeline-intake-landed",
+          "paths": [
+            "~/workspace/toolshop/repetition-scanner/state/referrals.jsonl",
+            "~/workspace/toolshop/toolshop-backlog/state/backlog.jsonl",
+            "~/workspace/toolshop/toolshop-backlog/state/charters"
+          ],
+          "type": "files_changed"
+        }
+      ]
+    },
+    "pipeline-b-feeder": {
+      "command": [
+        "python3",
+        "~/workspace/toolshop/grok-feeder/feeder.py",
+        "run-once"
+      ],
+      "enabled": true,
+      "judgment_on_change": "A feeder build manifest landed in the grok-feeder inbox; the feeder ran one wave on the trigger and built it instead of waiting for its timed keeper pass, which remains in place as backstop.",
+      "timeout_seconds": 450,
+      "triggers": [
+        {
+          "id": "pipeline-manifest-landed",
+          "paths": [
+            "~/workspace/toolshop/grok-feeder/queue/inbox"
+          ],
+          "type": "files_changed"
+        }
+      ]
+    },
+    "pipeline-c-consumer": {
+      "command": [
+        "python3",
+        "~/workspace/toolshop/toolshop-backlog/toolshop_backlog.py"
+      ],
+      "enabled": true,
+      "judgment_on_change": "A feeder build result, a boot camp verdict, or a registry change landed; the backlog consumer ran on the trigger and advanced the affected jobs (materialize, boot camp, promotion/park recording) instead of waiting for the keep-working sweep timed pass, which remains in place as backstop.",
+      "timeout_seconds": 450,
+      "triggers": [
+        {
+          "id": "pipeline-build-landed",
+          "paths": [
+            "~/workspace/toolshop/grok-feeder/completion-index.jsonl",
+            "~/workspace/toolshop/bootcamp",
+            "~/workspace/toolshop/REGISTRY.json"
+          ],
+          "type": "files_changed"
+        }
+      ]
+    },
+    "pipeline-d-sweep": {
+      "command": [
+        "python3",
+        "~/workspace/toolshop/promotion-pipeline/pipeline.py",
+        "sweep"
+      ],
+      "enabled": true,
+      "judgment_on_change": "A candidate tree landed in toolshop/intake; the promotion pipeline boot camp sweep ran on the trigger instead of waiting for its timed keeper pass, which remains in place as backstop. The sweep is single-flight under the pipeline lock, so a trigger firing during a timed sweep is a no-op.",
+      "timeout_seconds": 450,
+      "triggers": [
+        {
+          "id": "pipeline-candidate-landed",
+          "paths": [
+            "~/workspace/toolshop/intake"
+          ],
+          "type": "files_changed"
+        }
+      ]
+    },
+    "relay-kick": {
+      "command": [
+        "python3",
+        "~/workspace/toolshop/relay-kick/relay_kick.py"
+      ],
+      "enabled": true,
+      "judgment_on_change": "SHEETS-WRITE pen drop(s) were waiting in Drive QUARANTINE-PEN/INPUT and/or ymfm ~/INPUT and relay-kick kicked one Relay cycle on the trigger instead of letting the drops wait out the 900s relay-loop interval (the loop is untouched and remains the fallback). Read ~/relay/relay.log on ymfm for the kicked cycle's courier / sheets-write lines; tool state/log: toolshop/relay-kick/state/.",
+      "timeout_seconds": 300,
+      "triggers": [
+        {
+          "id": "relay-pen-waiting",
+          "max_age_hours": 0,
+          "path": "~/workspace/toolshop/relay-kick/state/arm.json",
+          "type": "state_age"
+        }
+      ]
+    }
+  },
+  "version": 1,
+  "order": ["pipeline-a-consumer", "pipeline-b-feeder", "pipeline-c-consumer", "pipeline-d-sweep", "arch-index", "bootcamp-watch", "dep-reverify", "kick-runner-heal", "maintenance-inbox", "relay-kick"]
+}
