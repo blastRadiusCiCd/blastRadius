@@ -1,0 +1,11 @@
+{
+  "name": "repscan-poker-attempt-closed-ok",
+  "purpose": "Deterministic replacement for the recurring poker-attempt-closed-ok pattern (kind=poker-activity, subject=poker-attempt-closed-ok, fingerprint=55fd4591d15a048e). Eliminates the need for poker-L2, poker-L5, poker-L12, poker-L14, poker-L18 and the 9 other ad-hoc passes that implemented this exact poker shape.",
+  "entry": "entry.py",
+  "invoke": ["python3", "entry.py"],
+  "inputs": ["event"],
+  "outputs": ["result"],
+  "author_seat": "grok",
+  "replaces": "poker-activity:poker-attempt-closed-ok:55fd4591d15a048e",
+  "destinations": ["phone"]
+}
