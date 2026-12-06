@@ -1,0 +1,16 @@
+{
+  "name": "autofeeder-fix-dup-stuck-guard",
+  "purpose": "AF-FIX-6: content-hash duplicate guard + stuck>4h detector that pages on S12. Replaces all repeated ladder-ratification-2026-11-29 manual passes for this fingerprint with a deterministic born-terminable tool.",
+  "entry": "guard.py",
+  "invoke": "python3 guard.py ${INPUTS[state_dir]}",
+  "inputs": {
+    "state_dir": "Directory containing jobs.json with current autofeeder ladder state (each job must have id, content_hash, started_at)"
+  },
+  "outputs": {
+    "exit_code": "0 = clean, 1 = violation (triggers S12 page), 2 = bad state",
+    "stdout": "Human-readable diagnostic including any S12 page text"
+  },
+  "author_seat": "grok",
+  "replaces": "ladder-ratification-2026-11-29:autofeeder-fix-dup-stuck-guard",
+  "destinations": ["phone"]
+}
