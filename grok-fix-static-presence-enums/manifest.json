@@ -1,0 +1,13 @@
+{
+ "name": "grok-fix-static-presence-enums",
+ "purpose": "Generates presence-skeleton.json containing enum lists synchronized from the live born-terminable engine. This prevents static drift in backlog template generation for artifact shapes and allowed values. The associated charter docstring no longer overclaims.",
+ "entry": "main.py",
+ "invoke": "python3 main.py",
+ "inputs": "born-terminable engine discovered via ascent from tool tree to extract current KINDS, TEARDOWNS, REBUILD_METHODS and STATE_CLASSES",
+ "outputs": "presence-skeleton.json written into the tool tree with live synchronized enum values",
+ "author_seat": "grok",
+ "replaces": "the repeated pass shape",
+ "destinations": [
+  "phone"
+ ]
+}
