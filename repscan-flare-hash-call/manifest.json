@@ -1,0 +1,29 @@
+{
+  "name": "repscan-flare-hash-call",
+  "purpose": "Deterministic processor for the high-frequency flare-activity shape where subject=flare-hash-call and fingerprint=9a426c06c32e5393. Provides caching, batching, and pre-checking capabilities that replace five distinct ad-hoc call-log passes.",
+  "entry": "entry.py",
+  "invoke": ["python3", "entry.py"],
+  "inputs": [
+    {
+      "name": "activity",
+      "format": "jsonl",
+      "schema": "flare-activity:flare-hash-call"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "result",
+      "format": "jsonl",
+      "schema": "repscan-result"
+    }
+  ],
+  "author_seat": "grok",
+  "replaces": [
+    "call-log-L2",
+    "call-log-L8",
+    "call-log-L9",
+    "call-log-L10",
+    "call-log-L11"
+  ],
+  "destinations": ["phone"]
+}
