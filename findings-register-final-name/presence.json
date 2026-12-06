@@ -1,0 +1,47 @@
+{
+  "tool": "findings-register-final-name",
+  "version": 1,
+  "inventory_classes": ["FleetToolPhoneHooks"],
+  "artifacts": [
+    {
+      "id": "tool-tree",
+      "kind": "directory",
+      "path": "{toolshop}/intake/findings-register-final-name",
+      "own": true,
+      "teardown": "remove",
+      "rebuild": {"method": "payload"},
+      "state_class": "disposable",
+      "note": "the complete tool tree"
+    },
+    {
+      "id": "registry-entry",
+      "kind": "shared_entry",
+      "path": "{toolshop}/REGISTRY.json",
+      "own": false,
+      "teardown": "leave-inert",
+      "rebuild": {"method": "none"},
+      "state_class": "rides_along",
+      "note": "the REGISTRY.json entry created at promotion time that declares this tool and the final name bundlore"
+    },
+    {
+      "id": "home-projection",
+      "kind": "directory",
+      "path": "{home}/workspace/toolshop/findings-register-final-name",
+      "own": false,
+      "teardown": "leave-inert",
+      "rebuild": {"method": "payload"},
+      "state_class": "rides_along",
+      "note": "the home-node projection of the tool"
+    },
+    {
+      "id": "decided-name-file",
+      "kind": "file",
+      "path": "{workspace}/findings-register-final-name.txt",
+      "own": true,
+      "teardown": "remove",
+      "rebuild": {"method": "recreate"},
+      "state_class": "disposable",
+      "note": "runtime artifact from the tool recording the deterministic final name"
+    }
+  ]
+}
