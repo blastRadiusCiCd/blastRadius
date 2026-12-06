@@ -1,0 +1,5 @@
+{
+  "job_id": "forge-batt-repo-tool-mx3-20261206",
+  "script": "jobs/battery-repo-tool.py",
+  "nonce": "1-2026-12-06T01:42:32+00:00"
+}
