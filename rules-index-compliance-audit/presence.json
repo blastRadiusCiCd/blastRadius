@@ -1,0 +1,69 @@
+{
+ "artifacts": [
+  {
+   "id": "tool-tree",
+   "kind": "directory",
+   "note": "the promoted tool tree for rules-index-compliance-audit (entry script + battery.py + wrappers); the home-node copy on ymfm is a factory-sync projection of this tree, hash-matched to the registry entry",
+   "own": true,
+   "path": "{toolshop}/rules-index-compliance-audit",
+   "rebuild": {
+    "method": "payload"
+   },
+   "state_class": "disposable",
+   "teardown": "remove"
+  },
+  {
+   "id": "registry-entry",
+   "kind": "shared_entry",
+   "note": "the toolshop REGISTRY.json entry for rules-index-compliance-audit; owned by the promotion pipeline, never hand-edited or torn down by this tool",
+   "own": false,
+   "path": "{toolshop}/REGISTRY.json",
+   "rebuild": {
+    "method": "none"
+   },
+   "state_class": "rides_along",
+   "teardown": "leave-inert"
+  },
+  {
+   "id": "ymfm-tree",
+   "kind": "directory",
+   "note": "home-node projection at /home/blast-radius/workspace/toolshop/rules-index-compliance-audit on ymfm, delivered by factory sync and hash-verified",
+   "own": false,
+   "path": "{home}/workspace/toolshop/rules-index-compliance-audit",
+   "rebuild": {
+    "method": "payload"
+   },
+   "state_class": "rides_along",
+   "teardown": "leave-inert"
+  },
+  {
+   "id": "generated-compliance-ledger",
+   "kind": "file",
+   "note": "the compliance ledger JSON the tool writes to its --ledger path (default compliance-ledger.json in the working directory) at runtime; rewritten on each run",
+   "own": true,
+   "path": "{toolshop}/rules-index-compliance-audit/compliance-ledger.json",
+   "rebuild": {
+    "method": "recreate"
+   },
+   "state_class": "disposable",
+   "teardown": "remove"
+  },
+  {
+   "id": "generated-phoenix-defects",
+   "kind": "file",
+   "note": "the defect log the tool writes to its --defects path (default phoenix-defects.log in the working directory) at runtime, one entry per MISS; rewritten on each run",
+   "own": true,
+   "path": "{toolshop}/rules-index-compliance-audit/phoenix-defects.log",
+   "rebuild": {
+    "method": "recreate"
+   },
+   "state_class": "disposable",
+   "teardown": "remove"
+  }
+ ],
+ "inventory_classes": [
+  "FleetToolPhoneHooks"
+ ],
+ "tool": "rules-index-compliance-audit",
+ "version": 1
+}
