@@ -1,0 +1,87 @@
+{
+  "tool": "pipeline-stuck-detector",
+  "version": 1,
+  "inventory_classes": ["FleetToolPhoneHooks"],
+  "artifacts": [
+    {
+      "id": "stuck-records-log",
+      "kind": "log",
+      "path": "{toolshop}/pipeline-stuck-detector/state/stuck-records.jsonl",
+      "own": true,
+      "teardown": "archive",
+      "archive_to": "{asn}/archives/pipeline-stuck-detector/stuck-records.jsonl",
+      "rebuild": {"method": "recreate"},
+      "state_class": "archive_only",
+      "note": "append-only mining-register of stuck items; closed records preserved in archive"
+    },
+    {
+      "id": "tool-tree",
+      "kind": "directory",
+      "path": "{toolshop}/pipeline-stuck-detector",
+      "own": true,
+      "teardown": "remove",
+      "rebuild": {"method": "payload"},
+      "state_class": "disposable",
+      "note": "complete tool payload including detector, config, battery"
+    },
+    {
+      "id": "config-sources",
+      "kind": "file",
+      "path": "{toolshop}/pipeline-stuck-detector/config/sources.json",
+      "own": true,
+      "teardown": "remove",
+      "rebuild": {"method": "payload"},
+      "state_class": "rides_along"
+    },
+    {
+      "id": "config-thresholds",
+      "kind": "file",
+      "path": "{toolshop}/pipeline-stuck-detector/config/thresholds.json",
+      "own": true,
+      "teardown": "remove",
+      "rebuild": {"method": "payload"},
+      "state_class": "rides_along"
+    },
+    {
+      "id": "registry-entry",
+      "kind": "registry_entry",
+      "path": "{toolshop}/REGISTRY.json",
+      "own": false,
+      "teardown": "leave-inert",
+      "rebuild": {"method": "none"},
+      "state_class": "rides_along",
+      "note": "shared registry entry declaring this detector (ACT:00000004)"
+    },
+    {
+      "id": "maintenance-inbox",
+      "kind": "directory",
+      "path": "{asn}/maintenance-actor/inbox",
+      "own": false,
+      "teardown": "leave-inert",
+      "rebuild": {"method": "none"},
+      "state_class": "rides_along",
+      "note": "receives emitted BRK- manifests; owned by maintenance-actor"
+    },
+    {
+      "id": "filed-break-manifests",
+      "kind": "file",
+      "path": "{asn}/maintenance-actor/inbox/BRK-*.json",
+      "residue": true,
+      "own": true,
+      "teardown": "remove",
+      "rebuild": {"method": "none"},
+      "state_class": "disposable",
+      "note": "break manifests filed into the maintenance actor inbox by the detector at runtime, one per newly detected stuck item, dedupe-guarded"
+    },
+    {
+      "id": "home-projection",
+      "kind": "directory",
+      "path": "{home}/workspace/toolshop/pipeline-stuck-detector",
+      "own": false,
+      "teardown": "leave-inert",
+      "rebuild": {"method": "none"},
+      "state_class": "rides_along",
+      "note": "symlink-style projection used by phone-side tooling"
+    }
+  ]
+}
