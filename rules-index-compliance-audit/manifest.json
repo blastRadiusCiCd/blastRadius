@@ -1,0 +1,32 @@
+{
+  "name": "rules-index-compliance-audit",
+  "purpose": "Deterministic compliance audit of Phoenix (ACT:00000004) turns against RULE-PHX-003. Scores each turn PASS only if its first tool action is a read of ~/indexes/rules-index.json (or built-index successor). Turns without tool actions are explicitly marked OUT_OF_SCOPE. Produces a compliance ledger with running percentage and one phoenix-format defect entry per MISS. Reads transcripts only; performs no edits.",
+  "entry": "audit.py",
+  "invoke": "python3 audit.py --transcript TRANSCRIPT_PATH",
+  "inputs": [
+    {
+      "name": "transcript",
+      "type": "path",
+      "description": "Phoenix turn/tool-call transcript or log (JSON array of turn objects). Each turn must contain turn_id, timestamp, and optional tool_calls array."
+    }
+  ],
+  "outputs": [
+    {
+      "name": "ledger",
+      "type": "file",
+      "path": "compliance-ledger.json",
+      "description": "Per-turn verdicts, running compliance percentage, and summary statistics."
+    },
+    {
+      "name": "defects",
+      "type": "file",
+      "path": "phoenix-defects.log",
+      "description": "One defect entry per MISS in phoenix defect log format carrying turn id and timestamp."
+    }
+  ],
+  "author_seat": "grok",
+  "replaces": "tsb-manual-20261204175409 repeated pass shape for RULES-INDEX COMPLIANCE AUDIT",
+  "destinations": [
+    "phone"
+  ]
+}
