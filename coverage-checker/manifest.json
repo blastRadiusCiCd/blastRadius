@@ -1,0 +1,11 @@
+{
+  "name": "coverage-checker",
+  "purpose": "Deterministic coverage checker that compares live stores (architecture index, GRANTS, ruleset, view registry, trigger registry, routing table) to surface gaps in views, triggers, rules, verification, completion checks and reachability.",
+  "entry": "coverage_checker.py",
+  "invoke": "python3 coverage_checker.py",
+  "inputs": "architecture-index claims.jsonl and markdown; maintenance-actor/GRANTS.json; break-classifier/rules.compiled.json; view-index.acl (via ymfm ssh); trigger-substrate/triggers.json; dispatcher routing index",
+  "outputs": "break manifests filed to maintenance inbox via break_filer (one per detected gap)",
+  "author_seat": "grok",
+  "replaces": "tsb-manual-20261204151440 repeated manual pass shape",
+  "destinations": ["phone"]
+}
