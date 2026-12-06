@@ -1,0 +1,10 @@
+#!/usr/bin/env python3
+"""Born-Terminable rebuild for relay-charter-intake — thin wrapper over the central engine."""
+import os
+import subprocess
+import sys
+
+if __name__ == "__main__":
+    here = os.path.dirname(os.path.abspath(__file__))
+    bt = os.path.join(os.path.expanduser("~"), "workspace", "toolshop", "born-terminable", "bt.py")
+    sys.exit(subprocess.call([sys.executable, bt, "rebuild", here]))
