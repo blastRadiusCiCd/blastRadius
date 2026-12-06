@@ -1,0 +1,21 @@
+{
+  "name": "repscan-git-workflow-run-failure",
+  "purpose": "Deterministic classification, root-cause extraction, and remediation recommendation for the recurring git-workflow-run-failure shape (fingerprint 5534f99518e65652). Replaces repetitive manual triage of GitHub Actions workflow failures.",
+  "entry": "entry.py",
+  "invoke": "python entry.py",
+  "inputs": {
+    "failure_event": {
+      "type": "json",
+      "description": "GitHub workflow_run object (or full event) where conclusion is 'failure'"
+    }
+  },
+  "outputs": {
+    "report": {
+      "type": "json",
+      "description": "Structured analysis containing run metadata, failure category, suspected cause, and recommended action"
+    }
+  },
+  "author_seat": "grok",
+  "replaces": "kind=git-activity subject=git-workflow-run-failure fingerprint=5534f99518e65652",
+  "destinations": ["phone"]
+}
