@@ -1,0 +1,11 @@
+{
+  "name": "repscan-ymfm-door-timeout-fault",
+  "purpose": "Deterministic replacement for the repeated ymfm-door-timeout-fault diagnostic passes (ymfm-queue-L1, L3-L6) that match fingerprint 725d33f172fbf765.",
+  "entry": "entry.py",
+  "invoke": ["python3", "entry.py"],
+  "inputs": ["log_content"],
+  "outputs": ["structured_diagnosis"],
+  "author_seat": "grok",
+  "replaces": "ymfm-queue-L1,ymfm-queue-L3,ymfm-queue-L4,ymfm-queue-L5,ymfm-queue-L6",
+  "destinations": ["phone"]
+}
