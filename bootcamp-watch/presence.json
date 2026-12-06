@@ -1,3 +1,4 @@
+
 {
  "artifacts": [
   {
@@ -54,12 +55,48 @@
    "note": "charter-1 break manifests filed into the maintenance actor inbox by the production break-filer at this tool's direction, one per unhandled rejection, dedupe-guarded by the filer",
    "own": true,
    "path": "{home}/workspace/agent-system-notes/maintenance-actor/inbox/BRK-*.json",
-   "residue": true,
    "rebuild": {
     "method": "none"
    },
+   "residue": true,
    "state_class": "disposable",
    "teardown": "remove"
+  },
+  {
+   "id": "toolshop-cli",
+   "kind": "shared_entry",
+   "note": "the toolshop CLI the entry invokes at runtime, resolved by __file__-ascent at <toolshop>/bin/toolshop; owned by the toolshop CLI build, never torn down by this tool",
+   "own": false,
+   "path": "{toolshop}/bin/toolshop",
+   "rebuild": {
+    "method": "none"
+   },
+   "state_class": "rides_along",
+   "teardown": "leave-inert"
+  },
+  {
+   "id": "break-filer-tool",
+   "kind": "shared_entry",
+   "note": "the production break-filer the CLI translates filing requests onto at runtime; owned by the watch-tools build",
+   "own": false,
+   "path": "{toolshop}/watch-tools/break_filer.py",
+   "rebuild": {
+    "method": "none"
+   },
+   "state_class": "rides_along",
+   "teardown": "leave-inert"
+  },
+  {
+   "id": "bt-engine",
+   "kind": "shared_entry",
+   "note": "the born-terminable engine the teardown/rebuild wrappers invoke at runtime",
+   "own": false,
+   "path": "{toolshop}/born-terminable/bt.py",
+   "rebuild": {
+    "method": "none"
+   },
+   "state_class": "rides_along",
+   "teardown": "leave-inert"
   }
  ],
  "inventory_classes": [
