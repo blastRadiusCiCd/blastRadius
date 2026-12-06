@@ -1,0 +1,17 @@
+{
+  "name": "repscan-idle-defect-door-check",
+  "purpose": "Deterministic replacement for the repeated phoenix-activity subject=idle-defect-door-check (fingerprint 14de9f2fabd689ce) that was occurring 288 times inside paid keep-working agent ticks. Performs an idle defect door state check and emits a machine-readable report.",
+  "entry": "entry.py",
+  "invoke": "python3 entry.py",
+  "inputs": [
+    "none (deterministic check; door and idle state are evaluated inside the entry script)"
+  ],
+  "outputs": [
+    "json"
+  ],
+  "author_seat": "grok",
+  "replaces": "14de9f2fabd689ce",
+  "destinations": [
+    "phone"
+  ]
+}
