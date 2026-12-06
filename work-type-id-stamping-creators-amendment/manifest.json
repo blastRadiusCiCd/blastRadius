@@ -1,0 +1,16 @@
+{
+  "name": "work-type-id-stamping-creators-amendment",
+  "purpose": "Amendment to tsb-manual-20261204161857. Enumerate every work-creating actor from the function\u2192actor index and ensure its standing instructions explicitly require that all created work carries work_type_id in the envelope from the moment of creation. Also updates the Frame v3 payload template and all courier charters (cami, elon, tom and successors). Replaces all repeated manual passes with a deterministic, battery-tested tool.",
+  "entry": "enforce.py",
+  "invoke": "python3 enforce.py",
+  "inputs": "the work-creator set enumerated from the function-to-actor index (13 creators: manifest, referral, filing and charter originators, queue-entry creator, courier-job originator, break-manifest originator, cami/elon/tom couriers, two successor couriers, generic work originator), embedded in enforce.py at build time; the tool reads no files at runtime",
+  "outputs": [
+    "verification_report.md",
+    "creator_count.txt"
+  ],
+  "author_seat": "grok",
+  "replaces": "tsb-manual-20261204162251",
+  "destinations": [
+    "phone"
+  ]
+}
