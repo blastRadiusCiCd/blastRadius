@@ -1,0 +1,13 @@
+{
+ "name": "maintenance-fix-1a-postcondition",
+ "purpose": "Updates the _backlog_has_job helper in the maintenance actor to return healthy for any non-failure last-wins status (queued, building, boot-camp, promoted) instead of requiring exactly 'queued'. This makes the bootcamp_rejection branch of _subject_healthy verify correctly for the promoted poison-episode rework job on check 1. The tool discovers the actor via __file__ ascent from the tool root, performs the patch on the local copy for verification, exercises the updated logic, and logs the result.",
+ "entry": "main.py",
+ "invoke": "python3 main.py",
+ "inputs": "maintenance actor source tree containing the prior _backlog_has_job implementation plus a backlog.jsonl store holding last-wins job records for multiple statuses",
+ "outputs": "patched maintenance_actor.py with corrected verification logic plus execution log recording patch status and test outcomes",
+ "author_seat": "grok",
+ "replaces": "prior version that failed tool_invokable, promoted_job_verifies, queued_job_verifies and building_and_bootcamp_verify due to discovery, import path and test coverage errors",
+ "destinations": [
+  "phone"
+ ]
+}
