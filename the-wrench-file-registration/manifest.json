@@ -1,0 +1,11 @@
+{
+  "name": "the-wrench-file-registration",
+  "purpose": "Dedicated registrar for file-index.acl (work-type.file-registration IDX:000000C7). Validates and appends FILE: rows per RULE-ALL-009/010/011 (register-before-cite, readable-bit/filename agreement, fail-closed). Accepts register_file JSON, allocates sequential key (counting retired), validates existence/bit/naming/duplicates, writes one row, verifies by read-back and returns WRITTEN {key}, ALREADY {key} or REFUSED {reason}. Writes nothing on refusal. Uses WRENCH_INDEX_DIR and FILE_REG_ROOT (or __file__ ascent).",
+  "entry": "register_file.py",
+  "invoke": "python3 register_file.py <registration-request.json>",
+  "inputs": "JSON request containing action=register_file, file={path (phone: or ymfm: prefix), description (single line, no | or newline), readable (0 or 1), origin (optional)}, cites_episode, filing_id. Target file must exist at resolved path.",
+  "outputs": "JSON object: {\"outcome\":\"WRITTEN\",\"action\":\"register_file\",\"key\":\"FILE:xxxxxxxx\"} or {\"outcome\":\"ALREADY\",\"action\":\"register_file\",\"key\":\"FILE:xxxxxxxx\"} or {\"outcome\":\"REFUSED\",\"action\":\"register_file\",\"reason\":\"...\"}. Appends exactly one row to file-index.acl on WRITTEN only.",
+  "author_seat": "grok",
+  "replaces": "predecessor tsb-manual-20261205210300 (manifest/presence identity mismatch) and all direct/manual appends to file-index.acl",
+  "destinations": ["phone"]
+}
