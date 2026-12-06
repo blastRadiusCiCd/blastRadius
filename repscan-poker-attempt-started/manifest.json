@@ -1,0 +1,11 @@
+{
+  "name": "repscan-poker-attempt-started",
+  "purpose": "Deterministic, stdlib-only scanner that replaces the repeated poker shape (kind=poker-activity subject=poker-attempt-started fingerprint=1c8ec42c961160d6) previously handled by poker-L1, poker-L3, poker-L4, poker-L7, poker-L9 and 33 other ad-hoc passes. Routes recognized events to the phone destination.",
+  "entry": "main.py",
+  "invoke": ["python3", "main.py"],
+  "inputs": ["stdin"],
+  "outputs": ["stdout"],
+  "author_seat": "grok",
+  "replaces": "1c8ec42c961160d6",
+  "destinations": ["phone"]
+}
