@@ -1,0 +1,17 @@
+{
+  "name": "repscan-scheduler-block-probe",
+  "purpose": "Provides a deterministic, born-terminable probe of scheduler blocks for the repetition scanner, eliminating 440 redundant manual activity passes.",
+  "entry": "probe.py",
+  "invoke": "python3 probe.py",
+  "inputs": [
+    "none (deterministic probe; the scheduler-block evaluation is embedded in the entry script)"
+  ],
+  "outputs": [
+    "probe_result.json"
+  ],
+  "author_seat": "grok",
+  "replaces": "kind=phoenix-activity subject=scheduler-block-probe fingerprint=c90269f83f0cbe45",
+  "destinations": [
+    "phone"
+  ]
+}
