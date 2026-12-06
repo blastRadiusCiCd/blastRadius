@@ -1,0 +1,21 @@
+{
+  "name": "repscan-bus-seat-idle",
+  "purpose": "Deterministic processor for the repeated bus-activity/bus-seat-idle pattern (fingerprint 8305610c3e4ecaa7). Replaces the five previous ad-hoc passes with a reliable, stdlib-only tool that ingests status events and emits structured idle analysis reports.",
+  "entry": "main.py",
+  "invoke": "python3 main.py --input {input} --output {output}",
+  "inputs": {
+    "activity": {
+      "type": "application/json",
+      "description": "Bus activity payload containing seat_id, status, timestamp, and optional idle_duration_minutes"
+    }
+  },
+  "outputs": {
+    "report": {
+      "type": "application/json",
+      "description": "Structured idle analysis including alert_level, recommendation, and processing metadata"
+    }
+  },
+  "author_seat": "grok",
+  "replaces": "kind=bus-activity subject=bus-seat-idle fingerprint=8305610c3e4ecaa7",
+  "destinations": ["phone"]
+}
