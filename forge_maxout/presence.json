@@ -1,0 +1,97 @@
+{
+  "tool": "forge_maxout",
+  "version": 1,
+  "inventory_classes": ["FleetToolPhoneHooks"],
+  "artifacts": [
+    {
+      "id": "tool-tree",
+      "kind": "directory",
+      "path": "{toolshop}/forge_maxout",
+      "own": true,
+      "teardown": "remove",
+      "rebuild": {"method": "payload"},
+      "state_class": "disposable",
+      "note": "the complete intake/forge_maxout tree"
+    },
+    {
+      "id": "registry-entry",
+      "kind": "shared_entry",
+      "path": "{toolshop}/REGISTRY.json",
+      "own": false,
+      "teardown": "leave-inert",
+      "rebuild": {"method": "none"},
+      "state_class": "rides_along",
+      "note": "the promotion registry entry for this tool"
+    },
+    {
+      "id": "home-projection",
+      "kind": "directory",
+      "path": "{home}/workspace/toolshop/forge_maxout",
+      "own": false,
+      "teardown": "leave-inert",
+      "rebuild": {"method": "payload"},
+      "state_class": "rides_along",
+      "note": "projection of the tool on the home node"
+    },
+    {
+      "id": "state-file",
+      "kind": "file",
+      "path": "{toolshop}/github-worker/forge-maxout-state.json",
+      "own": false,
+      "teardown": "leave-inert",
+      "rebuild": {"method": "none"},
+      "state_class": "rides_along",
+      "note": "episode_open flag and last repair timestamp"
+    },
+    {
+      "id": "last-manifest",
+      "kind": "file",
+      "path": "{toolshop}/github-worker/forge-maxout-last.json",
+      "own": false,
+      "teardown": "leave-inert",
+      "rebuild": {"method": "none"},
+      "state_class": "rides_along",
+      "note": "last repair manifest"
+    },
+    {
+      "id": "log",
+      "kind": "log",
+      "path": "{toolshop}/github-worker/forge-maxout-log.jsonl",
+      "own": false,
+      "teardown": "leave-inert",
+      "rebuild": {"method": "none"},
+      "state_class": "archive_only",
+      "note": "append-only record of repair runs"
+    },
+    {
+      "id": "lock",
+      "kind": "file",
+      "path": "{toolshop}/github-worker/forge-maxout.lock",
+      "own": true,
+      "teardown": "remove",
+      "rebuild": {"method": "recreate"},
+      "state_class": "disposable",
+      "note": "runtime lock; removed on teardown"
+    },
+    {
+      "id": "ymfm-daemon-state",
+      "kind": "external_object",
+      "path": "ymfm:/home/blast-radius/forge-maxout*",
+      "own": false,
+      "teardown": "leave-inert",
+      "rebuild": {"method": "none"},
+      "state_class": "disposable",
+      "note": "FORGE daemon lock, queue and tick state cleared via ssh-door"
+    },
+    {
+      "id": "kick-wiring",
+      "kind": "shared_entry",
+      "path": "{toolshop}/kick-runner/codes.tsv",
+      "own": false,
+      "teardown": "leave-inert",
+      "rebuild": {"method": "none"},
+      "state_class": "rides_along",
+      "note": "FORGEMAX line (left OFF per SPEC)"
+    }
+  ]
+}
