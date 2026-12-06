@@ -1,0 +1,11 @@
+{
+  "name": "repscan-tom-dispatch-ok",
+  "purpose": "Deterministic replacement for the repeated courier dispatch pattern kind=tom-activity subject=tom-dispatch-ok fingerprint=743b036cd4532cdb (14 occurrences). Provides consistent, zero-cost validation of courier dispatch success events.",
+  "entry": "main.py",
+  "invoke": ["python3", "main.py"],
+  "inputs": ["event.json"],
+  "outputs": ["result.json"],
+  "author_seat": "grok",
+  "replaces": "kind=tom-activity subject=tom-dispatch-ok fingerprint=743b036cd4532cdb",
+  "destinations": ["phone"]
+}
