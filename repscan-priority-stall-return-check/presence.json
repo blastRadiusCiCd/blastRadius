@@ -1,0 +1,55 @@
+{
+  "tool": "repscan-priority-stall-return-check",
+  "version": 1,
+  "inventory_classes": ["PenCircuitCore"],
+  "artifacts": [
+    {
+      "id": "tool-tree",
+      "kind": "directory",
+      "path": "{toolshop}/intake/repscan-priority-stall-return-check",
+      "own": true,
+      "teardown": "remove",
+      "rebuild": {
+        "method": "payload"
+      },
+      "state_class": "disposable",
+      "note": "tool payload tree"
+    },
+    {
+      "id": "registry-entry",
+      "kind": "shared_entry",
+      "path": "{toolshop}/REGISTRY.json",
+      "own": false,
+      "teardown": "leave-inert",
+      "rebuild": {
+        "method": "none"
+      },
+      "state_class": "rides_along",
+      "note": "shared registry entry for this tool"
+    },
+    {
+      "id": "home-projection",
+      "kind": "directory",
+      "path": "{home}/workspace/toolshop/intake/repscan-priority-stall-return-check",
+      "own": false,
+      "teardown": "leave-inert",
+      "rebuild": {
+        "method": "payload"
+      },
+      "state_class": "rides_along",
+      "note": "workspace projection of the tool tree"
+    },
+    {
+      "id": "optional-report",
+      "kind": "external_object",
+      "path": "path-provided-to---out",
+      "own": false,
+      "teardown": "leave-inert",
+      "rebuild": {
+        "method": "none"
+      },
+      "state_class": "disposable",
+      "note": "the optional JSON report file written when --out is used"
+    }
+  ]
+}
