@@ -1,0 +1,13 @@
+{
+ "name": "h3-pipeline-canary",
+ "purpose": "This minimal deterministic tool serves as the observable payload for the H3 end-to-end unaided-flow proof (Robb order 2026-12-05). It proves a fresh job can flow intake -> consumer -> feeder -> consumer -> boot camp -> promotion driven solely by the trigger chain with no manual stage runs and no timed-pass dependence. The entry script prints exactly one line ('CANARY-OK h3-pipeline-canary') and exits 0. It uses only stdlib, takes no inputs, writes no files, and has no side effects.",
+ "entry": "canary.py",
+ "invoke": "python3 canary.py",
+ "inputs": "None. The tool consumes no command-line arguments, files, environment variables, or external state of any kind.",
+ "outputs": "Exactly one line on stdout: 'CANARY-OK h3-pipeline-canary' followed by a newline, plus process exit code 0.",
+ "author_seat": "grok",
+ "replaces": "the repeated pattern of manual tsb-manual-20261205220407 passes for subject=h3-pipeline-canary (kind=tool-build)",
+ "destinations": [
+  "phone"
+ ]
+}
