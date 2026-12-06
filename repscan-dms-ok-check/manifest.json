@@ -1,0 +1,11 @@
+{
+  "name": "repscan-dms-ok-check",
+  "purpose": "Deterministic handler for the repeated dms-activity subject=dms-ok-check pattern (fingerprint 1ab9d152c9c6cdca). Provides a canonical, stable response that previously appeared in 77 distinct passes (dms-L1 through dms-L5 and siblings).",
+  "entry": "check.py",
+  "invoke": "python check.py",
+  "inputs": ["activity"],
+  "outputs": ["result"],
+  "author_seat": "grok",
+  "replaces": "repetition-scanner/dms-activity#dms-ok-check",
+  "destinations": ["phone"]
+}
