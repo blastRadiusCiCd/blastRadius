@@ -1,12 +1,20 @@
-#!/usr/bin/env python3
-"""Born-terminable rebuild for battery-auditor — thin wrapper over
-toolshop/born-terminable/bt.py from the standard engine."""
-import os
-import subprocess
 import sys
+from pathlib import Path
+import subprocess
+
+def resolve_engine():
+    this_dir = Path(__file__).resolve().parent
+    for ancestor in [this_dir] + list(this_dir.parents):
+        bt_path = ancestor / "toolshop" / "born-terminable" / "bt.py"
+        if bt_path.exists():
+            return bt_path
+    bt_path = this_dir / "bt.py"
+    if bt_path.exists():
+        return bt_path
+    raise RuntimeError("Cannot resolve born-terminable engine via __file__-ascent")
 
 if __name__ == "__main__":
-    here = os.path.dirname(os.path.abspath(__file__))
-    engine = os.path.join(os.path.expanduser("~"),
-                          "workspace", "toolshop", "born-terminable", "bt.py")
-    sys.exit(subprocess.call([sys.executable, engine, "rebuild", here]))
+    engine = resolve_engine()
+    here = str(Path(__file__).resolve().parent)
+    rc = subprocess.call([sys.executable, str(engine), "rebuild", here])
+    sys.exit(rc)
