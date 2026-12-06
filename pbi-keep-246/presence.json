@@ -1,0 +1,47 @@
+{
+  "tool": "pbi-keep-246",
+  "version": 1,
+  "inventory_classes": ["PenCircuitCore"],
+  "artifacts": [
+    {
+      "id": "tool-tree",
+      "kind": "directory",
+      "path": "{toolshop}/intake/pbi-keep-246",
+      "own": true,
+      "teardown": "remove",
+      "rebuild": {"method": "payload"},
+      "state_class": "disposable",
+      "note": "complete tool tree containing manifest, entry, battery, and born-terminable wrappers"
+    },
+    {
+      "id": "registry-entry",
+      "kind": "shared_entry",
+      "path": "{toolshop}/REGISTRY.json",
+      "own": false,
+      "teardown": "leave-inert",
+      "rebuild": {"method": "none"},
+      "state_class": "rides_along",
+      "note": "this tool's entry in the shared REGISTRY"
+    },
+    {
+      "id": "home-projection",
+      "kind": "directory",
+      "path": "{home}/workspace/toolshop/intake/pbi-keep-246",
+      "own": false,
+      "teardown": "leave-inert",
+      "rebuild": {"method": "payload"},
+      "state_class": "rides_along",
+      "note": "materialized workspace projection used by consumers"
+    },
+    {
+      "id": "layout-index",
+      "kind": "file",
+      "path": "{workspace}/pbi-layout-index.json",
+      "own": true,
+      "teardown": "remove",
+      "rebuild": {"method": "recreate"},
+      "state_class": "disposable",
+      "note": "the deterministic layout index and frequency distributions emitted at runtime"
+    }
+  ]
+}
