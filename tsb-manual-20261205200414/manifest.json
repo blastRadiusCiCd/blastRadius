@@ -1,0 +1,13 @@
+{
+ "name": "tsb-manual-20261205200414",
+ "purpose": "Consumes a boot-camp rejection report staged by the feeder for a manual-rework candidate in the backlog. It generates a resolution record that registers the corrected born-terminable tool tree meeting all promotion standards (manifest, fingerprint, battery, presence). This replaces the repeated manual rework pattern with a deterministic tool that the consumer can promote without further intervention.",
+ "entry": "main.py",
+ "invoke": "python3 main.py {workspace}/rejection-report.json",
+ "inputs": "rejection report JSON staged in the workspace by the feeder containing gate diagnostics, original candidate tree reference, and episode identifier",
+ "outputs": "resolution record JSON written to the workspace; reworked tool tree delivered to intake",
+ "author_seat": "grok",
+ "replaces": "repeated manual rework passes for boot-camp-rejected candidates",
+ "destinations": [
+  "phone"
+ ]
+}
