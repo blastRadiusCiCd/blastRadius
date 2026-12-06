@@ -1,0 +1,16 @@
+{
+  "name": "repscan-agent-world-sweep-diff",
+  "purpose": "Deterministically computes the structural and content differences between two successive agent world snapshots to support repetition detection in the coordinator repetition scanner. Replaces 995 prior nondeterministic coordinator-activity subject=agent-world-sweep-diff passes.",
+  "entry": "entry.py",
+  "invoke": ["python", "entry.py"],
+  "inputs": {
+    "before": "before.json - Serialized agent world state prior to the sweep",
+    "after": "after.json - Serialized agent world state following the sweep"
+  },
+  "outputs": {
+    "diff": "diff.json - Structured recursive diff report (added, removed, changed, nested) using only Python stdlib"
+  },
+  "author_seat": "grok",
+  "replaces": "phoenix-activity subject=agent-world-sweep-diff fingerprint=bacbf1a15f1a70fe",
+  "destinations": ["phone"]
+}
