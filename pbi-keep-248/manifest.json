@@ -1,0 +1,18 @@
+{
+  "name": "pbi-keep-248",
+  "purpose": "Parameterized DAX unit tests with golden values across date filters (single day, month, quarter, year, YTD, prior-period, YoY, empty). Executes exactly to JEWEL-SPEC-248: inventory, parameterization, pinned query execution, exact numeric comparison, per-case reporting. Replaces all instances of manual tsb-manual-20261204170000-248 passes.",
+  "entry": "pbi-keep-248.py",
+  "invoke": ["python3", "{toolshop}/intake/pbi-keep-248/pbi-keep-248.py"],
+  "inputs": [
+    "measures under test (name, DAX, template version, parameters)",
+    "fixed test dataset (fact and calendar tables with known hash)",
+    "golden-values table (measure + filter -> expected value with declared tolerance)"
+  ],
+  "outputs": [
+    "{workspace}/pbi-test-reports/pbi-keep-248-report.json (per-case verdicts, measure, filter, expected, actual, PASS/FAIL)",
+    "{workspace}/pbi-test-reports/pbi-keep-248.log (structured log with hashes, case counts, summary)"
+  ],
+  "author_seat": "grok",
+  "replaces": "tsb-manual-20261204170000-248",
+  "destinations": ["phone"]
+}
