@@ -1,0 +1,57 @@
+{
+ "artifacts": [
+  {
+   "id": "tool-tree",
+   "kind": "directory",
+   "note": "the promoted tool tree for queue-watcher-dispatcher-handoff (entry script + battery.py + wrappers); the home-node copy on ymfm is a factory-sync projection of this tree, hash-matched to the registry entry",
+   "own": true,
+   "path": "{toolshop}/queue-watcher-dispatcher-handoff",
+   "rebuild": {
+    "method": "payload"
+   },
+   "state_class": "disposable",
+   "teardown": "remove"
+  },
+  {
+   "id": "registry-entry",
+   "kind": "shared_entry",
+   "note": "the toolshop REGISTRY.json entry for queue-watcher-dispatcher-handoff; owned by the promotion pipeline, never hand-edited or torn down by this tool",
+   "own": false,
+   "path": "{toolshop}/REGISTRY.json",
+   "rebuild": {
+    "method": "none"
+   },
+   "state_class": "rides_along",
+   "teardown": "leave-inert"
+  },
+  {
+   "id": "ymfm-tree",
+   "kind": "directory",
+   "note": "home-node projection at /home/blast-radius/workspace/toolshop/queue-watcher-dispatcher-handoff on ymfm, delivered by factory sync and hash-verified",
+   "own": false,
+   "path": "{home}/workspace/toolshop/queue-watcher-dispatcher-handoff",
+   "rebuild": {
+    "method": "payload"
+   },
+   "state_class": "rides_along",
+   "teardown": "leave-inert"
+  },
+  {
+   "id": "staged-dispatcher-manifests",
+   "kind": "directory",
+   "note": "the dispatcher incoming directory this tool stages completed votable-set manifests into (under TOOLSHOP_STATE_ROOT when set, else the toolshop intake tree); the directory and its contents are owned by the dispatcher, this tool only adds its own manifest files",
+   "own": false,
+   "path": "{toolshop}/intake/dispatcher/incoming",
+   "rebuild": {
+    "method": "none"
+   },
+   "state_class": "rides_along",
+   "teardown": "leave-inert"
+  }
+ ],
+ "inventory_classes": [
+  "FleetToolPhoneHooks"
+ ],
+ "tool": "queue-watcher-dispatcher-handoff",
+ "version": 1
+}
