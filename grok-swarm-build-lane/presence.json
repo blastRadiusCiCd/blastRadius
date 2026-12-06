@@ -1,0 +1,71 @@
+{
+ "tool": "grok-swarm-build-lane",
+ "version": 1,
+ "inventory_classes": [
+  "FleetToolPhoneHooks"
+ ],
+ "artifacts": [
+  {
+   "id": "coverage-ledger",
+   "kind": "file",
+   "path": "{toolshop}/grok-swarm-build-lane/swarm-state/coverage-ledger.jsonl",
+   "own": true,
+   "teardown": "archive",
+   "archive_to": "{asn}/toolshop/swarm-build-archive/coverage-ledger-{timestamp}.jsonl",
+   "rebuild": {
+    "method": "recreate"
+   },
+   "state_class": "archive_only",
+   "note": "coverage ledger — output the tool writes at runtime"
+  },
+  {
+   "id": "swarm-state-dir",
+   "kind": "directory",
+   "path": "{toolshop}/grok-swarm-build-lane/swarm-state",
+   "own": true,
+   "teardown": "archive",
+   "archive_to": "{asn}/toolshop/swarm-build-archive/state-{timestamp}",
+   "rebuild": {
+    "method": "recreate"
+   },
+   "state_class": "archive_only",
+   "note": "swarm state directory — output the tool writes at runtime"
+  },
+  {
+   "id": "tool-tree",
+   "kind": "directory",
+   "path": "{toolshop}/grok-swarm-build-lane",
+   "own": true,
+   "teardown": "remove",
+   "rebuild": {
+    "method": "payload"
+   },
+   "state_class": "disposable",
+   "note": "the tool's own payload tree"
+  },
+  {
+   "id": "registry-entry",
+   "kind": "shared_entry",
+   "path": "{toolshop}/REGISTRY.json",
+   "own": false,
+   "teardown": "leave-inert",
+   "rebuild": {
+    "method": "none"
+   },
+   "state_class": "rides_along",
+   "note": "the toolshop REGISTRY.json entry for this tool; owned by the promotion pipeline"
+  },
+  {
+   "id": "home-projection",
+   "kind": "directory",
+   "path": "{home}/workspace/toolshop/grok-swarm-build-lane",
+   "own": false,
+   "teardown": "leave-inert",
+   "rebuild": {
+    "method": "payload"
+   },
+   "state_class": "rides_along",
+   "note": "home-node projection of the tool tree, delivered by factory sync"
+  }
+ ]
+}
