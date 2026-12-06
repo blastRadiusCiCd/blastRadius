@@ -1,0 +1,70 @@
+{
+ "artifacts": [
+  {
+   "id": "tool-tree",
+   "kind": "directory",
+   "note": "the tool tree for burst-process-demolition (entry script + battery.py + born-terminable wrappers); the home-node copy on ymfm is a factory-sync projection of this tree, hash-matched to the registry entry",
+   "own": true,
+   "path": "{toolshop}/burst-process-demolition",
+   "rebuild": {
+    "method": "payload"
+   },
+   "state_class": "disposable",
+   "teardown": "remove"
+  },
+  {
+   "id": "registry-entry",
+   "kind": "shared_entry",
+   "note": "the toolshop REGISTRY.json entry for burst-process-demolition; owned by the promotion pipeline, never hand-edited or torn down by this tool",
+   "own": false,
+   "path": "{toolshop}/REGISTRY.json",
+   "rebuild": {
+    "method": "none"
+   },
+   "state_class": "rides_along",
+   "teardown": "leave-inert"
+  },
+  {
+   "id": "ymfm-tree",
+   "kind": "directory",
+   "note": "home-node projection at /home/blast-radius/workspace/toolshop/burst-process-demolition on ymfm, delivered by factory sync and hash-verified",
+   "own": false,
+   "path": "{home}/workspace/toolshop/burst-process-demolition",
+   "rebuild": {
+    "method": "payload"
+   },
+   "state_class": "rides_along",
+   "teardown": "leave-inert"
+  },
+  {
+   "id": "runtime-output",
+   "kind": "file",
+   "note": "the demolition_report.json the tool writes into its working directory at runtime; a disposable output, regenerated on each run",
+   "own": true,
+   "path": "{toolshop}/burst-process-demolition/demolition_report.json",
+   "rebuild": {
+    "method": "recreate"
+   },
+   "state_class": "disposable",
+   "teardown": "remove"
+  },
+  {
+   "id": "recoverable-trash",
+   "kind": "directory",
+   "note": "the recoverable trash root the tool moves demolished trees into (one timestamped burst-demolition-* subdirectory per run, under the invoking user's home); contents vary per run, hence residue",
+   "own": true,
+   "path": "{home}/.recoverable-trash",
+   "rebuild": {
+    "method": "recreate"
+   },
+   "state_class": "disposable",
+   "teardown": "remove",
+   "residue": true
+  }
+ ],
+ "inventory_classes": [
+  "FleetToolPhoneHooks"
+ ],
+ "tool": "burst-process-demolition",
+ "version": 1
+}
