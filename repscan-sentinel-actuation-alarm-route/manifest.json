@@ -1,0 +1,23 @@
+{
+  "name": "repscan-sentinel-actuation-alarm-route",
+  "purpose": "Deterministically routes sentinel actuation alarms based on repetition-scanner detected patterns, replacing 278 occurrences of the sentinel-activity pass with fingerprint a1956eb6c9e42c63. Routes by actuation level (L1-L104 shape) to log, team, or phone destinations.",
+  "entry": "main.py",
+  "invoke": ["python3", "main.py"],
+  "inputs": [
+    {
+      "name": "event",
+      "type": "json",
+      "description": "Sentinel actuation alarm event containing actuation_level, alarm_id, and fingerprint."
+    }
+  ],
+  "outputs": [
+    {
+      "name": "routing",
+      "type": "json",
+      "description": "Routing decision with route, priority, action, message, and destination fields."
+    }
+  ],
+  "author_seat": "grok",
+  "replaces": "kind=sentinel-activity subject=sentinel-actuation-alarm-route fingerprint=a1956eb6c9e42c63",
+  "destinations": ["phone"]
+}
