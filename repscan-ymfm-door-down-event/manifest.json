@@ -1,0 +1,11 @@
+{
+  "name": "repscan-ymfm-door-down-event",
+  "purpose": "Deterministic handler for the ymfm-door-down-event repetition pattern (kind=ymfm-activity subject=ymfm-door-down-event fingerprint=66ece94ae372f948). Replaces ad-hoc probe/check/fault-handling logic previously duplicated in door-watch passes.",
+  "entry": "entry.py",
+  "invoke": "python entry.py",
+  "inputs": ["event"],
+  "outputs": ["notification"],
+  "author_seat": "grok",
+  "replaces": "repetition-scanner/ymfm-activity:ymfm-door-down-event",
+  "destinations": ["phone"]
+}
