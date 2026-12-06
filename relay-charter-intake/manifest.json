@@ -1,0 +1,11 @@
+{
+  "name": "relay-charter-intake",
+  "purpose": "Consumes Relay filings of kind=charter (relay-handoff.json + charter markdown). Parses referral_id and tool_name from the charter header, constructs an enqueue record carrying the full charter text as build_case, invokes toolshop_backlog.py enqueue, and writes the resulting job_id back as a confirmation record. Closes the charter-filing visibility gap (class-5 rule). Triggered by files_changed on the charters staging folder.",
+  "entry": "relay_charter_intake.py",
+  "invoke": ["python3", "{toolshop}/intake/relay-charter-intake/relay_charter_intake.py", "{handoff}"],
+  "inputs": ["Relay handoff JSON naming kind=charter together with the referenced charter markdown file staged in the charters folder"],
+  "outputs": ["Backlog job created via enqueue; confirmation record written to tool-owned confirmations directory and Relay OUTPUT"],
+  "author_seat": "grok",
+  "replaces": "manual charter filing to backlog (the 2026-12-04 coverage-checker orphan case that sat hand-filed with no backlog job for ~55 minutes)",
+  "destinations": ["phone"]
+}
