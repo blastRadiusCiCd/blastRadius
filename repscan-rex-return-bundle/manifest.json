@@ -1,0 +1,21 @@
+{
+  "name": "repscan-rex-return-bundle",
+  "purpose": "Deterministically ingests, validates, normalizes, and annotates rex-return-bundle artifacts identified by the repetition scanner. Adds processing provenance, computes derived fields, and emits a clean standardized bundle. Eliminates the recurring manual/ad-hoc passes on this exact shape.",
+  "entry": "process.py",
+  "invoke": ["python3", "process.py", "--input", "${INPUT}", "--output", "${OUTPUT}"],
+  "inputs": [
+    {
+      "kind": "rex-return-bundle",
+      "format": "json"
+    }
+  ],
+  "outputs": [
+    {
+      "kind": "processed-rex-return-bundle",
+      "format": "json"
+    }
+  ],
+  "author_seat": "grok",
+  "replaces": "kind=rex-activity subject=rex-return-bundle fingerprint=543ac08120150d96",
+  "destinations": ["phone"]
+}
