@@ -1,0 +1,11 @@
+{
+  "name": "repscan-groq-check-dispatch-ok",
+  "purpose": "Deterministic processor that validates, logs, and standardizes checker-activity records where subject=groq-check-dispatch-ok and fingerprint=3391cd57163baff3. Replaces repeated manual courier passes with a born-terminable component that emits a uniform result event for phone-side routing.",
+  "entry": "entry.py",
+  "invoke": ["python3", "entry.py"],
+  "inputs": ["JSON record supplied on stdin or as a command-line file path argument containing a checker-activity document with subject=groq-check-dispatch-ok"],
+  "outputs": ["JSON object on stdout containing a repscan-result with status=ok; one structured line appended to the runtime log"],
+  "author_seat": "grok",
+  "replaces": "checker-activity/groq-check-dispatch-ok/3391cd57163baff3",
+  "destinations": ["phone"]
+}
