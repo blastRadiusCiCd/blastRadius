@@ -1,0 +1,11 @@
+{
+  "name": "autofeeder-fix-free-results-automation",
+  "purpose": "Automate free-results return path (AF-FIX-3). The free-tier adapters write free-results.jsonl; this tool consolidates them into a canonical file, records S12, and eliminates all partial-manual state.",
+  "entry": "main.py",
+  "invoke": ["python", "main.py"],
+  "inputs": ["adapter_outputs_dir", "ladder_root"],
+  "outputs": ["results/free-results.jsonl", "state/S12.complete"],
+  "author_seat": "grok",
+  "replaces": "ladder-ratification-2026-11-29:autofeeder-fix-free-results-automation",
+  "destinations": ["phone"]
+}
