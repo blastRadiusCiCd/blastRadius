@@ -1,0 +1,17 @@
+{
+  "name": "repscan-pen-drive-list-diff",
+  "purpose": "Deterministically computes the set difference (added/removed) between two successive pen drive file listings. Replaces the repeated manual pen-drive-list-diff pattern (fingerprint 35ae592ee1160026) performed 874 times inside paid agent ticks.",
+  "entry": "main.py",
+  "invoke": "python3 main.py",
+  "inputs": {
+    "previous": "previous.list",
+    "current": "current.list"
+  },
+  "outputs": {
+    "diff": "diff.json",
+    "summary": "summary.txt"
+  },
+  "author_seat": "grok",
+  "replaces": "pen-drive-list-diff",
+  "destinations": ["phone"]
+}
