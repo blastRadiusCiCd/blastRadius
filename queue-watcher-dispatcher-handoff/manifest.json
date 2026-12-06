@@ -1,0 +1,16 @@
+{
+  "name": "queue-watcher-dispatcher-handoff",
+  "purpose": "Implements the routing-index-driven watcher that monitors the questions queue / votable-set store for completed votable sets (via files_changed substrate fingerprint). When mining/dedupe markers are present, it stages a dispatcher manifest (work_type_id=voting, designated voter list, votable-set pointer) per the stamping rule. The dispatcher then owns the vote end-to-end. Hard-codes nothing about the watched route or target; everything is read from the index. Supersedes all prior manual handoffs.",
+  "entry": "handoff.py",
+  "invoke": ["python3", "handoff.py"],
+  "inputs": [
+    {"name": "routing_index", "kind": "json", "source": "toolshop/state/routing_index.json"},
+    {"name": "changed_path", "kind": "path", "source": "substrate_fingerprint"}
+  ],
+  "outputs": [
+    {"name": "dispatcher_manifest", "kind": "json", "destination": "dispatcher/incoming"}
+  ],
+  "author_seat": "grok",
+  "replaces": "tsb-manual-20261204163215 (and all prior repeated manual queue-watcher-dispatcher-handoff passes)",
+  "destinations": ["phone"]
+}
