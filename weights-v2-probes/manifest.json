@@ -1,0 +1,11 @@
+{
+  "name": "weights-v2-probes",
+  "purpose": "Run the 108 evidence-gap probe specifications from weights v2 (probe-specs.jsonl) through UNWEIGHTED parts for free/tool tiers only. Collects deterministic S/F and wall-clock duration evidence to close the weights adapter data gap. Replaces all prior kind=fix subject=weights-v2-probes passes.",
+  "entry": "weights_v2_probes.py",
+  "invoke": "python weights_v2_probes.py",
+  "inputs": ["toolshop/weights/probe-specs.jsonl"],
+  "outputs": ["probe_results.jsonl"],
+  "author_seat": "grok",
+  "replaces": "kind=fix subject=weights-v2-probes fingerprint=None",
+  "destinations": ["phone"]
+}
