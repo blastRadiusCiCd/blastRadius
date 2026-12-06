@@ -1,0 +1,13 @@
+{
+ "name": "pipeline-battery-staging-fix",
+ "purpose": "Machinery update for promotion pipeline battery phase. Places ephemeral copies under toolshop/bootcamp/.battery-tmp, stages all presence.json declared shared_entry and rides_along items (including sibling trees and supporting directories), records structured staging list with artifact_id/declared_path/staged_to entries, injects SRC variables for every artifact, guarantees ancestor ascent works, exercises real main.py entry for all tests including harness mutants, fixture battery emits real CASE lines, outer asserts on must_total>0 and must_passed==must_total from JSON, all verdicts derived from parsed structure (no output_tail markers). Meets every bar and fix through batfix5.",
+ "entry": "main.py",
+ "invoke": "python3 main.py <tool_dir>",
+ "inputs": "path to candidate tool tree",
+ "outputs": "JSON report with rc, cases, must_total, must_passed, staging_manifest, harness results",
+ "author_seat": "grok",
+ "replaces": "the prior battery phase that copied exclusively to /tmp without staging",
+ "destinations": [
+  "phone"
+ ]
+}
