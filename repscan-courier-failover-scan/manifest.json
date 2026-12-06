@@ -1,0 +1,20 @@
+{
+  "name": "repscan-courier-failover-scan",
+  "purpose": "Deterministic replacement for the repeated phoenix-activity pattern with subject=courier-failover-scan and fingerprint=6b0573d69acbbad2. Encapsulates the business rules previously applied manually across 430 occurrences. Performs metric evaluation, applies consistent failover thresholds, and emits structured recommendations.",
+  "entry": "courier_failover_scan.py",
+  "invoke": [
+    "python3",
+    "courier_failover_scan.py"
+  ],
+  "inputs": [
+    "none (deterministic scan; the failover thresholds and pattern state are embedded in the entry script)"
+  ],
+  "outputs": [
+    "failover_candidates.json"
+  ],
+  "author_seat": "grok",
+  "replaces": "courier-failover-scan:6b0573d69acbbad2",
+  "destinations": [
+    "phone"
+  ]
+}
