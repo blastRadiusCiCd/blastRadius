@@ -1,0 +1,13 @@
+{
+ "name": "grok-swarm-build-lane",
+ "purpose": "Decomposes master-plan build work into chunks and executes them via atomic tree-local claims carrying leases with heartbeats. Runs continuous coverage diff against the pool to detect stalls. Parses response files into artifacts using only runtime-constructed section markers. Makes empty or section-less returns a visible build-time failure with evidence written under swarm-state. All outputs stay inside the tool tree.",
+ "entry": "main.py",
+ "invoke": "python3 main.py",
+ "inputs": "chunks.json for init-chunks; chunk-id, worker-id and optional lease-seconds for claim; chunk-id and worker-id for heartbeat and coverage; response-file for build",
+ "outputs": "swarm-state/pool.json, swarm-state/claims/*.claim, swarm-state/coverage-ledger.jsonl, swarm-state/builds/<chunk-id>/* artifacts, and swarm-state/build-failure-*.json evidence files",
+ "author_seat": "grok",
+ "replaces": "the repeated consumer materialize pass that produced empty and section-less builds",
+ "destinations": [
+  "phone"
+ ]
+}
