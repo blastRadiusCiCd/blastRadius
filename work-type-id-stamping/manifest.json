@@ -1,0 +1,21 @@
+{
+  "name": "work-type-id-stamping",
+  "purpose": "Stamp every work item (existing or created later) with a canonical work_type_id allocated by the Work Type Index. Enforces stamping at all intake points, supports safe backfill (original kind strings preserved), and routes unmapped kinds to UNKNOWN + break-filer. Consumes the shared mapping; does not allocate IDs.",
+  "entry": "stamp.py",
+  "invoke": [
+    "python3",
+    "stamp.py"
+  ],
+  "inputs": [
+    "work_item",
+    "work_type_mapping"
+  ],
+  "outputs": [
+    "stamped_work_item"
+  ],
+  "author_seat": "grok",
+  "replaces": "kind=tool-build subject=work-type-id-stamping manual passes (dispatcher, backlog, relay, courier, burst/vote drivers)",
+  "destinations": [
+    "phone"
+  ]
+}
