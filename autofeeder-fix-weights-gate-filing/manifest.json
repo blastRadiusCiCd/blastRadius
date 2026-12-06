@@ -1,0 +1,11 @@
+{
+  "name": "autofeeder-fix-weights-gate-filing",
+  "purpose": "AF-FIX-5: weights-matrix gate before filing paid manifests (class competence <2.0 skips the paid executor; phoenix-only classes never filed to the paid executor). Record S12. Replaces all prior ladder-ratification-2026-11-29 passes with this subject.",
+  "entry": "main.py",
+  "invoke": ["python3", "main.py"],
+  "inputs": ["weights_matrix", "manifest"],
+  "outputs": ["should_file_to_grok", "gate_decision", "reason"],
+  "author_seat": "grok",
+  "replaces": "ladder-ratification-2026-11-29:autofeeder-fix-weights-gate-filing",
+  "destinations": ["phone"]
+}
