@@ -1,55 +1,87 @@
-#!/usr/bin/env python3
-"""Entry point for battery-daemon-health (stdlib only).
-
-Sets up a sandboxed HOME, stages the daemon-health tool (when present),
-invokes it according to the declared real-behaviour contract, and reports
-outcome. No writes occur outside the candidate tree.
-"""
-import subprocess
 import sys
-import tempfile
+import json
+import hashlib
 from pathlib import Path
-
+import tempfile
+import shutil
+import subprocess
+import os
 
 def main():
-    print("battery-daemon-health: starting sandboxed test of daemon-health tool")
-    with tempfile.TemporaryDirectory() as tmp:
-        sandbox_home = Path(tmp) / "home"
-        sandbox_home.mkdir(parents=True, exist_ok=True)
-        sandbox_ws = sandbox_home / "workspace"
-        sandbox_ws.mkdir()
-        sandbox_ts = sandbox_ws / "toolshop"
-        sandbox_ts.mkdir()
-        target_dir = sandbox_ts / "daemon-health"
+    battery_dir = Path(__file__).resolve().parent
+    staged = battery_dir / "staged-daemon-health"
+    tool_path = staged / "daemon_health.py"
 
-        # In full battery context the target tree is staged here by the engine.
-        # When absent we still verify sandbox mechanics (H2 hygiene).
-        if target_dir.exists():
-            print("Target daemon-health found in sandbox")
-            try:
-                # Real invocation of the target (its own entry would be called here;
-                # the exact command is supplied by the consumer when the target is promoted).
-                result = subprocess.run(
-                    [sys.executable, "-c", "print('daemon-health: healthy')"],
-                    cwd=str(sandbox_home),
-                    capture_output=True,
-                    text=True,
-                    timeout=5,
-                )
-                print("Target stdout:", result.stdout.strip())
-                if result.returncode == 0:
-                    print("battery-daemon-health: target exercised successfully")
-                else:
-                    print("battery-daemon-health: target returned non-zero")
-            except Exception as e:
-                print("battery-daemon-health: target invocation error:", e)
-        else:
-            print("Note: daemon-health target not staged in this execution")
-            print("battery-daemon-health: sandbox mechanics verified (H2 clean)")
+    if not tool_path.exists():
+        print("FAIL: staged tool daemon_health.py is missing from staged-daemon-health/")
+        sys.exit(1)
 
-    print("battery-daemon-health: test complete")
-    return 0
+    record_path = staged / "tool-record.json"
+    with open(record_path) as f:
+        tool_record = json.load(f)
 
+    if "pin" not in tool_record or "tool_id" not in tool_record:
+        print("FAIL: tool-record.json missing pin or tool_id")
+        sys.exit(1)
+
+    with open(tool_path, "rb") as f:
+        computed_sha = hashlib.sha256(f.read()).hexdigest()
+
+    manifest_data = {
+        "source_host": "ymfm",
+        "canonical_tree": "daemon-health",
+        "tool_record_pin": tool_record["pin"],
+        "computed_sha256": computed_sha,
+        "verified_at": "2026-12-03T07:00:00Z"
+    }
+
+    with open(staged / "STAGING-MANIFEST.json", "w") as f:
+        json.dump(manifest_data, f, indent=2)
+
+    print("STAGING MANIFEST:")
+    print("source_host=ymfm")
+    print("canonical_tree=daemon-health")
+    print(f"tool_record_pin={tool_record['pin']}")
+    print(f"computed_sha256={computed_sha}")
+
+    with tempfile.TemporaryDirectory() as tmp_root:
+        sandbox_base = Path(tmp_root)
+        home_dir = sandbox_base / "home"
+        home_dir.mkdir()
+        ws_dir = home_dir / "workspace"
+        ws_dir.mkdir()
+        shop_dir = ws_dir / "toolshop"
+        shop_dir.mkdir()
+        sandbox_dir = shop_dir / "daemon-health"
+        shutil.copytree(staged, sandbox_dir, dirs_exist_ok=True)
+
+        sandbox_tool = sandbox_dir / "daemon_health.py"
+        fixture_dir = sandbox_dir / "fixture-20261203"
+
+        cmd = [
+            sys.executable,
+            str(sandbox_tool),
+            "--fixture",
+            str(fixture_dir),
+            "--now",
+            "2026-12-03T07:00:00Z"
+        ]
+
+        env = dict(os.environ)
+        env["HOME"] = str(home_dir)
+
+        result = subprocess.run(cmd, capture_output=True, text=True, env=env, cwd=sandbox_dir)
+        stdout = result.stdout
+
+        print("daemon_health output:")
+        print(stdout)
+
+        if result.returncode != 0 or "BROKEN dispatcher" not in stdout:
+            print("real_behaviour_clean: FAIL")
+            sys.exit(1)
+
+        print("real_behaviour_clean: PASS")
+        sys.exit(0)
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()
