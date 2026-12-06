@@ -1,0 +1,19 @@
+{
+ "name": "grok-fix-watcher-timeout-backoff",
+ "purpose": "Hung-tool fixture: second pass skips/shortens inside backoff; state records last_timeout/backoff_until",
+ "entry": "main.py",
+ "invoke": "python3 main.py run [--table PATH] [--state-dir PATH]",
+ "inputs": [
+  "table",
+  "state-dir"
+ ],
+ "outputs": [
+  "updated watcher-state.json containing timeouts dict",
+  "trigger-watcher.log.jsonl"
+ ],
+ "author_seat": "grok",
+ "replaces": "production trigger_watcher.py behaviour in which a timed-out tool re-burns its full table timeout on every subsequent pass",
+ "destinations": [
+  "phone"
+ ]
+}
