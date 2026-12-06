@@ -1,0 +1,11 @@
+{
+  "name": "fingerprint-gate-scoping-amendment-supplement",
+  "purpose": "Conditions content scan on declared bound class of promotion candidate. Internal promotions exempt from vocabulary-based rejections. Updates view assembly tool internal notes for portability while preserving test behaviour.",
+  "entry": "amend.py",
+  "invoke": "python3 amend.py",
+  "inputs": ["intake record declaring explicit bound class or destinations", "view assembly tool source for portability repair"],
+  "outputs": ["scoped gate decision in promotion controller", "portable view assembly notes"],
+  "author_seat": "grok",
+  "replaces": "fingerprint-gate-scoping-amendment",
+  "destinations": ["phone"]
+}
