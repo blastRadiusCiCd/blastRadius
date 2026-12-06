@@ -1,0 +1,5 @@
+ts=2026-12-06T00:18:07Z hash=d9c514c3ef3653e6 entity=dependency-guard action=run item_id=worklist status=ok msg="rows=105 flags=0"
+ts=2026-12-06T00:18:10Z hash=bb797466c4e1f2ad entity=dependency-guard action=flag-bad-pointer item_id=W1 status=flag msg="F references W99, which is not a row in the sheet"
+ts=2026-12-06T00:18:10Z hash=ee9648634f71953b entity=dependency-guard action=flag-blank-waiting item_id=W2 status=flag msg="Waiting-on (F) is empty on an active row (status=In progress)"
+ts=2026-12-06T00:18:10Z hash=07c2a0de0d6a57c4 entity=dependency-guard action=flag-stale-pending item_id=W3 status=flag msg="F claims pending work (machinery build pending) while the row records it done/live-proven"
+ts=2026-12-06T00:18:10Z hash=d9c514c3ef3653e6 entity=dependency-guard action=run item_id=worklist status=flag msg="rows=3 flags=3"
