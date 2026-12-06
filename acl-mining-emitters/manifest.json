@@ -1,0 +1,18 @@
+{
+  "name": "acl-mining-emitters",
+  "purpose": "Land the 6 confirmed unlanded sources into ACL via standardized source emitters (pool-queue-log events, grok-management-log, memory daily-log decisions, Nova returns ledger, ymfm on-node landing, hook+cron histories). Records S13. Replaces all repeated ladder-ratification-2026-11-29 subject=acl-mining-emitters passes with a deterministic, born-terminable tool.",
+  "entry": "emit.py",
+  "invoke": "python emit.py",
+  "inputs": [
+    "the six source logs the emitters standardize: pool-queue-log events, grok-management-log, memory daily-log decisions, Nova returns ledger, ymfm on-node landing records, hook+cron histories"
+  ],
+  "outputs": [
+    "acl_source_events",
+    "acl_emission_manifest.json"
+  ],
+  "author_seat": "grok",
+  "replaces": "ladder-ratification-2026-11-29:acl-mining-emitters",
+  "destinations": [
+    "phone"
+  ]
+}
