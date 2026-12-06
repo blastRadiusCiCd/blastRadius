@@ -1,0 +1,25 @@
+{
+  "name": "pbi-keep-241",
+  "purpose": "PBIR JSON -> structured property graph parser (layout coordinates + bindings index)",
+  "entry": "pbir_to_graph.py",
+  "invoke": ["python", "pbir_to_graph.py", "--input", "{input}", "--output", "{output}"],
+  "inputs": [
+    {
+      "name": "report",
+      "type": "file",
+      "format": "pbir-json",
+      "description": "Power BI Report definition file in PBIR JSON format"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "graph",
+      "type": "file",
+      "format": "property-graph-json",
+      "description": "Structured property graph with layout coordinates and bindings index"
+    }
+  ],
+  "author_seat": "grok",
+  "replaces": "repeated pass shape for tsb-manual-20261204165908 / pbi-keep-241",
+  "destinations": ["phone"]
+}
