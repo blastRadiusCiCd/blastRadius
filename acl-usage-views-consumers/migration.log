@@ -1,0 +1,9 @@
+2026-12-06T04:03:20.718692+00:00 ACL-USAGE: lens views applied to 8 consumers
+  - weights updater
+  - autofeeder sources
+  - agents-panel FLARE counting
+  - scanner adapters
+  - grok spend records
+  - sentinel joins
+  - feed-sentinel state
+  - weights route-decisions
