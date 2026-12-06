@@ -1,0 +1,17 @@
+{
+  "name": "pbi-keep-245",
+  "purpose": "Deterministic reconciliation test verifying pre- and post-aggregate results for Power BI datasets with zero collateral damage.",
+  "entry": "main.py",
+  "invoke": "main",
+  "inputs": [
+    "pre_aggregates.json",
+    "post_aggregates.json"
+  ],
+  "outputs": [
+    "reconciliation_report.json",
+    "status.txt"
+  ],
+  "author_seat": "grok",
+  "replaces": "tsb-manual-20261204170000-245",
+  "destinations": ["phone"]
+}
