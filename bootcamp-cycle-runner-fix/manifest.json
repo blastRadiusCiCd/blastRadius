@@ -1,0 +1,11 @@
+{
+  "name": "bootcamp-cycle-runner-fix",
+  "purpose": "Strengthens battery to invoke the manifest entry point (main.py) via subprocess in two must-cases (live tree + isolated full copy), making the boot-camp harness semantic mutant (entry replaced by exit-3 stub) cause battery failure while cosmetic mutant (added comment) keeps battery green. Root resolution lazy, CYCLE_TMP_BASE falls back to tree-local .cycle-tmp when no root, guarded_cycle and run_cycle always return (ok, valid JSON report) with class-s carrying full stderr/rc on failure. Battery totals computed from case list (9 cases). All r1/r2 behaviors preserved.",
+  "entry": "main.py",
+  "invoke": "python3 main.py",
+  "inputs": ["work", "meta", "name"],
+  "outputs": ["cycle-report.json"],
+  "author_seat": "grok",
+  "replaces": "tsb-cyclejsonr2 battery mutant insensitivity (never invoked main.py so semantic stub was invisible)",
+  "destinations": ["phone"]
+}
