@@ -11,6 +11,6 @@ It replaces the repeated manual pass `tsb-manual-20261205130303` (and the underl
 - Values taken exclusively from recorded machine configuration.
 - No tool code changes (those remain on the evaluator → build pipeline path).
 - First case: BRK-20261205T185538Z-forge-maxout-ssl-crash.
-- Paired with Maintenance grant-13 pattern.
+- Paired with grant-13 pattern (holder ACT:0000001C).
 
-The tool is born-terminable and contains a battery test exercising real registration behaviour.
+The tool is born-terminable, ships its own copy of `bt.py` at tree root, and contains a layout-independent battery that passes in both production toolshop layout and isolated temporary trees as well as the boot-camp layout using a folder literally named `tree` (tsb-wtrenvr3).
