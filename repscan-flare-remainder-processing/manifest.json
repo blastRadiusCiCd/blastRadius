@@ -1,0 +1,23 @@
+{
+  "name": "repscan-flare-remainder-processing",
+  "purpose": "Deterministic batch processing, caching, and resolution of flare remainders identified by the repetition scanner. Replaces 24,500 redundant ad-hoc flare-activity passes with subject=flare-remainder-processing and fingerprint=6beba380d997de11.",
+  "entry": "process.py",
+  "invoke": ["python", "process.py"],
+  "inputs": [
+    {
+      "name": "flare_activity",
+      "type": "json",
+      "description": "Input log or remainder payload containing flare remainder records"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "processed_remainders",
+      "type": "json",
+      "description": "Deterministic output with resolved remainders, counts, and cache metadata"
+    }
+  ],
+  "author_seat": "grok",
+  "replaces": "kind=flare-activity subject=flare-remainder-processing fingerprint=6beba380d997de11",
+  "destinations": ["phone"]
+}
