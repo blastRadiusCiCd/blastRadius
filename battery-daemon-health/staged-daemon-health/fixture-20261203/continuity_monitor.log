@@ -1,0 +1,8 @@
+ts=2026-12-03T06:40:58Z hash=b4dce80ae2a71b50 entity=continuity_monitor action=continuity_q_check item_id=none status=ok msg=continuity_q-check acted=0 checked=3 stale=0 terminal=3 unknown=0 migrated=true source=logs/continuity_monitor/continuity_monitor.log
+ts=2026-12-03T06:40:58Z hash=160c16b187d420dd entity=continuity_monitor action=continuity_l_check item_id=none status=ok msg=continuity_l-check acted=0 checked=0 stale=0 terminal=0 unknown=0 migrated=true source=logs/continuity_monitor/continuity_monitor.log
+2026-12-03T00:45:58-06:00 INFO CONTINUITY_MONITOR msg="continuity_q-check" acted=0 checked=3 stale=0 terminal=3 unknown=0
+2026-12-03T00:45:58-06:00 INFO CONTINUITY_MONITOR msg="continuity_l-check" acted=0 checked=0 stale=0 terminal=0 unknown=0
+2026-12-03T00:50:59-06:00 INFO CONTINUITY_MONITOR msg="continuity_q-check" acted=0 checked=3 stale=0 terminal=3 unknown=0
+2026-12-03T00:50:59-06:00 INFO CONTINUITY_MONITOR msg="continuity_l-check" acted=0 checked=0 stale=0 terminal=0 unknown=0
+2026-12-03T00:56:01-06:00 INFO CONTINUITY_MONITOR msg="continuity_q-check" acted=0 checked=3 stale=0 terminal=3 unknown=0
+2026-12-03T00:56:01-06:00 INFO CONTINUITY_MONITOR msg="continuity_l-check" acted=0 checked=0 stale=0 terminal=0 unknown=0
