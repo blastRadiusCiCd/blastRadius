@@ -1,0 +1,10 @@
+{
+ "judgment_item": null,
+ "note": "Written by trigger_watcher.py. An agent may be woken on this manifest; the watcher never calls an agent.",
+ "reasons": [
+  "age: /tmp/tmpdpzri3ys/trigger.file age 2.8h > 0.0001h threshold"
+ ],
+ "tool": "healthy-tool",
+ "tool_verdict": "CHANGE: ok",
+ "ts": "2026-12-06T18:20:14+00:00"
+}
