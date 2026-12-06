@@ -1,0 +1,13 @@
+{
+ "name": "battery-guardian",
+ "purpose": "Provides a deterministic battery that exercises the real behaviour of the guardian production tool when present at its registered path, invokes it under a sandboxed HOME, and explicitly reports its absence when the tool does not exist. It replaces the previous self-referential battery pattern.",
+ "entry": "main.py",
+ "invoke": "python3 main.py",
+ "inputs": "The guardian tool at its real production path under the toolshop and a sandboxed HOME environment for isolation testing",
+ "outputs": "Stdout status report containing the guardian tool state or explicit absence notification together with any tool output",
+ "author_seat": "grok",
+ "replaces": "the previous self-referential battery pattern",
+ "destinations": [
+  "phone"
+ ]
+}
