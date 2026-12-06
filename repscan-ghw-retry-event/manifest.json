@@ -1,0 +1,11 @@
+{
+  "name": "repscan-ghw-retry-event",
+  "purpose": "Deterministically recognizes and handles the recurring github-worker-activity shape with subject=ghw-retry-event and fingerprint=f54f511605214653. Replaces the repeated keeper-L2, keeper-L24, and keeper-L30 passes with a reliable stdlib-based decision.",
+  "entry": "main.py",
+  "invoke": ["python3", "main.py"],
+  "inputs": ["event_json_stdin"],
+  "outputs": ["scan_result_json_stdout"],
+  "author_seat": "grok",
+  "replaces": "keeper-L2, keeper-L24, keeper-L30 on github-worker-activity:ghw-retry-event:f54f511605214653",
+  "destinations": ["phone"]
+}
