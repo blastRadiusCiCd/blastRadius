@@ -1,0 +1,90 @@
+{
+ "tool": "grok-fix-trigger-order-list",
+ "version": 1,
+ "inventory_classes": [
+  "FleetToolPhoneHooks"
+ ],
+ "artifacts": [
+  {
+   "id": "tool-tree",
+   "kind": "directory",
+   "path": "{toolshop}/grok-fix-trigger-order-list",
+   "own": true,
+   "teardown": "remove",
+   "rebuild": {
+    "method": "payload"
+   },
+   "state_class": "disposable"
+  },
+  {
+   "id": "patched-watcher",
+   "kind": "file",
+   "path": "{toolshop}/grok-fix-trigger-order-list/trigger_watcher.py",
+   "own": true,
+   "teardown": "remove",
+   "rebuild": {
+    "method": "payload"
+   },
+   "state_class": "rides_along",
+   "note": "the patched trigger watcher honoring the triggers.json order key"
+  },
+  {
+   "id": "patched-table",
+   "kind": "file",
+   "path": "{toolshop}/grok-fix-trigger-order-list/triggers.json",
+   "own": true,
+   "teardown": "remove",
+   "rebuild": {
+    "method": "payload"
+   },
+   "state_class": "rides_along",
+   "note": "production trigger table plus the explicit top-level order key"
+  },
+  {
+   "id": "registry-entry",
+   "kind": "shared_entry",
+   "path": "{toolshop}/REGISTRY.json",
+   "own": false,
+   "teardown": "leave-inert",
+   "rebuild": {
+    "method": "none"
+   },
+   "state_class": "rides_along"
+  },
+  {
+   "id": "home-projection",
+   "kind": "directory",
+   "path": "{home}/workspace/toolshop/grok-fix-trigger-order-list",
+   "own": false,
+   "teardown": "leave-inert",
+   "rebuild": {
+    "method": "payload"
+   },
+   "state_class": "rides_along"
+  },
+  {
+   "id": "target-watcher",
+   "kind": "shared_entry",
+   "path": "{toolshop}/trigger-substrate/trigger_watcher.py",
+   "own": false,
+   "teardown": "leave-inert",
+   "rebuild": {
+    "method": "none"
+   },
+   "state_class": "rides_along",
+   "note": "production watcher the patch lands on at adoption"
+  },
+  {
+   "id": "target-table",
+   "kind": "shared_entry",
+   "path": "{toolshop}/trigger-substrate/triggers.json",
+   "own": false,
+   "teardown": "leave-inert",
+   "rebuild": {
+    "method": "none"
+   },
+   "state_class": "rides_along",
+   "note": "production trigger table the order key lands in at adoption"
+  }
+ ]
+}
