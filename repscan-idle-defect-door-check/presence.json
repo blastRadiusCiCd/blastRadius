@@ -1,0 +1,45 @@
+{
+ "artifacts": [
+  {
+   "id": "tool-tree",
+   "kind": "directory",
+   "note": "the tool tree for repscan-idle-defect-door-check (entry script + battery.py + born-terminable wrappers); the home-node copy on ymfm is a factory-sync projection of this tree, hash-matched to the registry entry",
+   "own": true,
+   "path": "{toolshop}/repscan-idle-defect-door-check",
+   "rebuild": {
+    "method": "payload"
+   },
+   "state_class": "disposable",
+   "teardown": "remove"
+  },
+  {
+   "id": "registry-entry",
+   "kind": "shared_entry",
+   "note": "the toolshop REGISTRY.json entry for repscan-idle-defect-door-check; owned by the promotion pipeline, never hand-edited or torn down by this tool",
+   "own": false,
+   "path": "{toolshop}/REGISTRY.json",
+   "rebuild": {
+    "method": "none"
+   },
+   "state_class": "rides_along",
+   "teardown": "leave-inert"
+  },
+  {
+   "id": "ymfm-tree",
+   "kind": "directory",
+   "note": "home-node projection at /home/blast-radius/workspace/toolshop/repscan-idle-defect-door-check on ymfm, delivered by factory sync and hash-verified",
+   "own": false,
+   "path": "{home}/workspace/toolshop/repscan-idle-defect-door-check",
+   "rebuild": {
+    "method": "payload"
+   },
+   "state_class": "rides_along",
+   "teardown": "leave-inert"
+  }
+ ],
+ "inventory_classes": [
+  "PenCircuitCore"
+ ],
+ "tool": "repscan-idle-defect-door-check",
+ "version": 1
+}
