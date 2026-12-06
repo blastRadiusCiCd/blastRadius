@@ -1,0 +1,11 @@
+{
+  "name": "repscan-util-pen-idle-legal",
+  "purpose": "Deterministically resolves utilization-activity records where subject=util-pen-idle-legal (fingerprint dfae7f085350de7a). Applies standard legal approval for pending idle utilization, eliminating the need for manual review passes.",
+  "entry": "run.py",
+  "invoke": ["python3", "run.py"],
+  "inputs": ["flagged_activities.jsonl"],
+  "outputs": ["resolutions.jsonl"],
+  "author_seat": "grok",
+  "replaces": "util-L8, util-L9, util-L10, util-L11, util-L12",
+  "destinations": ["phone"]
+}
