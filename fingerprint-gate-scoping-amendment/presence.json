@@ -1,0 +1,47 @@
+{
+  "tool": "fingerprint-gate-scoping-amendment",
+  "version": 1,
+  "inventory_classes": ["FleetToolPhoneHooks"],
+  "artifacts": [
+    {
+      "id": "tool-tree",
+      "kind": "directory",
+      "path": "{toolshop}/intake/fingerprint-gate-scoping-amendment",
+      "own": true,
+      "teardown": "remove",
+      "rebuild": {"method": "payload"},
+      "state_class": "disposable",
+      "note": "the complete scoping amendment implementation"
+    },
+    {
+      "id": "registry-entry",
+      "kind": "registry_entry",
+      "path": "{toolshop}/REGISTRY.json",
+      "own": false,
+      "teardown": "leave-inert",
+      "rebuild": {"method": "none"},
+      "state_class": "rides_along",
+      "note": "promotion pipeline registration of this tool"
+    },
+    {
+      "id": "home-projection",
+      "kind": "directory",
+      "path": "{home}/workspace/toolshop/intake/fingerprint-gate-scoping-amendment",
+      "own": false,
+      "teardown": "leave-inert",
+      "rebuild": {"method": "payload"},
+      "state_class": "rides_along",
+      "note": "home-node projection of the tool tree"
+    },
+    {
+      "id": "interpreter-cache",
+      "kind": "directory",
+      "path": "{toolshop}/intake/fingerprint-gate-scoping-amendment/__pycache__",
+      "own": true,
+      "teardown": "remove",
+      "rebuild": {"method": "recreate"},
+      "state_class": "disposable",
+      "residue": true
+    }
+  ]
+}
