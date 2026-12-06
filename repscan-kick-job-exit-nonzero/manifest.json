@@ -1,0 +1,19 @@
+{
+  "name": "repscan-kick-job-exit-nonzero",
+  "purpose": "Deterministic processor for kickrunner-activity events where a launched job exits with nonzero status. Replaces the 8 manual repetition-scanner passes for fingerprint ffd90e230824501c with structured diagnosis, severity, and recommendation.",
+  "entry": "entry.sh",
+  "invoke": "sh entry.sh",
+  "inputs": {
+    "job_id": "string",
+    "exit_code": "integer",
+    "log": "string"
+  },
+  "outputs": {
+    "finding": "string",
+    "recommendation": "string",
+    "severity": "string"
+  },
+  "author_seat": "grok",
+  "replaces": "repetition-scanner/kickrunner-activity:ffd90e230824501c",
+  "destinations": ["phone"]
+}
