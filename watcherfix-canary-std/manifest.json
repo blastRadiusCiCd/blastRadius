@@ -1,0 +1,13 @@
+{
+ "name": "watcherfix-canary-std",
+ "purpose": "This tool serves as a deterministic canary that prints exactly one line to stdout and exits with code 0. It exercises the full trigger chain (consumer, feeder, consumer) end-to-end as the observable payload for verification that the unified watcher substrate correctly propagates events.",
+ "entry": "main.py",
+ "invoke": "python3 main.py",
+ "inputs": "No command-line arguments or external state; the tool is a pure deterministic payload that always behaves identically.",
+ "outputs": "Exactly one line on stdout (CANARY-OK watcherfix-canary-std) and exit code 0; no files written and no other side effects.",
+ "author_seat": "grok",
+ "replaces": "the repeated manual pass shape for the watcherfix canary",
+ "destinations": [
+  "phone"
+ ]
+}
