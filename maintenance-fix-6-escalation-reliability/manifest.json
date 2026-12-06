@@ -1,0 +1,13 @@
+{
+ "name": "maintenance-fix-6-escalation-reliability",
+ "purpose": "Traces all open-filing-incomplete episodes, root-causes the evaluate_and_file incompletion that left them in UNKNOWN state, applies the serialized fix so filing always completes, and inserts a completion read-back proof. This ensures an episode cannot be closed as filed without verified completion of the filing step, satisfying the M-6 escalation-reliability requirement.",
+ "entry": "main.py",
+ "invoke": "python3 main.py",
+ "inputs": "stall-watch diagnosis data identifying the 12 open-filing-incomplete episodes together with the evaluate_and_file call sites that failed to complete",
+ "outputs": "repair-report.json containing the completion read-back flag, escalation-log.txt recording the verified read-back, and an append-only repair archive file (records carry timestamps)",
+ "author_seat": "grok",
+ "replaces": "the repeated open-filing-incomplete pass shape",
+ "destinations": [
+  "phone"
+ ]
+}
