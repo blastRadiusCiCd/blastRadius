@@ -1,0 +1,20 @@
+{
+ "name": "grok-fix-trigger-order-list",
+ "purpose": "Watcher honors the order key on a live pass; a->b->c->d semantics preserved",
+ "entry": "main.py",
+ "invoke": "python3 main.py run [--table PATH] [--state-dir PATH]",
+ "inputs": [
+  "table",
+  "state-dir"
+ ],
+ "outputs": [
+  "watcher-state.json (baselines and timeouts unchanged in shape)",
+  "trigger-watcher.log.jsonl",
+  "change manifests under manifests/ on CHANGE verdicts"
+ ],
+ "author_seat": "grok",
+ "replaces": "production trigger_watcher.py behaviour in which tool evaluation order is accidental alphabetical (sorted) order with no designed order key in triggers.json",
+ "destinations": [
+  "phone"
+ ]
+}
