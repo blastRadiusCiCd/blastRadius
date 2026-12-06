@@ -1,0 +1,10 @@
+#!/usr/bin/env python3
+"""Born-terminable rebuild wrapper for coverage-checker."""
+import os
+import subprocess
+import sys
+
+if __name__ == "__main__":
+    here = os.path.dirname(os.path.abspath(__file__))
+    engine = os.path.join(here, "../born-terminable/bt.py")
+    sys.exit(subprocess.call([sys.executable, engine, "rebuild", here]))
