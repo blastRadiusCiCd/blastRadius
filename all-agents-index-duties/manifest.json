@@ -1,0 +1,19 @@
+{
+  "name": "all-agents-index-duties",
+  "purpose": "Deterministic enforcement of the all-agents-index-duties amendment. Every charter is reduced to identity, ACT ID, and mandatory pointers to the central rules index, function index, and routing index. Embedded duty text is stripped and replaced. Validates single source of truth; supports packet rule-ID injection. Replaces all manual tsb-manual-20261204164122 passes.",
+  "entry": "enforce.py",
+  "invoke": "python3 enforce.py --charter <path>",
+  "inputs": [
+    "charter.md (or directory)",
+    "actor-id mapping (optional)"
+  ],
+  "outputs": [
+    "transformed charter.md (index-pointer form only)",
+    "validation-report.json (zero-embedded-duty-text proof)"
+  ],
+  "author_seat": "grok",
+  "replaces": "tsb-manual-20261204164122-20261205",
+  "destinations": [
+    "phone"
+  ]
+}
