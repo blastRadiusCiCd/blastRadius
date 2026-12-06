@@ -1,0 +1,21 @@
+{
+  "name": "repscan-cami-check-dispatch-ok",
+  "purpose": "Deterministic replacement for the repeated checker-activity pattern with subject=cami-check-dispatch-ok and fingerprint 93d454b6fafd1e93. Performs standardized intake, validation, field extraction, and normalization of CAMI dispatch-ok events. Replaces 78 prior courier passes.",
+  "entry": "entry.py",
+  "invoke": ["python", "entry.py"],
+  "inputs": {
+    "event": {
+      "media_type": "application/json",
+      "description": "checker-activity record (kind=checker-activity, subject=cami-check-dispatch-ok)"
+    }
+  },
+  "outputs": {
+    "result": {
+      "media_type": "application/json",
+      "description": "Normalized dispatch confirmation record containing extracted identifiers, verification status, and audit metadata"
+    }
+  },
+  "author_seat": "grok",
+  "replaces": "repetition-scanner/checker-activity:cami-check-dispatch-ok:93d454b6fafd1e93",
+  "destinations": ["phone"]
+}
