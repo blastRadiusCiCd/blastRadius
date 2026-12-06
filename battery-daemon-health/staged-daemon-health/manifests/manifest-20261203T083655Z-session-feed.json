@@ -1,0 +1,21 @@
+{
+ "component_id": null,
+ "daemon": "session-feed",
+ "evidence": [
+  {
+   "error_hits": 0,
+   "first_error_sample": null,
+   "last_marker_ts": "2026-12-03T08:36:55Z",
+   "log": "/home/blast-radius/workspace/logs/session-feed/session-feed.log",
+   "new_lines": 3,
+   "non_shape_a_lines": 0
+  }
+ ],
+ "first_broken_ts": "2026-12-03T08:36:55Z",
+ "note": "SYNTHETIC live-fire probe for manifest_wire (maintenance wires build 2026-12-03): identical shape to the 07:11 session-feed manifest; subject was healthy at filing, expected actor disposition NO_FAULT.",
+ "reasons": [
+  "process_crosscheck: unit ActiveState=failed"
+ ],
+ "ts": "2026-12-03T08:36:55Z",
+ "unit": "session-feed.service"
+}
