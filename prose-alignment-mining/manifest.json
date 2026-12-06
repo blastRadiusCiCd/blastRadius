@@ -1,0 +1,38 @@
+{
+  "name": "prose-alignment-mining",
+  "purpose": "Extends the repetition-scanner with layered prose alignment mining (exact hash, normalized hash, mechanical fuzzy, local semantic candidates, LLM-gated same-meaning judgment with explicit negation/direction check). Maintains a tombstoned canonical registry with stable IDs. Performs upstream standardization on system-emitted prose only (Phase 1). Produces clusters, proposed canonical forms, nuance parameters, and measured savings report. Enforces all hard constraints from the 2026-12-04 charter.",
+  "entry": "main.py",
+  "invoke": "python main.py",
+  "inputs": [
+    {
+      "name": "repetition_scanner_output",
+      "type": "json",
+      "description": "Output from ~/workspace/toolshop/repetition-scanner/ containing raw prose instances with surface and subject-stem metadata"
+    },
+    {
+      "name": "analysis_report",
+      "type": "md",
+      "description": "PROSE-HASH-COST-ANALYSIS-2026-12-04.md (must be present; surfaces with contradictory ROI are automatically dropped)"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "canonical_registry",
+      "type": "json",
+      "description": "Tombstoned canonical records with stable IDs, version, raw+normalized hashes, supersession links"
+    },
+    {
+      "name": "clusters",
+      "type": "json",
+      "description": "Per-cluster match percentages, member references, proposed canonical, nuance parameters"
+    },
+    {
+      "name": "run_report",
+      "type": "md",
+      "description": "Bytes/tokens saved vs baseline, ratified thresholds, dropped surfaces, test case results"
+    }
+  ],
+  "author_seat": "grok",
+  "replaces": "tsb-manual-20261204014943 repeated prose alignment mining passes",
+  "destinations": ["phone"]
+}
