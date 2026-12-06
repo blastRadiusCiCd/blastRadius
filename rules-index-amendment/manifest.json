@@ -1,0 +1,21 @@
+{
+  "name": "rules-index-amendment",
+  "purpose": "Deterministically applies the Robb 2026-12-04 rules-index amendment to creator charters. Replaces all embedded rule text with a single pointer to the central rules index (actor-ID view). Emits the corresponding rule record. Eliminates charter-copying fragmentation.",
+  "entry": "amend.py",
+  "invoke": [
+    "python3",
+    "amend.py"
+  ],
+  "inputs": [
+    "charter.md"
+  ],
+  "outputs": [
+    "amended-charter.md",
+    "rule-record.json"
+  ],
+  "author_seat": "grok",
+  "replaces": "tsb-manual-20261204162251",
+  "destinations": [
+    "phone"
+  ]
+}
