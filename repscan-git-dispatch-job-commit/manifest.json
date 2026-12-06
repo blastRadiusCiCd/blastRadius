@@ -1,0 +1,25 @@
+{
+  "name": "repscan-git-dispatch-job-commit",
+  "purpose": "Deterministic normalization of git-dispatch-job-commit events (fingerprint 021ca2d7c7c749a9) into canonical repetition-scanner intake records. Replaces 18 prior ad-hoc implementations.",
+  "entry": "main.py",
+  "invoke": "python3 main.py --input ${event} --output ${normalized}",
+  "inputs": [
+    {
+      "name": "event",
+      "kind": "file",
+      "format": "json",
+      "description": "Raw GitHub dispatch or workflow event payload containing job-commit data."
+    }
+  ],
+  "outputs": [
+    {
+      "name": "normalized",
+      "kind": "file",
+      "format": "json",
+      "description": "Normalized git-activity record consumable by downstream repetition scanner stages."
+    }
+  ],
+  "author_seat": "grok",
+  "replaces": "021ca2d7c7c749a9",
+  "destinations": ["phone"]
+}
