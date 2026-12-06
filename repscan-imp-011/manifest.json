@@ -1,0 +1,16 @@
+{
+  "name": "repscan-imp-011",
+  "purpose": "Deterministic replacement for the repeated IMP-011 draft passes (fingerprint 848e06753eb81b9e) that have occurred three times at a cost of $0.0298. Provides consistent, auditable, battery-tested behaviour using only stdlib in the entrypoint.",
+  "entry": "repscan.py",
+  "invoke": "python3 repscan.py",
+  "inputs": [
+    "input.txt"
+  ],
+  "outputs": [
+    "output.md",
+    "scan.json"
+  ],
+  "author_seat": "grok",
+  "replaces": "repetition-scanner:imp-011:848e06753eb81b9e",
+  "destinations": ["phone"]
+}
