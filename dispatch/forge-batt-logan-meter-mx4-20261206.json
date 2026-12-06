@@ -1,0 +1,5 @@
+{
+  "job_id": "forge-batt-logan-meter-mx4-20261206",
+  "script": "jobs/battery-logan-meter.py",
+  "nonce": "1-2026-12-06T02:10:06+00:00"
+}
