@@ -1,0 +1,13 @@
+{
+ "name": "evidence-guard-named-files-fix",
+ "purpose": "Rework of evidence-guard-named-files-fix. Corrects the packet_evidence module so that the set of named files required by the evidence guard is always a subset of the files the assembler can deliver. Mirrors the relpath-carried basename rule, file caps and content hash deduplication between resolvable_named and collect_evidence. Strengthened battery runs REAL main.py end-to-end (backup + byte-identical install assertions) in a fake workspace tree and uses exact result lists for universal-attachments, named-basename-resolved and dedupe so semantic mutants are detected. Eliminates false EVG refusals.",
+ "entry": "main.py",
+ "invoke": "python3 main.py",
+ "inputs": "tool tree with the corrected fixed_packet_evidence.py payload; the toolshop/toolshop-backlog location resolved via ancestor search from the tool root",
+ "outputs": "backup of the prior packet_evidence.py and the corrected version installed in its place",
+ "author_seat": "actor",
+ "replaces": "evidence-guard-named-files-fix versions whose battery did not detect semantic mutants (no main.py execution, membership-only assertions)",
+ "destinations": [
+  "phone"
+ ]
+}
