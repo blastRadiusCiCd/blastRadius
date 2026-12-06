@@ -1,0 +1,11 @@
+{
+  "name": "repscan-kick-job-changed",
+  "purpose": "Deterministic processor for kick-job-changed events originating from the kickrunner activity stream. Replaces the repetitive coordinator pass pattern (kind=kickrunner-activity, subject=kick-job-changed, fingerprint=55eb6908ddb80093) with a single, testable, born-terminable tool.",
+  "entry": "entry.py",
+  "invoke": ["python3", "entry.py"],
+  "inputs": ["event"],
+  "outputs": ["notification"],
+  "author_seat": "grok",
+  "replaces": "55eb6908ddb80093",
+  "destinations": ["phone"]
+}
