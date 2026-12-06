@@ -1,0 +1,18 @@
+{
+  "name": "repscan-tool-landing-register-check",
+  "purpose": "Deterministically verifies whether a tool landing has been correctly registered in the phone-side tool registry. Replaces the repetitive manual verification pattern (subject=tool-landing-register-check, fingerprint=0aebe0cd80409834) that occurred 410 times inside paid phone-side agent ticks.",
+  "entry": "entry.py",
+  "invoke": "python3 entry.py",
+  "inputs": {
+    "tool_name": "string",
+    "landing_hash": "string (optional)"
+  },
+  "outputs": {
+    "registered": "boolean",
+    "message": "string",
+    "confidence": "integer (0-100)"
+  },
+  "author_seat": "grok",
+  "replaces": "0aebe0cd80409834",
+  "destinations": ["phone"]
+}
