@@ -1,0 +1,23 @@
+{
+  "name": "repscan-pen-drain-manifest-append",
+  "purpose": "Deterministically appends entries drained from the repetition scanner pen to a target manifest file (JSONL). Idempotent by `id` field. Replaces all manual pen-drain-manifest-append operations.",
+  "entry": "main.py",
+  "invoke": ["python3", "main.py"],
+  "inputs": {
+    "manifest": {
+      "type": "path",
+      "description": "Path to target manifest JSONL file (will be created if missing)"
+    },
+    "drain": {
+      "type": "path",
+      "description": "Path to pen drain JSONL file containing entries to append"
+    }
+  },
+  "outputs": {
+    "items_appended": "integer",
+    "final_count": "integer"
+  },
+  "author_seat": "grok",
+  "replaces": "pen-drain-manifest-append",
+  "destinations": ["phone"]
+}
