@@ -1,0 +1,19 @@
+{
+  "name": "canonical-pen-drive-io",
+  "purpose": "Canonical shared drive-worker-client module. All Pen/Drive reads and writes MUST route through this wrapper. Enforces the single retry plus auth-failure recovery policy ratified by INDEX LOOP cycle1 IL-07. Zero bypasses permitted. Replaces all ad-hoc file I/O against pen/drive targets.",
+  "entry": "drive_worker_client.py",
+  "invoke": ["python3", "{toolshop}/intake/canonical-pen-drive-io/drive_worker_client.py"],
+  "inputs": [
+    "operation (str): 'read' or 'write'",
+    "target_path (str): path on the Pen/Drive",
+    "content (str, optional): payload for write"
+  ],
+  "outputs": [
+    "for read: file content or None",
+    "for write: 'OK' or 'FAILED_AFTER_RETRY: ...'",
+    "side-effect: entry written to canonical audit log"
+  ],
+  "author_seat": "grok",
+  "replaces": "kind=None subject=None fingerprint=None (all ad-hoc pen/drive I/O)",
+  "destinations": ["phone"]
+}
