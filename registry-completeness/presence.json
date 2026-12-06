@@ -1,0 +1,57 @@
+{
+ "artifacts": [
+  {
+   "id": "tool-tree",
+   "kind": "directory",
+   "note": "the tool tree for registry-completeness (entry script + battery.py + born-terminable wrappers); the home-node copy on ymfm is a factory-sync projection of this tree, hash-matched to the registry entry",
+   "own": true,
+   "path": "{toolshop}/registry-completeness",
+   "rebuild": {
+    "method": "payload"
+   },
+   "state_class": "disposable",
+   "teardown": "remove"
+  },
+  {
+   "id": "registry-entry",
+   "kind": "shared_entry",
+   "note": "the toolshop REGISTRY.json entry for registry-completeness; owned by the promotion pipeline, never hand-edited or torn down by this tool",
+   "own": false,
+   "path": "{toolshop}/REGISTRY.json",
+   "rebuild": {
+    "method": "none"
+   },
+   "state_class": "rides_along",
+   "teardown": "leave-inert"
+  },
+  {
+   "id": "ymfm-tree",
+   "kind": "directory",
+   "note": "home-node projection at /home/blast-radius/workspace/toolshop/registry-completeness on ymfm, delivered by factory sync and hash-verified",
+   "own": false,
+   "path": "{home}/workspace/toolshop/registry-completeness",
+   "rebuild": {
+    "method": "payload"
+   },
+   "state_class": "rides_along",
+   "teardown": "leave-inert"
+  },
+  {
+   "id": "runtime-output",
+   "kind": "file",
+   "note": "the defects.json the tool writes into its working directory at runtime; a disposable output, regenerated on each run",
+   "own": true,
+   "path": "{toolshop}/registry-completeness/defects.json",
+   "rebuild": {
+    "method": "recreate"
+   },
+   "state_class": "disposable",
+   "teardown": "remove"
+  }
+ ],
+ "inventory_classes": [
+  "FleetToolPhoneHooks"
+ ],
+ "tool": "registry-completeness",
+ "version": 1
+}
