@@ -1,0 +1,11 @@
+{
+  "name": "repscan-kick-compact-tick",
+  "purpose": "Deterministically replaces the repeated kickrunner-activity pattern (subject=kick-compact-tick, fingerprint=97a8fc3a8f32afeb) by executing a compact-tick operation and returning structured status.",
+  "entry": "entry.py",
+  "invoke": ["python3", "entry.py"],
+  "inputs": ["event"],
+  "outputs": ["result"],
+  "author_seat": "grok",
+  "replaces": "kickrunner-activity:kick-compact-tick:97a8fc3a8f32afeb",
+  "destinations": ["phone"]
+}
