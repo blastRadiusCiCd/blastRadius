@@ -1,0 +1,11 @@
+{
+  "name": "repscan-util-heartbeat-missing-flag",
+  "purpose": "Deterministically corrects utilization heartbeat calls that are missing the required flag parameter. Replaces the repetitive manual intervention pattern (util-L8–util-L12) across 138 occurrences with fingerprint d03d62f8f1cf1516.",
+  "entry": "main.py",
+  "invoke": "python3 main.py",
+  "inputs": ["snippet"],
+  "outputs": ["corrected_snippet"],
+  "author_seat": "grok",
+  "replaces": "util-heartbeat-missing-flag",
+  "destinations": ["phone"]
+}
