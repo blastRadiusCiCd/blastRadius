@@ -1,0 +1,11 @@
+{
+  "name": "repscan-imp-002",
+  "purpose": "Deterministic replacement for repetitive kind=draft subject=imp-002 passes (fingerprint 81f029174dc664f1). Performs repetition detection, standardized tuning, and revision previously handled by refill/tune/wave passes.",
+  "entry": "repscan.py",
+  "invoke": ["python3", "repscan.py"],
+  "inputs": ["draft.md"],
+  "outputs": ["report.json", "revised.md"],
+  "author_seat": "grok",
+  "replaces": "repetition-scanner:imp-002:81f029174dc664f1",
+  "destinations": ["phone"]
+}
