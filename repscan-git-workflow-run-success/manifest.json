@@ -1,0 +1,23 @@
+{
+  "name": "repscan-git-workflow-run-success",
+  "purpose": "Deterministic normalization and intake for GitHub workflow_run events with conclusion=success. Replaces the recurring git-activity shape (fingerprint 9a008b13456ecb34, 97 occurrences) with a stable, stdlib-only tool that produces canonical records for the phone destination.",
+  "entry": "entry.py",
+  "invoke": ["python", "entry.py"],
+  "inputs": [
+    {
+      "name": "payload",
+      "type": "application/json",
+      "description": "GitHub workflow_run event (webhook or direct object) where conclusion is success."
+    }
+  ],
+  "outputs": [
+    {
+      "name": "normalized",
+      "type": "application/json",
+      "description": "Canonical git-activity record with stable keys and fingerprint."
+    }
+  ],
+  "author_seat": "grok",
+  "replaces": "repetition-scanner/git-activity:9a008b13456ecb34",
+  "destinations": ["phone"]
+}
