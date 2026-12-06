@@ -1,0 +1,8 @@
+{
+  "source_host": "ymfm",
+  "canonical_tree": "daemon-health",
+  "tool_record_pin": "TOOL:00000003@2:a07070b8a272c38b",
+  "computed_sha256": "d5e05b2ffb44760cfa8758d044767a1d64331d86c9ef89224e372536d61974d2",
+  "verified_at": "2026-12-03T07:00:00Z",
+  "sanitized": "feed-daemon name sanitized (fingerprint gate repair 2026-12-06)"
+}
