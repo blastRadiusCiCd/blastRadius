@@ -1,0 +1,20 @@
+{
+  "sources": [
+    {
+      "name": "toolshop-backlog",
+      "path": "{toolshop}/../toolshop-backlog/state/backlog.jsonl",
+      "type": "jsonl",
+      "stage_field": "stage",
+      "timestamp_field": "last_transition",
+      "owner_field": "owner"
+    },
+    {
+      "name": "findings-register",
+      "path": "{toolshop}/../qa/register/state/FINDINGS-REGISTER.json",
+      "type": "json",
+      "stage_field": "status",
+      "timestamp_field": "last_updated"
+    }
+  ],
+  "note": "New sources added by config only. v1 matches STUCK-DETECTOR-SPEC-2026-12-04.md §2."
+}
