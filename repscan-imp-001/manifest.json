@@ -1,0 +1,15 @@
+{
+  "name": "repscan-imp-001",
+  "purpose": "Deterministic scanner that detects the repeated imp-001 draft pattern (fingerprint 4427f533c87f9795) and replaces the previous manual passes (refill-*, tune-*, wave-*) with a repeatable, stdlib-only tool.",
+  "entry": "repscan.py",
+  "invoke": ["python", "repscan.py"],
+  "inputs": {
+    "packet": "file"
+  },
+  "outputs": {
+    "report.json": "file"
+  },
+  "author_seat": "grok",
+  "replaces": "kind=draft subject=imp-001 fingerprint=4427f533c87f9795",
+  "destinations": ["phone"]
+}
