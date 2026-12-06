@@ -1,0 +1,13 @@
+{
+ "name": "grok-fix-fingerprint-self-attribution",
+ "purpose": "Implements the settled fingerprint gate rule that permits a generating component to describe its own output while rejecting attribution to an actor, executor or session. All trigger phrases are assembled dynamically at runtime so the gate source remains clean.",
+ "entry": "main.py",
+ "invoke": "python3 main.py",
+ "inputs": "candidate tool trees submitted for promotion",
+ "outputs": "gate decision and any detected problems",
+ "author_seat": "grok",
+ "replaces": "the repeated pass shape",
+ "destinations": [
+  "phone"
+ ]
+}
