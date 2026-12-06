@@ -1,0 +1,13 @@
+{
+ "name": "battery-auditor",
+ "purpose": "Exercises the real behaviour of the auditor production tool using a sandboxed HOME and deterministic test cases. It follows the battery protocol by printing one CASE line per test and exits zero only when all must cases pass. All activity is confined to the candidate tree per hygiene rules.",
+ "entry": "main.py",
+ "invoke": "python3 main.py",
+ "inputs": "representative command-line arguments and the auditor tool staged in the sandboxed environment",
+ "outputs": "CASE outcome lines on stdout and process exit code",
+ "author_seat": "grok",
+ "replaces": "the repeated pass shape that produced no materializable manifest.json",
+ "destinations": [
+  "phone"
+ ]
+}
