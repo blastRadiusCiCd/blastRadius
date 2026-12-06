@@ -1,0 +1,15 @@
+{
+  "name": "repscan-sentinel-registry-drift-violation",
+  "purpose": "Deterministically classifies sentinel registry drift violations and emits structured remediation guidance, replacing all instances of the repeated sentinel-activity pattern (subject=sentinel-registry-drift-violation, fingerprint=0b43b14ea879506e).",
+  "entry": "entry.py",
+  "invoke": ["python3", "entry.py"],
+  "inputs": {
+    "report": "Sentinel policy output, registry comparison log, or repetition-scanner activity record"
+  },
+  "outputs": {
+    "classification": "JSON document containing violation confirmation, fingerprint, severity, summary, and recommended_action"
+  },
+  "author_seat": "grok",
+  "replaces": "sentinel-activity subject=sentinel-registry-drift-violation fingerprint=0b43b14ea879506e (278 occurrences)",
+  "destinations": ["phone"]
+}
