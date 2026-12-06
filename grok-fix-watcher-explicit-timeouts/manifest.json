@@ -1,0 +1,13 @@
+{
+ "name": "grok-fix-watcher-explicit-timeouts",
+ "purpose": "Ensures every entry in the trigger table (trigger-substrate/triggers.json) carries an explicit timeout_seconds in the justified range 10..900. Keyword-based justification: any tool name containing consumer/feeder/pipeline/sweep gets 450; all others get 180. Values already valid (int, 10..900) are left unchanged. Supports both dict and list shapes for the tools section. Idempotent.",
+ "entry": "main.py",
+ "invoke": "python3 main.py",
+ "inputs": "The trigger-substrate/triggers.json table (supports both dict and list-of-dicts shapes for tools).",
+ "outputs": "The trigger table with corrected timeout_seconds where required (idempotent: no edit if already correct).",
+ "author_seat": "grok",
+ "replaces": "the r14 generation whose battery could not stage the trigger table inside the harness sandbox",
+ "destinations": [
+  "phone"
+ ]
+}
