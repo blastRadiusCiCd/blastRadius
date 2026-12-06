@@ -1,0 +1,69 @@
+{
+ "tool": "tsb-0b714edb",
+ "version": 1,
+ "inventory_classes": [
+  "FleetToolPhoneHooks"
+ ],
+ "artifacts": [
+  {
+   "id": "tool-tree",
+   "kind": "directory",
+   "path": "{toolshop}/tsb-0b714edb",
+   "own": true,
+   "teardown": "remove",
+   "rebuild": {
+    "method": "payload"
+   },
+   "state_class": "disposable",
+   "note": "the tool's own payload tree"
+  },
+  {
+   "id": "registry-entry",
+   "kind": "shared_entry",
+   "path": "{toolshop}/REGISTRY.json",
+   "own": false,
+   "teardown": "leave-inert",
+   "rebuild": {
+    "method": "none"
+   },
+   "state_class": "rides_along",
+   "note": "the toolshop REGISTRY.json entry for this tool; owned by the promotion pipeline"
+  },
+  {
+   "id": "home-projection",
+   "kind": "directory",
+   "path": "{home}/workspace/toolshop/tsb-0b714edb",
+   "own": false,
+   "teardown": "leave-inert",
+   "rebuild": {
+    "method": "payload"
+   },
+   "state_class": "rides_along",
+   "note": "home-node projection of the tool tree, delivered by factory sync"
+  },
+  {
+   "id": "scan-result-json",
+   "kind": "file",
+   "path": "{toolshop}/tsb-0b714edb/scan_result.json",
+   "own": true,
+   "teardown": "remove",
+   "rebuild": {
+    "method": "recreate"
+   },
+   "state_class": "disposable",
+   "note": "runtime JSON output of the scan"
+  },
+  {
+   "id": "scan-result-report",
+   "kind": "file",
+   "path": "{toolshop}/tsb-0b714edb/scan_result.md",
+   "own": true,
+   "teardown": "remove",
+   "rebuild": {
+    "method": "recreate"
+   },
+   "state_class": "disposable",
+   "note": "runtime markdown report produced by the scan"
+  }
+ ]
+}
