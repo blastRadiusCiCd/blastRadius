@@ -1,0 +1,13 @@
+{
+ "name": "maintenance-fix-4-envfill-failclosed",
+ "purpose": "Implements fail-closed launch environment prefixing for actor repair flows. Commands containing shell control operators (&&, ||, ;, |, >, <, backticks, $()) are refused so they route to the evaluator; simple commands receive the environment prefix spliced directly into the command text without argv re-quoting. This eliminates the prior shlex.split-plus-requote behavior that turned operators into literal arguments and silently corrupted compound commands.",
+ "entry": "main.py",
+ "invoke": "python3 main.py",
+ "inputs": "command string from a launch-env repair manifest together with the environment variables that must be injected",
+ "outputs": "either a correctly prefixed command string (simple case) or a refusal indicator that routes the manifest to the evaluator (compound case)",
+ "author_seat": "grok",
+ "replaces": "the repeated actor fix passes for the launch environment prefix corruption defect",
+ "destinations": [
+  "phone"
+ ]
+}
