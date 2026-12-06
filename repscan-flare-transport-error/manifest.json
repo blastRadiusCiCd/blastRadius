@@ -1,0 +1,28 @@
+{
+  "name": "repscan-flare-transport-error",
+  "purpose": "Deterministic processor for the repeated flare-activity pattern (subject=flare-transport-error, fingerprint=a744db99889ee510). Batches, deduplicates, summarizes, and routes notifications for 1516+ observed occurrences, replacing manual call-log passes L13, L15, L21, L25, L127 and equivalents.",
+  "entry": "entry.py",
+  "invoke": "python entry.py",
+  "inputs": [
+    {
+      "name": "events",
+      "type": "array",
+      "description": "JSON array of flare-activity events matching the transport error fingerprint"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "report",
+      "type": "object",
+      "description": "Structured summary containing occurrence count, grouped details, and recommendation"
+    },
+    {
+      "name": "phone_message",
+      "type": "string",
+      "description": "Concise alert formatted for phone delivery"
+    }
+  ],
+  "author_seat": "grok",
+  "replaces": "call-log-L13, call-log-L15, call-log-L21, call-log-L25, call-log-L127 and all equivalent repetitive pattern matching for kind=flare-activity subject=flare-transport-error fingerprint=a744db99889ee510",
+  "destinations": ["phone"]
+}
