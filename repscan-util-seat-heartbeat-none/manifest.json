@@ -1,0 +1,21 @@
+{
+  "name": "repscan-util-seat-heartbeat-none",
+  "purpose": "Deterministically processes and classifies utilization-activity records where subject=util-seat-heartbeat-none (fingerprint 7e8062a1e49ae96e), eliminating the need for repeated manual passes util-L8 through util-L12.",
+  "entry": "main.py",
+  "invoke": "python3 main.py",
+  "inputs": [
+    "utilization-activity"
+  ],
+  "outputs": [
+    "utilization-classification"
+  ],
+  "author_seat": "grok",
+  "replaces": [
+    "util-L8",
+    "util-L9",
+    "util-L10",
+    "util-L11",
+    "util-L12"
+  ],
+  "destinations": ["phone"]
+}
