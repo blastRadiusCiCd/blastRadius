@@ -1,0 +1,25 @@
+{
+  "name": "transcript-audit-extension",
+  "purpose": "Deterministic extraction of compliance defects from phone-side chat transcripts. Detects index-read-first violations, view-bypass events (mechanical detection only), and supports an extensible check registry for rules-index derived checks. Read-only, fully deterministic, turns with no tool action are out of scope.",
+  "entry": "audit_transcript.py",
+  "invoke": "python3 audit_transcript.py --transcript TRANSCRIPT_PATH",
+  "inputs": [
+    {
+      "name": "transcript",
+      "type": "file",
+      "format": "phoenix-transcript-json",
+      "description": "Phone-side chat transcript (JSON or JSONL). Source of record: /logs/phoenix/transcripts/"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "defects",
+      "type": "file",
+      "format": "defect-records-json",
+      "description": "Array of defect records with turn_id, timestamp, check, and evidence"
+    }
+  ],
+  "author_seat": "grok",
+  "replaces": "tsb-manual-20261204182331",
+  "destinations": ["phone"]
+}
