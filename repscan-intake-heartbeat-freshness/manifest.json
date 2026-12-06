@@ -1,0 +1,22 @@
+{
+  "name": "repscan-intake-heartbeat-freshness",
+  "purpose": "Deterministic check for whether the repetition scanner intake heartbeat is fresh. Replaces all 1187 manual phoenix-activity passes with subject=intake-heartbeat-freshness and fingerprint=599a06fa0c69d746.",
+  "entry": "freshness.py",
+  "invoke": ["python3", "freshness.py"],
+  "inputs": {
+    "HEARTBEAT_PATH": {
+      "type": "string",
+      "description": "Path to heartbeat sentinel file (default: intake_heartbeat.sentinel in cwd)",
+      "required": false
+    }
+  },
+  "outputs": {
+    "fresh": "boolean",
+    "last_heartbeat": "ISO8601 timestamp string or null",
+    "age_seconds": "number or null",
+    "status": "fresh | stale | no_heartbeat_file"
+  },
+  "author_seat": "grok",
+  "replaces": "599a06fa0c69d746",
+  "destinations": ["phone"]
+}
