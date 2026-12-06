@@ -1,0 +1,59 @@
+{
+  "tool": "repscan-groq-check-dispatch-ok",
+  "version": 1,
+  "inventory_classes": ["PenCircuitCore"],
+  "artifacts": [
+    {
+      "id": "tool-tree",
+      "kind": "directory",
+      "path": "{toolshop}/intake/repscan-groq-check-dispatch-ok",
+      "own": true,
+      "teardown": "remove",
+      "rebuild": {"method": "payload"},
+      "state_class": "disposable",
+      "note": "the complete tool tree delivered by the promotion pipeline"
+    },
+    {
+      "id": "registry-entry",
+      "kind": "shared_entry",
+      "path": "{toolshop}/REGISTRY.json",
+      "own": false,
+      "teardown": "leave-inert",
+      "rebuild": {"method": "none"},
+      "state_class": "rides_along",
+      "note": "the tool's entry inside the central registry"
+    },
+    {
+      "id": "home-projection",
+      "kind": "directory",
+      "path": "{home}/workspace/toolshop/intake/repscan-groq-check-dispatch-ok",
+      "own": false,
+      "teardown": "leave-inert",
+      "rebuild": {"method": "payload"},
+      "state_class": "rides_along",
+      "note": "the projection of the tool tree onto the home workspace"
+    },
+    {
+      "id": "runtime-log",
+      "kind": "log",
+      "path": "{workspace}/logs/repscan-groq-check-dispatch-ok.log",
+      "own": true,
+      "teardown": "archive",
+      "archive_to": "{workspace}/logs/archive/repscan-groq-check-dispatch-ok.log",
+      "rebuild": {"method": "recreate"},
+      "state_class": "archive_only",
+      "note": "append-only record of every processed groq-check-dispatch-ok event"
+    },
+    {
+      "id": "bytecode-residue",
+      "kind": "directory",
+      "path": "{toolshop}/intake/repscan-groq-check-dispatch-ok/__pycache__",
+      "own": true,
+      "teardown": "remove",
+      "rebuild": {"method": "none"},
+      "state_class": "disposable",
+      "residue": true,
+      "note": "interpreter cache created at runtime"
+    }
+  ]
+}
