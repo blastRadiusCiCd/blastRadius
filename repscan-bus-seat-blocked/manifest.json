@@ -1,0 +1,11 @@
+{
+  "name": "repscan-bus-seat-blocked",
+  "purpose": "Deterministic replacement for the repeated bus-seat-blocked activity pattern (kind=bus-activity subject=bus-seat-blocked fingerprint=3a6476700a430a7b). Standardizes the response previously given manually.",
+  "entry": "entry.py",
+  "invoke": ["python3", "entry.py"],
+  "inputs": ["event"],
+  "outputs": ["resolution"],
+  "author_seat": "grok",
+  "replaces": "repetition-scanner/bus-activity:3a6476700a430a7b",
+  "destinations": ["phone"]
+}
