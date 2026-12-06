@@ -1,0 +1,11 @@
+{
+  "name": "weights-fix-cadence-chain-end",
+  "purpose": "Align weights-v2 updating to chain-end/on-close cadence with watermarked increments; weights frozen within a routing decision. Records S5/S10 per W-FIX-2. Replaces all repeated ladder-ratification-2026-11-29 passes for this subject with a deterministic, born-terminable tool.",
+  "entry": "entry.py",
+  "invoke": ["python", "entry.py"],
+  "inputs": ["weights_v2.json", "chain_state.json"],
+  "outputs": ["fixed_weights.json", "ratification_record.json"],
+  "author_seat": "grok",
+  "replaces": "ladder-weights-fix-cadence-chain-end",
+  "destinations": ["phone"]
+}
