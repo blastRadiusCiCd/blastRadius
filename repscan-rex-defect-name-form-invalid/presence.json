@@ -1,0 +1,43 @@
+{
+  "tool": "repscan-rex-defect-name-form-invalid",
+  "version": 1,
+  "inventory_classes": ["PenCircuitCore"],
+  "artifacts": [
+    {
+      "id": "tool-tree",
+      "kind": "directory",
+      "path": "{toolshop}/intake/repscan-rex-defect-name-form-invalid",
+      "own": true,
+      "teardown": "remove",
+      "rebuild": {
+        "method": "payload"
+      },
+      "state_class": "disposable",
+      "note": "the complete tool tree delivered by this promotion"
+    },
+    {
+      "id": "registry-entry",
+      "kind": "registry_entry",
+      "path": "{toolshop}/REGISTRY.json",
+      "own": false,
+      "teardown": "leave-inert",
+      "rebuild": {
+        "method": "none"
+      },
+      "state_class": "rides_along",
+      "note": "this tool's entry inside the shared toolshop registry"
+    },
+    {
+      "id": "home-projection",
+      "kind": "directory",
+      "path": "{home}/workspace/toolshop/intake/repscan-rex-defect-name-form-invalid",
+      "own": false,
+      "teardown": "leave-inert",
+      "rebuild": {
+        "method": "payload"
+      },
+      "state_class": "rides_along",
+      "note": "workspace projection of the tool (rides along with the toolshop tree)"
+    }
+  ]
+}
