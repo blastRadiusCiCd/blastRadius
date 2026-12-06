@@ -1,0 +1,11 @@
+{
+  "name": "repscan-flip-watch-log-scan",
+  "purpose": "Replaces the repeated phoenix-activity flip-watch-log-scan pattern (fingerprint 77cbbd714a971b65, 451 occurrences) with a deterministic, stdlib-only scanner. Detects keep-working markers associated with watch/log-scan state flips and produces a structured JSON report.",
+  "entry": "entry.py",
+  "invoke": "python3 entry.py",
+  "inputs": ["activity_log_path"],
+  "outputs": ["scan_report.json"],
+  "author_seat": "grok",
+  "replaces": "kind=phoenix-activity subject=flip-watch-log-scan fingerprint=77cbbd714a971b65",
+  "destinations": ["phone"]
+}
