@@ -1,0 +1,20 @@
+{
+  "name": "bootcamp-watch",
+  "purpose": "Detects boot camp gate rejections that have no corresponding break filed and routes them deterministically into the established watcher \u2192 break-filer \u2192 Maintenance path. Replaces all prior manual repeated passes of kind=watch-tool with subject=boot camp rejection watch.",
+  "entry": "bootcamp_watch.py",
+  "invoke": [
+    "python3",
+    "bootcamp_watch.py"
+  ],
+  "inputs": [
+    "backlog"
+  ],
+  "outputs": [
+    "break"
+  ],
+  "author_seat": "grok",
+  "replaces": "repeated manual watch-tool passes (subject=boot camp rejection watch, fingerprint=None)",
+  "destinations": [
+    "phone"
+  ]
+}
