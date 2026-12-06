@@ -1,0 +1,21 @@
+{
+  "name": "repscan-git-job-runner-workflow-run",
+  "purpose": "Deterministic intake processor that normalizes GitHub workflow_run events for job-runner workflows. Replaces 18 prior ad-hoc passes matching kind=git-activity subject=git-job-runner-workflow-run fingerprint=9cf6e7905810213c.",
+  "entry": "main.py",
+  "invoke": ["python", "main.py"],
+  "inputs": {
+    "payload": {
+      "type": "json",
+      "description": "GitHub webhook payload containing a workflow_run object (or the workflow_run object directly)"
+    }
+  },
+  "outputs": {
+    "record": {
+      "type": "json",
+      "description": "Normalized git-activity record consumable by the repetition scanner and downstream phone pipeline"
+    }
+  },
+  "author_seat": "grok",
+  "replaces": "repetition-scanner/git-activity git-job-runner-workflow-run fingerprint=9cf6e7905810213c",
+  "destinations": ["phone"]
+}
