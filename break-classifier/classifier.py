@@ -73,6 +73,11 @@ RE_LAUNCH_ENV_CONFIG_FIX = re.compile(
     r"fill\w* proxy vars? from (machine config|recorded)|"
     r"proxy vars? from recorded (machine )?configuration|"
     r"_env_with_proxy", re.I)
+RE_BOOTCAMP_REJECT = re.compile(
+    r"boot ?camp gate reject|boot camp rejection", re.I)
+RE_GATE_REASON = re.compile(
+    r"gate_(manifest|terminable|fingerprint|secrets|launchers)|"
+    r"born-terminable|gate failure|REJECTED|FAILED", re.I)
 RE_TRACEBACK = re.compile(r"Traceback \(most recent call last\)", re.I)
 RE_CODE_ERR = re.compile(
     r"\b(NameError|TypeError|AttributeError|SyntaxError|KeyError|"
@@ -248,6 +253,23 @@ def classify(manifest, jdata, pid_alive=None, exclude_sub=None,
             "scope": f"{launcher} launch environment serving {comp}",
             "verification": manifest.get("close_condition") or
                 "a run of the subject completes with exit 0"}
+    # R-017: boot camp gate rejection. Both anchors must hold —
+    # the break names a boot camp gate rejection (producer
+    # bootcamp-watch, or the gate rejection stated in the wide
+    # evidence text), AND the gate failure reasons ride in the
+    # evidence (the original rejection record the watcher
+    # attaches). The repair route is a rework job filed into the
+    # toolshop backlog under grant GRT-015, never a direct fix.
+    bootcamp_named = manifest.get("emitter_id") == "bootcamp-watch" \
+        or RE_BOOTCAMP_REJECT.search(wide)
+    reasons_present = "original rejection:" in wide.lower() \
+        or RE_GATE_REASON.search(wide)
+    if bootcamp_named and reasons_present:
+        cand = subj.get("unit") or subj.get("component_id") \
+            or subj.get("tool") or "unknown"
+        add("R-017", f"boot camp gate rejection of {cand}; gate "
+                     f"failure reasons in evidence; route is a "
+                     f"rework job under grant GRT-015")
     dep = ev.get("dependency") or {}
     if dep.get("confirmed_down"):
         add("R-011", f"dependency {dep.get('name')} confirmed down "
