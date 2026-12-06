@@ -1,0 +1,11 @@
+{
+  "name": "acl-usage-views-consumers",
+  "purpose": "Migrate the 8 confirmed private/raw consumers (weights updater, autofeeder sources, agents-panel FLARE counting, scanner adapters, grok spend records, sentinel joins, feed-sentinel state, weights route-decisions) to ACL lens views, one consumer per sub-item. Replaces the repeated ladder-ratification passes with a deterministic born-terminable tool. Records S13.",
+  "entry": "acl_usage_views_consumers.py",
+  "invoke": "python3 acl_usage_views_consumers.py",
+  "inputs": ["Current ACL raw consumer definitions and bindings", "Approved lens view specifications for the 8 consumers"],
+  "outputs": ["ACL lens view bindings applied to all 8 consumers", "migration.log with execution record", "updated REGISTRY confirmation"],
+  "author_seat": "grok",
+  "replaces": "ladder-ratification-2026-11-29 subject=acl-usage-views-consumers",
+  "destinations": ["phone"]
+}
