@@ -1,0 +1,17 @@
+{
+  "name": "findings-register-final-name",
+  "purpose": "Replaces all repeated manual decision passes (kind=decision subject=findings-register-name) with a deterministic tool that selects and records the final one-word name for the auditor findings register component. The name 'bundlore' represents its function of bundling auditor findings, scan/weigh-in returns, and build-quality records into owned work packages.",
+  "entry": "finalize.py",
+  "invoke": "python3 finalize.py",
+  "inputs": [
+    "Naming decision context and constraints from tsb-manual-20261203235617 (one cute word representative of the bundling function)",
+    "Auditor findings register requirements (bundles findings + scan/weigh-in returns + build-quality records into owned work packages)"
+  ],
+  "outputs": [
+    "Deterministic final name: bundlore",
+    "{workspace}/findings-register-final-name.txt recording the selected name"
+  ],
+  "author_seat": "grok",
+  "replaces": "repeated pass shape: kind=decision subject=findings-register-name",
+  "destinations": ["phone"]
+}
