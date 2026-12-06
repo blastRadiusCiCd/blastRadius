@@ -1,0 +1,20 @@
+{
+  "name": "pbi-keep-244",
+  "purpose": "Enforces deterministic TMDL serialization, Git diff generation, explicit mapping to a requirements-change record, reviewer approval gating, and post-merge byte-for-byte verification before any Power BI semantic model requirements change may be merged. Replaces all instances of the repeated manual pass tsb-manual-20261204170000-244.",
+  "entry": "keep.py",
+  "invoke": ["python3", "{toolshop}/intake/pbi-keep-244/keep.py"],
+  "inputs": [
+    "Semantic model artifact (PBIX/TMDL source from item 243 or prior)",
+    "Requirements change record (JSON: id, changes[], rationale, approved_by, approver_seat)",
+    "Target Git branch"
+  ],
+  "outputs": [
+    "Deterministic TMDL (sorted keys, pinned serializer_version, recorded hash)",
+    "Git diff of TMDL vs merge-base (tables, columns, measures, relationships, DAX)",
+    "Review record (hunk-to-change mapping, reviewer, approval timestamp, diff hash)",
+    "Post-merge verification log confirming byte-for-byte TMDL match"
+  ],
+  "author_seat": "grok",
+  "replaces": "tsb-manual-20261204170000-244",
+  "destinations": ["phone"]
+}
