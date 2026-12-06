@@ -1,0 +1,11 @@
+{
+  "name": "weights-risk-set-parameter-sheet",
+  "purpose": "Implements W-FIX-4: produces deterministic risk weight set from the ratified 7-dimension parameter sheet (pure-max clamp [0,5], prior 4.0, gates 2.0/3.0/4.0, framing/observability binary flags). Records S6. Replaces all ladder-ratification-2026-11-29 passes for this subject.",
+  "entry": "parameter_sheet.py",
+  "invoke": "python3 parameter_sheet.py",
+  "inputs": ["Ratified 7-dimension risk parameter sheet specification"],
+  "outputs": ["S6 risk weight set written to {home}/workspace/ladder/S6_risk_weights.json", "tool registry projection"],
+  "author_seat": "grok",
+  "replaces": "ladder-ratification-2026-11-29:weights-risk-set-parameter-sheet",
+  "destinations": ["phone"]
+}
