@@ -1,0 +1,20 @@
+{
+  "name": "repscan-rex-defect-other",
+  "purpose": "Deterministically processes rex-activity records with subject=rex-defect-other. Replaces manual triage of unclassified rex defects by producing a standardized disposition that routes the case to the phone queue for human review.",
+  "entry": "main.py",
+  "invoke": "python3 main.py",
+  "inputs": [
+    "rex-activity.json"
+  ],
+  "outputs": [
+    "disposition.json"
+  ],
+  "author_seat": "grok",
+  "replaces": [
+    "kind=rex-activity subject=rex-defect-other fingerprint=029c41b3fbe0a0c1",
+    "DEFECT-NO_MANIFEST_ENTRY-ROBERT-DISPOSITION-UPDATE-085",
+    "DEFECT-NO_MANIFEST_ENTRY-ROBERT-RATIFICATION-2026-11-28",
+    "DEFECT-SEAT_INBOX_CONFLICT-ARCH-000072-PACKAGE"
+  ],
+  "destinations": ["phone"]
+}
