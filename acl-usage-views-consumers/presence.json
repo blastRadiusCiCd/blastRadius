@@ -1,0 +1,58 @@
+{
+  "tool": "acl-usage-views-consumers",
+  "version": 1,
+  "inventory_classes": [
+    "FleetToolPhoneHooks"
+  ],
+  "artifacts": [
+    {
+      "id": "migration-log",
+      "kind": "log",
+      "path": "{toolshop}/acl-usage-views-consumers/migration.log",
+      "own": true,
+      "teardown": "archive",
+      "archive_to": "{asn}/fleet/archives/acl-usage-views-consumers.log",
+      "rebuild": {
+        "method": "recreate"
+      },
+      "state_class": "archive_only",
+      "note": "records each execution of the ACL consumer migration"
+    },
+    {
+      "id": "tool-tree",
+      "kind": "directory",
+      "path": "{toolshop}/acl-usage-views-consumers",
+      "own": true,
+      "teardown": "remove",
+      "rebuild": {
+        "method": "payload"
+      },
+      "state_class": "disposable",
+      "note": "complete tool tree including entry, manifest, battery, and born-terminable wrappers"
+    },
+    {
+      "id": "registry-entry",
+      "kind": "shared_entry",
+      "path": "{toolshop}/REGISTRY.json",
+      "own": false,
+      "teardown": "leave-inert",
+      "rebuild": {
+        "method": "none"
+      },
+      "state_class": "rides_along",
+      "note": "this tool's registration in the central tool registry"
+    },
+    {
+      "id": "home-projection",
+      "kind": "directory",
+      "path": "{home}/workspace/toolshop/acl-usage-views-consumers",
+      "own": false,
+      "teardown": "leave-inert",
+      "rebuild": {
+        "method": "payload"
+      },
+      "state_class": "rides_along",
+      "note": "projection of the tool into the home workspace"
+    }
+  ]
+}
