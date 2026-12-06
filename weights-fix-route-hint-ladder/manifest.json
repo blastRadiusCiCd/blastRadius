@@ -1,0 +1,25 @@
+{
+  "name": "weights-fix-route-hint-ladder",
+  "purpose": "Deterministically enforces W-FIX-3: route_hint ladder constraint = R-default-P (tools>free>grok>phoenix-last + 4 capped phoenix-only classes), not the 19:11 order. Records S1/S10. Replaces all prior ladder-ratification-2026-11-29 passes with subject=weights-fix-route-hint-ladder.",
+  "entry": "main.py",
+  "invoke": "python main.py",
+  "inputs": [
+    {
+      "name": "config",
+      "type": "file",
+      "format": "json",
+      "description": "Ladder or routing configuration that may contain an incorrect route_hint ladder ordering"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "fixed_config",
+      "type": "stdout",
+      "format": "json",
+      "description": "Configuration with route_hint_ladder set to R-default-P, correct ordering, S1/S10 metadata, and explanatory notes"
+    }
+  ],
+  "author_seat": "grok",
+  "replaces": "ladder-ratification-2026-11-29 subject=weights-fix-route-hint-ladder repeated passes",
+  "destinations": ["phone"]
+}
