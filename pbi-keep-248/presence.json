@@ -1,0 +1,69 @@
+{
+  "tool": "pbi-keep-248",
+  "version": 1,
+  "inventory_classes": ["PenCircuitCore"],
+  "artifacts": [
+    {
+      "id": "tool-tree",
+      "kind": "directory",
+      "path": "{toolshop}/intake/pbi-keep-248",
+      "own": true,
+      "teardown": "remove",
+      "rebuild": {"method": "payload"},
+      "state_class": "disposable",
+      "note": "complete tool tree containing manifest, entry, battery, born-terminable wrappers, and documentation"
+    },
+    {
+      "id": "registry-entry",
+      "kind": "shared_entry",
+      "path": "{toolshop}/REGISTRY.json",
+      "own": false,
+      "teardown": "leave-inert",
+      "rebuild": {"method": "none"},
+      "state_class": "rides_along",
+      "note": "shared registry entry declaring this tool"
+    },
+    {
+      "id": "home-projection",
+      "kind": "directory",
+      "path": "{home}/workspace/toolshop/pbi-keep-248",
+      "own": false,
+      "teardown": "leave-inert",
+      "rebuild": {"method": "payload"},
+      "state_class": "rides_along",
+      "note": "home-node projection of the tool"
+    },
+    {
+      "id": "bt-engine",
+      "kind": "shared_entry",
+      "path": "{toolshop}/born-terminable",
+      "own": false,
+      "teardown": "leave-inert",
+      "rebuild": {"method": "none"},
+      "state_class": "rides_along",
+      "depends_on": ["born-terminable/tool-tree"],
+      "note": "born-terminable engine used by teardown.py and rebuild.py"
+    },
+    {
+      "id": "test-report",
+      "kind": "file",
+      "path": "{workspace}/pbi-test-reports/pbi-keep-248-report.json",
+      "own": true,
+      "teardown": "remove",
+      "rebuild": {"method": "recreate"},
+      "state_class": "disposable",
+      "note": "per-case test report (measure, filter, expected, actual, verdict)"
+    },
+    {
+      "id": "test-log",
+      "kind": "log",
+      "path": "{workspace}/pbi-test-reports/pbi-keep-248.log",
+      "own": true,
+      "teardown": "archive",
+      "archive_to": "{workspace}/pbi-test-reports/archive/pbi-keep-248.log",
+      "rebuild": {"method": "recreate"},
+      "state_class": "archive_only",
+      "note": "run log with case-by-case output, hashes, and summary"
+    }
+  ]
+}
