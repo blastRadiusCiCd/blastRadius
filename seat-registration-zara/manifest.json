@@ -1,0 +1,13 @@
+{
+ "name": "seat-registration-zara",
+ "purpose": "Embeds the actor registration record and renders the fleet-dispatcher.helpers row and seat-burst.seats row carrying the helper path, default model, burst command template, and all lane constraints. Validates completeness and absence of credential material; supports idempotent apply with conflict refusal on any single-table difference.",
+ "entry": "main.py",
+ "invoke": "python3 main.py",
+ "inputs": "routing index supplied via --apply --index argument (record data is embedded)",
+ "outputs": "two rendered registration rows (printed or appended to index) and validation status",
+ "author_seat": "grok",
+ "replaces": "the repeated pass shape",
+ "destinations": [
+  "phone"
+ ]
+}
