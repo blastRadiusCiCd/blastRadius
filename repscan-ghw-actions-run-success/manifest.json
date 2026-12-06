@@ -1,0 +1,26 @@
+{
+  "name": "repscan-ghw-actions-run-success",
+  "purpose": "Deterministically processes github-worker-activity events with subject=ghw-actions-run-success (fingerprint d73e33a5c088f899). Replaces the 16 repeated manual ledger passes (L1-L6) with a stdlib-only scanner that validates a successful GitHub Actions workflow run and emits standardized metadata.",
+  "entry": "entry.py",
+  "invoke": ["python", "entry.py", "--payload"],
+  "inputs": {
+    "payload": {
+      "type": "file",
+      "format": "json",
+      "description": "GitHub workflow_run event payload (conclusion=success)"
+    }
+  },
+  "outputs": {
+    "summary": {
+      "type": "text",
+      "description": "Human-readable success summary"
+    },
+    "metadata": {
+      "type": "json",
+      "description": "Extracted run metadata"
+    }
+  },
+  "author_seat": "grok",
+  "replaces": "github-worker-activity:ghw-actions-run-success:d73e33a5c088f899",
+  "destinations": ["phone"]
+}
