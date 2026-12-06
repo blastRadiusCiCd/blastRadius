@@ -1,0 +1,11 @@
+{
+  "name": "pipeline-stuck-detector",
+  "purpose": "Config-driven deterministic scanner that classifies items from the backlog and findings register into S1-S4 per the stuck detector specification, maintains an append-only mining register of open stuck items in stuck-records.jsonl, emits one BRK- break manifest per newly detected stuck item into the maintenance actor inbox, updates dwell times on re-scan, clears records only on observed movement to a non-stuck stage, emits a census line on every run, and fails closed on unreadable sources. The detector reuses the existing break manifest format and maintenance actor routing without modification.",
+  "entry": "detector.py",
+  "invoke": "python3 detector.py --sweep",
+  "inputs": "toolshop/toolshop-backlog/state/backlog.jsonl, toolshop/qa/register/state/FINDINGS-REGISTER.json, config/sources.json, config/thresholds.json, keep-working lock file",
+  "outputs": "toolshop/pipeline-stuck-detector/state/stuck-records.jsonl (append-only mining register), agent-system-notes/maintenance-actor/inbox/BRK-*.json (break manifests emitted by the detector), stdout census line",
+  "author_seat": "grok",
+  "replaces": "tsb-manual-20261204001205 repeated manual pass shape for pipeline stuck detection",
+  "destinations": ["phone"]
+}
