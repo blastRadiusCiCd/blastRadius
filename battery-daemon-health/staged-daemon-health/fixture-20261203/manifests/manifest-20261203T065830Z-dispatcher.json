@@ -1,0 +1,32 @@
+{
+ "component_id": null,
+ "daemon": "dispatcher",
+ "evidence": [
+  {
+   "error_hits": 20,
+   "first_error_sample": "Traceback (most recent call last):",
+   "last_marker_ts": "2026-12-03T06:56:01+00:00",
+   "log": "/home/blast-radius/workspace/toolshop/daemon-health/fixture-20261203/daemon.log",
+   "new_lines": 168,
+   "non_shape_a_lines": 154
+  },
+  {
+   "error_hits": 0,
+   "first_error_sample": null,
+   "last_marker_ts": null,
+   "log": "/home/blast-radius/workspace/toolshop/daemon-health/fixture-20261203/continuity_monitor.log",
+   "new_lines": 8,
+   "non_shape_a_lines": 6
+  }
+ ],
+ "first_broken_ts": "2026-12-03T06:58:30Z",
+ "note": "Written by daemon_health.py (log-derived health check, guardian cycle). A maintenance actor may be woken on this manifest; it requests what it needs from the Journalist and repairs the tool. The check itself never pages -- paging is the maintenance actor's escalation, one per episode, with diagnosis attached.",
+ "reasons": [
+  "error_pattern x20 in daemon.log: Traceback (most recent call last):",
+  "non_shape_a_burst x154 in daemon.log",
+  "restart_churn: start marker x9 in daemon.log",
+  "non_shape_a_burst x6 in continuity_monitor.log"
+ ],
+ "ts": "2026-12-03T06:58:30Z",
+ "unit": null
+}
