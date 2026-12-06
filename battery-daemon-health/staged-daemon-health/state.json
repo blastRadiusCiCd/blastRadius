@@ -1,0 +1,76 @@
+{
+ "logs": {
+  "dispatcher:/home/blast-radius/workspace/toolshop/dispatcher/daemon.log": {
+   "offset": 3834041,
+   "baselined": true,
+   "last_marker_ts": "2026-12-06T08:08:54+00:00"
+  },
+  "dispatcher:/home/blast-radius/workspace/logs/continuity_monitor/continuity_monitor.log": {
+   "offset": 415852,
+   "baselined": true,
+   "last_marker_ts": null
+  },
+  "journalist:/home/blast-radius/workspace/toolshop/journalist/journalist.log": {
+   "offset": 3790240,
+   "baselined": true,
+   "last_marker_ts": "2026-12-06T08:13:43+00:00"
+  },
+  "drive-worker:/home/blast-radius/drive-worker/worker.log": {
+   "offset": 998644,
+   "baselined": true,
+   "last_marker_ts": null
+  },
+  "flare:/home/blast-radius/workspace/toolshop/flare/flare-runner.log": {
+   "offset": 6716,
+   "baselined": true,
+   "last_marker_ts": null
+  },
+  "graph-writer:/home/blast-radius/workspace/toolshop/dispatcher/graph-status-writer-watch.log": {
+   "offset": 1006919,
+   "baselined": true,
+   "last_marker_ts": "2026-12-06T08:13:42+00:00"
+  },
+  "graph-writer:/home/blast-radius/workspace/toolshop/dispatcher/graph-status-writer.log": {
+   "offset": 1768580,
+   "baselined": true,
+   "last_marker_ts": null
+  },
+  "session-feed:/home/blast-radius/workspace/logs/session-feed/session-feed.log": {
+   "offset": 3529992,
+   "baselined": true,
+   "last_marker_ts": "2026-12-06T08:13:44+00:00"
+  }
+ },
+ "daemons": {
+  "dispatcher": {
+   "state": "healthy",
+   "nrestarts": 0,
+   "last_check": "2026-12-06T08:13:44.513218+00:00"
+  },
+  "journalist": {
+   "state": "healthy",
+   "nrestarts": 0,
+   "last_check": "2026-12-06T08:13:44.513218+00:00"
+  },
+  "drive-worker": {
+   "state": "healthy",
+   "nrestarts": 0,
+   "last_check": "2026-12-06T08:13:44.513218+00:00"
+  },
+  "flare": {
+   "state": "healthy",
+   "nrestarts": 0,
+   "last_check": "2026-12-06T08:13:44.513218+00:00"
+  },
+  "graph-writer": {
+   "state": "healthy",
+   "nrestarts": 0,
+   "last_check": "2026-12-06T08:13:44.513218+00:00"
+  },
+  "session-feed": {
+   "state": "healthy",
+   "nrestarts": 0,
+   "last_check": "2026-12-06T08:13:44.513218+00:00"
+  }
+ }
+}
