@@ -1,0 +1,11 @@
+{
+  "name": "forge_maxout",
+  "purpose": "Deterministic repair for FORGE stall (MAINT-BRK-20261204T0628Z-forge-stall): inspect daemon state on ymfm via ssh-door, clear stale lock/queue state causing KEEPER-SILENT/QUEUE-EMPTY/NO-HARVEST-WHILE-IDLE/KICK-EXIT-NONZERO, re-arm 30m tick. Replaces repeated manual diagnosis/reset passes. Born-terminable with battery asserting real behaviour.",
+  "entry": "forge_maxout.py",
+  "invoke": ["python3", "forge_maxout.py"],
+  "inputs": ["ymfm daemon state and lock/queue files via ssh-door", "phone-side github-worker/forge-maxout-state.json, forge-maxout-log.jsonl, forge-maxout-last.json, forge-maxout.lock", "kick-runner/codes.tsv FORGEMAX wiring and keepers.index"],
+  "outputs": ["cleared stale lock and queue state", "re-armed 30m tick (alert row left OFF per post-fix disposition)", "updated forge-maxout-state.json, forge-maxout-log.jsonl and forge-maxout-last.json", "ntfy page on new stall episode (once per episode)"],
+  "author_seat": "grok",
+  "replaces": "repeated tsb-stall manual passes (tsb-stall-20261205-a4) and pre-promotion forge_maxout shape",
+  "destinations": ["phone"]
+}
