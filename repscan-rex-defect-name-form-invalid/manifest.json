@@ -1,0 +1,11 @@
+{
+  "name": "repscan-rex-defect-name-form-invalid",
+  "purpose": "Deterministic intake processor that normalizes rex-activity artifacts bearing the rex-defect-name-form-invalid shape (27 occurrences, fingerprint 9a8ebca62bada237). Replaces repeated ad-hoc pen-output passes that performed the same normalization and batch-preparation steps.",
+  "entry": "repscan-rex-defect-name-form-invalid.py",
+  "invoke": ["python3", "{toolshop}/intake/repscan-rex-defect-name-form-invalid/repscan-rex-defect-name-form-invalid.py", "{input}"],
+  "inputs": ["Path to a rex-activity JSON artifact or pen-output file containing a defect whose name is in invalid form (e.g. DEFECT-NAME_FORM_INVALID, mixed-case, or underscore variants)."],
+  "outputs": ["JSON report on stdout containing canonical defect identifier, normalization status, detected original form, recommended action, and fingerprint metadata."],
+  "author_seat": "grok",
+  "replaces": "pen-output:DEFECT-NAME_FORM_INVALID-ARCH-*.json (repetition-scanner/rex-activity:rex-defect-name-form-invalid)",
+  "destinations": ["phone"]
+}
