@@ -1,0 +1,11 @@
+{
+  "name": "repscan-groq-payload-too-large",
+  "purpose": "Deterministic pre-check and chunking handler for Groq payload-too-large errors occurring in repetition-scanner checker-activity records (fingerprint 5e0daae5b3f05cf5). Replaces the 16 observed manual courier passes with a production-grade, stdlib-only tool.",
+  "entry": "main.py",
+  "invoke": "python3 main.py",
+  "inputs": ["activity.json"],
+  "outputs": ["result.json", "chunks/"],
+  "author_seat": "grok",
+  "replaces": "repetition-scanner/checker-activity/groq-payload-too-large:5e0daae5b3f05cf5",
+  "destinations": ["phone"]
+}
