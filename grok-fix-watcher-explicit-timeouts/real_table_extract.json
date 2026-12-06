@@ -1,0 +1,1 @@
+{"source": "structural extract of the production trigger table: tool names and timeout_seconds values only", "tools": {"arch-index": 600, "bootcamp-watch": 600, "dep-reverify": 900, "kick-runner-heal": 120, "maintenance-inbox": 120, "pipeline-a-consumer": 450, "pipeline-b-feeder": 450, "pipeline-c-consumer": 450, "pipeline-d-sweep": 450, "relay-kick": 300}}
