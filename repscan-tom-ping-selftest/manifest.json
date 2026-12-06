@@ -1,0 +1,24 @@
+{
+  "name": "repscan-tom-ping-selftest",
+  "purpose": "Deterministic, born-terminable replacement for the repeated courier dispatch pattern kind=tom-activity subject=tom-ping-selftest fingerprint=99294f96cc527625. Performs a controlled self-test ping that always returns a canonical success response.",
+  "entry": "entry.py",
+  "invoke": [
+    "python3",
+    "entry.py"
+  ],
+  "inputs": [
+    "none (deterministic self-test; no external input)"
+  ],
+  "outputs": {
+    "status": "string",
+    "result": "string",
+    "message": "string",
+    "fingerprint": "string",
+    "timestamp": "string"
+  },
+  "author_seat": "grok",
+  "replaces": "kind=tom-activity subject=tom-ping-selftest fingerprint=99294f96cc527625",
+  "destinations": [
+    "phone"
+  ]
+}
