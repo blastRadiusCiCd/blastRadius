@@ -1,0 +1,11 @@
+{
+  "name": "pbi-keep-242",
+  "purpose": "Deterministic assertion that a data dictionary exactly matches extracted PBIX semantic model metadata (tables, columns, measures, relationships) and that every PBIX item is accounted for, per JEWEL-SPEC-242. Consumes normalized 241 property graph. Replaces all prior manual tsb-manual-20261204170000-242 passes.",
+  "entry": "pbi-keep-242.py",
+  "invoke": ["python3", "{toolshop}/intake/pbi-keep-242/pbi-keep-242.py", "--dict", "{dict_path}", "--pbix-meta", "{pbix_meta_path}", "--graph241", "{graph241_path}"],
+  "inputs": ["Data dictionary JSON (tables/columns/measures/relationships with declared names and types)", "PBIX metadata extraction JSON (normalized tables/columns/measures/relationships)", "Property graph JSON produced by pbi-keep-241 for the same report"],
+  "outputs": ["Assert report JSON (per-item results, mismatches, undeclared list, normalization rules, input hashes)", "Structured log entry in pbi-keep-242.log"],
+  "author_seat": "grok",
+  "replaces": "tsb-manual-20261204170000-242",
+  "destinations": ["phone"]
+}
