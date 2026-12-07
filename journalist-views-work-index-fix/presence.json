@@ -8,14 +8,52 @@
   {
    "id": "tool-tree",
    "kind": "directory",
-   "path": "{toolshop}/journalist-views-work-index-fix",
+   "path": "{toolshop}/intake/journalist-views-work-index-fix",
    "own": true,
    "teardown": "remove",
    "rebuild": {
     "method": "payload"
    },
-   "state_class": "disposable",
-   "note": "the tool's own payload tree"
+   "state_class": "disposable"
+  },
+  {
+   "id": "views-py",
+   "kind": "file",
+   "path": "{workspace}/toolshop/journalist/views.py",
+   "own": true,
+   "teardown": "remove",
+   "rebuild": {
+    "method": "recreate"
+   },
+   "state_class": "rides_along"
+  },
+  {
+   "id": "param-index-append",
+   "kind": "shared_entry",
+   "path": "{workspace}/indexes/system/param-index.acl",
+   "own": false,
+   "teardown": "sever",
+   "marker": "journalist-views-work-index-fix",
+   "rebuild": {
+    "method": "re-register",
+    "line": "IDX:0000003B | STATUS_GROUPS | SET: pending,running,finished,blocked | 0 | journalist-views-work-index-fix@2026-12-06 (aligns to SYSTEM_STATUS_GROUPS)"
+   },
+   "state_class": "rides_along",
+   "line": "IDX:0000003B | STATUS_GROUPS | SET: pending,running,finished,blocked | 0 | journalist-views-work-index-fix@2026-12-06 (aligns to SYSTEM_STATUS_GROUPS)"
+  },
+  {
+   "id": "view-index-append",
+   "kind": "shared_entry",
+   "path": "{workspace}/indexes/system/view-index.acl",
+   "own": false,
+   "teardown": "sever",
+   "marker": "journalist-views-work-index-fix",
+   "rebuild": {
+    "method": "re-register",
+    "line": "VIEW:0000000E | status_group | [IDX:0000003B] | CMP:00000017 | 0 | ACTIVE | journalist-views-work-index-fix source=work-core-index.acl (+work-status-index.acl) shape=unchanged values=[IDX:0000003B]"
+   },
+   "state_class": "rides_along",
+   "line": "VIEW:0000000E | status_group | [IDX:0000003B] | CMP:00000017 | 0 | ACTIVE | journalist-views-work-index-fix source=work-core-index.acl (+work-status-index.acl) shape=unchanged values=[IDX:0000003B]"
   },
   {
    "id": "registry-entry",
@@ -26,8 +64,7 @@
    "rebuild": {
     "method": "none"
    },
-   "state_class": "rides_along",
-   "note": "the toolshop REGISTRY.json entry for this tool; owned by the promotion pipeline"
+   "state_class": "rides_along"
   },
   {
    "id": "home-projection",
@@ -38,45 +75,7 @@
    "rebuild": {
     "method": "payload"
    },
-   "state_class": "rides_along",
-   "note": "home-node projection of the tool tree, delivered by factory sync"
-  },
-  {
-   "id": "fixed-views",
-   "kind": "file",
-   "path": "{workspace}/toolshop/journalist/views.py",
-   "own": true,
-   "teardown": "archive",
-   "archive_to": "{archive}/views",
-   "rebuild": {
-    "method": "recreate"
-   },
-   "state_class": "rides_along",
-   "note": "fixed views implementation — output the tool writes at runtime"
-  },
-  {
-   "id": "param-index-update",
-   "kind": "shared_entry",
-   "path": "{workspace}/indexes/system/param-index.acl",
-   "own": true,
-   "teardown": "remove",
-   "rebuild": {
-    "method": "recreate"
-   },
-   "state_class": "rides_along",
-   "note": "param index with status groups — output the tool writes at runtime"
-  },
-  {
-   "id": "view-index-update",
-   "kind": "shared_entry",
-   "path": "{workspace}/indexes/system/view-index.acl",
-   "own": true,
-   "teardown": "remove",
-   "rebuild": {
-    "method": "recreate"
-   },
-   "state_class": "rides_along",
-   "note": "view index with updated telemetry parser — output the tool writes at runtime"
+   "state_class": "rides_along"
   }
  ]
 }
