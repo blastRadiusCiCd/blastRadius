@@ -1,0 +1,13 @@
+{
+ "name": "tsb-756e26b6",
+ "purpose": "Consumes boot camp rejection events and candidate metadata from the maintenance-rework queue. Produces a complete born-terminable tool tree containing all required presence, teardown, rebuild, entry, and battery components so that the repeated manual rework pattern is replaced by a deterministic, gate-passing mechanic.",
+ "entry": "main.py",
+ "invoke": "python3 main.py <rejection-id>",
+ "inputs": "boot camp rejection events and associated candidate metadata from the maintenance-rework queue",
+ "outputs": "structured rework report written to the workspace plus a complete born-terminable tool tree",
+ "author_seat": "grok",
+ "replaces": "repeated manual rework passes for boot-camp-rejected candidates",
+ "destinations": [
+  "phone"
+ ]
+}
