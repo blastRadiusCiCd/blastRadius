@@ -2,7 +2,7 @@
   "name": "repscan-groq-check-transport-error",
   "purpose": "Deterministic pre-check, classification, chunking, and batching of checker-activity events with subject=groq-check-transport-error and fingerprint=aaa54e86c84a493f. Eliminates the recurring manual courier passes on this exact shape.",
   "entry": "entry.py",
-  "invoke": ["python", "entry.py"],
+  "invoke": ["python3", "entry.py"],
   "inputs": [
     {
       "name": "events",
