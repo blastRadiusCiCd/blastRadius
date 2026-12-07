@@ -1,0 +1,58 @@
+{
+ "tool": "tsb-g14dr2",
+ "version": 1,
+ "inventory_classes": [
+  "FleetToolPhoneHooks"
+ ],
+ "artifacts": [
+  {
+   "id": "tool-tree",
+   "kind": "directory",
+   "path": "{toolshop}/tsb-g14dr2",
+   "own": true,
+   "teardown": "remove",
+   "rebuild": {
+    "method": "payload"
+   },
+   "state_class": "disposable",
+   "note": "the tsb-g14dr2 tool tree"
+  },
+  {
+   "id": "registry-entry",
+   "kind": "shared_entry",
+   "path": "{toolshop}/REGISTRY.json",
+   "own": false,
+   "teardown": "leave-inert",
+   "rebuild": {
+    "method": "none"
+   },
+   "state_class": "rides_along",
+   "note": "the toolshop REGISTRY.json entry for this tool; owned by the promotion pipeline"
+  },
+  {
+   "id": "home-projection",
+   "kind": "directory",
+   "path": "{home}/workspace/toolshop/tsb-g14dr2",
+   "own": false,
+   "teardown": "leave-inert",
+   "rebuild": {
+    "method": "payload"
+   },
+   "state_class": "rides_along",
+   "note": "home-node projection of the tool tree, delivered by factory sync"
+  },
+  {
+   "id": "rework-report",
+   "kind": "file",
+   "path": "{workspace}/tsb-g14dr2-rework.json",
+   "own": true,
+   "teardown": "archive",
+   "archive_to": "{workspace}/logs/archive/tsb-g14dr2.json",
+   "rebuild": {
+    "method": "recreate"
+   },
+   "state_class": "archive_only",
+   "note": "rework report — output the tool writes at runtime"
+  }
+ ]
+}
