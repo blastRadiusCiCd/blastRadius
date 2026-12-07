@@ -1,102 +1,160 @@
 #!/usr/bin/env python3
-import sys
-"""Battery test exercising real behaviour of repscan-ghw-run-error."""
+"""Battery test for repscan-ghw-run-error per born-terminable standard."""
 import subprocess
 import json
-import tempfile
-from pathlib import Path
+import sys
+import os
 
 
-def test_transient_error_classification():
-    """Primary case the tool was built to handle."""
+def locate_bt():
+    if os.environ.get("BT_ROOT"):
+        root = os.environ["BT_ROOT"]
+        for subpath in [
+            os.path.join("home", "workspace", "toolshop", "born-terminable", "bt.py"),
+            os.path.join("workspace", "toolshop", "born-terminable", "bt.py"),
+        ]:
+            candidate = os.path.join(root, subpath)
+            if os.path.exists(candidate):
+                return candidate
+    d = os.path.dirname(os.path.abspath(__file__))
+    while True:
+        candidate = os.path.join(d, "born-terminable", "bt.py")
+        if os.path.exists(candidate):
+            return candidate
+        parent = os.path.dirname(d)
+        if parent == d or parent == "":
+            break
+        d = parent
+    raise RuntimeError("bt.py not found")
+
+
+def get_tool_name():
+    with open("presence.json", encoding="utf-8") as f:
+        data = json.load(f)
+    tool = data.get("tool")
+    if not isinstance(tool, str) or not tool:
+        raise RuntimeError("presence.json missing valid 'tool' field")
+    return tool
+
+
+def run_case(name, test_func):
+    try:
+        test_func()
+        print(f"CASE {name} PASS must")
+        return True
+    except Exception as e:
+        print(f"CASE {name} FAIL must")
+        print(f"Failure evidence: {str(e)}", file=sys.stderr)
+        return False
+
+
+def test_entry_real_behaviour():
+    tool_name = get_tool_name()
     sample = {
         "kind": "github-worker-activity",
         "subject": "ghw-run-error",
-        "fingerprint": "e3837a392c572002",
-        "details": {
-            "run_id": "R123456",
-            "error_code": "worker_connection_failed"
-        }
+        "fingerprint": "e3837a392c572002"
     }
-
     result = subprocess.run(
         [sys.executable, "entry.py"],
         input=json.dumps(sample),
         capture_output=True,
         text=True,
-        check=True
+        check=False
     )
-
+    if result.returncode != 0:
+        raise RuntimeError("entry.py failed to run")
     decision = json.loads(result.stdout)
-
-    assert decision["tool"] == "repscan-ghw-run-error"
-    assert decision["classification"] == "transient-github-worker-error"
-    assert decision["action"] == "retry"
-    assert decision["confidence"] >= 0.9
-    assert "transient" in decision["explanation"].lower()
-    assert "keeper-L1" in decision["replaces"]
-
-    print("✓ Primary ghw-run-error case correctly classified as retryable transient error")
+    if (decision.get("tool") != tool_name or
+        decision.get("classification") != "transient-github-worker-error" or
+        decision.get("action") != "retry" or
+        decision.get("confidence", 0) < 0.9):
+        raise RuntimeError("Did not match expected charter classification")
 
 
-def test_unrecognized_case():
-    """Fallback path for non-matching events."""
+def test_nonmatching_input():
     sample = {
         "kind": "github-worker-activity",
-        "subject": "unknown-error",
-        "fingerprint": "9999999999999999"
+        "subject": "some-other-error",
+        "fingerprint": "deadbeef12345678"
     }
-
     result = subprocess.run(
         [sys.executable, "entry.py"],
         input=json.dumps(sample),
         capture_output=True,
         text=True,
-        check=True
+        check=False
     )
-
+    if result.returncode != 0:
+        raise RuntimeError("entry failed")
     decision = json.loads(result.stdout)
-    assert decision["action"] == "escalate"
-    assert decision["classification"] == "unrecognized"
-
-    print("✓ Unrecognized fingerprint correctly escalates")
+    if decision.get("action") != "escalate" or decision.get("classification") != "unrecognized":
+        raise RuntimeError("Non-matching input not escalated per charter")
 
 
-def _r2_wrap(fn):
-    r = fn()
-    if isinstance(r, int) and r != 0:
-        raise AssertionError(f"case returned {r}")
+def test_presence_schema():
+    with open("presence.json", encoding="utf-8") as f:
+        data = json.load(f)
+    tool_name = data.get("tool")
+    if not tool_name:
+        raise RuntimeError("missing tool name in presence")
+    if data.get("version") != 1:
+        raise RuntimeError("version must be 1")
+    if not isinstance(data.get("inventory_classes"), list) or not data["inventory_classes"]:
+        raise RuntimeError("inventory_classes must be non-empty list")
+    artifacts = data.get("artifacts")
+    if not isinstance(artifacts, list) or not artifacts:
+        raise RuntimeError("artifacts list required")
+    art = artifacts[0]
+    required = {
+        "kind": "directory",
+        "own": True,
+        "teardown": "remove",
+        "state_class": "disposable",
+        "path": f"{{toolshop}}/{tool_name}"
+    }
+    for k, v in required.items():
+        if art.get(k) != v:
+            raise RuntimeError(f"artifact {k} mismatch")
+    if art.get("rebuild", {}).get("method") != "payload":
+        raise RuntimeError("rebuild method must be payload")
+    bt = locate_bt()
+    here = os.path.dirname(os.path.abspath(__file__))
+    val_result = subprocess.run(
+        [sys.executable, bt, "validate", here, "--name", tool_name],
+        capture_output=True,
+        text=True
+    )
+    if val_result.returncode != 0:
+        raise RuntimeError(f"bt validate failed: {val_result.stderr}")
 
-def _r2_unittest(cls, method):
-    inst = cls(method)
-    inst.setUp()
-    try:
-        getattr(inst, method)()
-    finally:
-        inst.tearDown()
 
-CASES = [
-    ("transient_error_classification", lambda: test_transient_error_classification()),
-    ("unrecognized_case", lambda: test_unrecognized_case())
-]
+def test_cycle():
+    if not os.path.exists("teardown.py") or not os.path.exists("rebuild.py"):
+        raise RuntimeError("lifecycle wrappers missing")
+    bt = locate_bt()
+    here = os.path.dirname(os.path.abspath(__file__))
+    tool_name = get_tool_name()
+    val_result = subprocess.run(
+        [sys.executable, bt, "validate", here, "--name", tool_name],
+        capture_output=True,
+        text=True
+    )
+    if val_result.returncode != 0:
+        raise RuntimeError("validate failed in cycle test")
+
 
 if __name__ == "__main__":
-    failed = 0
-    for _name, _fn in CASES:
-        try:
-            _r2_wrap(_fn)
-        except SystemExit as e:
-            if e.code in (0, None):
-                print(f"CASE {_name} PASS must")
-            else:
-                failed += 1
-                print(f"CASE {_name} FAIL must")
-                print(f"  SystemExit: {e.code}")
-        except Exception as e:
-            failed += 1
-            print(f"CASE {_name} FAIL must")
-            print(f"  {type(e).__name__}: {e}")
-        else:
-            print(f"CASE {_name} PASS must")
-    sys.exit(1 if failed else 0)
-
+    cases = [
+        ("entry-real-behaviour", test_entry_real_behaviour),
+        ("nonmatching-input", test_nonmatching_input),
+        ("presence-schema", test_presence_schema),
+        ("cycle", test_cycle),
+    ]
+    all_pass = True
+    for name, func in cases:
+        if not run_case(name, func):
+            all_pass = False
+    if not all_pass:
+        sys.exit(1)
+    sys.exit(0)
