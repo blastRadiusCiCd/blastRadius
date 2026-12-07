@@ -74,17 +74,32 @@ class TestArchIndexGitOps(unittest.TestCase):
         result = detect_drift(index, "/nonexistent/golden.json")
         self.assertEqual(result, "NO_GOLDEN_REFERENCE")
 
+
 if __name__ == "__main__":
-    _failed = 0
-    _suite = unittest.TestLoader().loadTestsFromTestCase(TestArchIndexGitOps)
-    for _t in _suite:
-        _name = _t._testMethodName.removeprefix("test_").replace("_", "-")
-        _res = unittest.TestResult()
-        _t.run(_res)
-        _ok = _res.wasSuccessful()
-        if not _ok:
-            _failed += 1
-            for _err in _res.failures + _res.errors:
-                print(_err[1])
-        print(f"CASE {_name} {'PASS' if _ok else 'FAIL'} must")
-    sys.exit(1 if _failed else 0)
+    test_names = [
+        "load-declarative-sources",
+        "build-index",
+        "reconcile-produces-output",
+        "drift-detection-no-drift",
+        "drift-detection-missing-golden"
+    ]
+    method_names = [
+        "test_load_declarative_sources",
+        "test_build_index",
+        "test_reconcile_produces_output",
+        "test_drift_detection_no_drift",
+        "test_drift_detection_missing_golden"
+    ]
+
+    failures = 0
+    for case_name, method_name in zip(test_names, method_names):
+        test_instance = TestArchIndexGitOps()
+        test_instance.setUp()
+        try:
+            getattr(test_instance, method_name)()
+            print(f"CASE {case_name} PASS must")
+        except Exception:
+            print(f"CASE {case_name} FAIL must")
+            failures += 1
+    if failures > 0:
+        sys.exit(1)
