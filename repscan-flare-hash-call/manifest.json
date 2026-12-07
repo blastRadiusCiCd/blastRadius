@@ -1,29 +1,13 @@
 {
-  "name": "repscan-flare-hash-call",
-  "purpose": "Deterministic processor for the high-frequency flare-activity shape where subject=flare-hash-call and fingerprint=9a426c06c32e5393. Provides caching, batching, and pre-checking capabilities that replace five distinct ad-hoc call-log passes.",
-  "entry": "entry.py",
-  "invoke": ["python3", "entry.py"],
-  "inputs": [
-    {
-      "name": "activity",
-      "format": "jsonl",
-      "schema": "flare-activity:flare-hash-call"
-    }
-  ],
-  "outputs": [
-    {
-      "name": "result",
-      "format": "jsonl",
-      "schema": "repscan-result"
-    }
-  ],
-  "author_seat": "grok",
-  "replaces": [
-    "call-log-L2",
-    "call-log-L8",
-    "call-log-L9",
-    "call-log-L10",
-    "call-log-L11"
-  ],
-  "destinations": ["phone"]
+ "name": "repscan-flare-hash-call",
+ "purpose": "Computes deterministic kind, subject, and fingerprint values for repscan flare hash call events. This replaces the repeated pattern of unset classification fields and ensures stable, traceable metadata reaches all downstream stages of the intake pipeline.",
+ "entry": "main.py",
+ "invoke": "python3 main.py <call_context>",
+ "inputs": "repscan flare hash call events supplied as a command-line context string (the repeated pattern previously left kind=None subject=None fingerprint=None)",
+ "outputs": "normalized JSON record containing computed kind, subject derived from call context, and SHA-256-based fingerprint; also writes the record to flare-hash-result.json in the workspace",
+ "author_seat": "grok",
+ "replaces": "the repeated pass that left kind=None subject=None fingerprint=None on repscan flare hash calls",
+ "destinations": [
+  "phone"
+ ]
 }
