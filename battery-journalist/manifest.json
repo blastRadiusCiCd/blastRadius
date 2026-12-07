@@ -1,0 +1,13 @@
+{
+ "name": "battery-journalist",
+ "purpose": "Exercises the real behaviour of the journalist production tool using a sandboxed HOME and deterministic test cases. It follows the battery protocol by printing one CASE line per test and exits zero only when all must cases pass. All activity is confined to the candidate tree per hygiene rules.",
+ "entry": "main.py",
+ "invoke": "python3 main.py",
+ "inputs": "the journalist production tool located by __file__ ascent, staged into a temporary sandbox HOME, and the view identifier weights-competence",
+ "outputs": "CASE outcome lines on stdout, human-readable JOURNALIST READ line, structured JSON result, and process exit code",
+ "author_seat": "grok",
+ "replaces": "the repeated pass shape that produced no materializable manifest.json",
+ "destinations": [
+  "phone"
+ ]
+}
