@@ -1,12 +1,12 @@
 {
  "name": "work-type-registration-env-repair",
- "purpose": "Registers the launch-environment repair work type by emitting a deterministic seed JSON artifact. The seed is consumed by the work type index builder to establish a canonical entry, making registration independent of launch environment defects in the actor session.",
+ "purpose": "Emits a deterministic seed artifact registering the launch-environment repair work type for the index builder. The tool ensures the work type is present with all bounds taken from recorded machine configuration and without live side effects.",
  "entry": "register.py",
  "invoke": "python3 register.py",
- "inputs": "standard work type parameters and registration template",
- "outputs": "work-type-launch-environment-repair.seed.json containing the registered work type definition",
+ "inputs": "static work type definition parameters embedded in register.py and the index seed schema",
+ "outputs": "work-type-launch-environment-repair.seed.json containing the registration record",
  "author_seat": "grok",
- "replaces": "the repeated work type registration pass shape",
+ "replaces": "the repeated pass shape",
  "destinations": [
   "phone"
  ]
