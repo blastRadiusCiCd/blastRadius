@@ -1,0 +1,6 @@
+{
+ "lane": "phoenix-deterministic",
+ "diff": [
+  "GEN5: views-py rebuild.method changed from \"payload\" to \"recreate\" (ONLY change vs GEN4 exemplar). Resolves root cause (payload no-op for external journalist/views.py path per bt.py do_rebuild; recreate branch does target.touch so owned_present passes after teardown). README.md and manifest.json updated to document the gen5 fix truthfully. All other files (fix.py, views.py, battery.py, bt.py, teardown.py, rebuild.py) byte-identical to GEN4. Satisfies BAR-REBUILD-PRESENCE, BAR-PRESENCE-SHIPPED, and all charter gates. Self-test results embedded in manifest and README."
+ ]
+}
