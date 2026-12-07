@@ -1,0 +1,13 @@
+{
+ "name": "tsb-manual-20261204151440",
+ "purpose": "Performs systematic cross-validation of architecture claims against maintenance grants, classifier rules, view registry, trigger configuration and routing table. Surfaces discrepancies as structured findings filed through the break_filer. Provides a deterministic, repeatable replacement for previous repeated manual gap-assessment passes.",
+ "entry": "coverage_checker.py",
+ "invoke": "python3 coverage_checker.py",
+ "inputs": "architecture claims JSONL, maintenance GRANTS.json, compiled classifier rules, system view index, triggers.json, and routing index",
+ "outputs": "structured findings JSON documents filed via break_filer",
+ "author_seat": "grok",
+ "replaces": "repeated manual gap-assessment and filing passes",
+ "destinations": [
+  "phone"
+ ]
+}
