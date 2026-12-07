@@ -1,0 +1,19 @@
+{
+  "tool": "repscan-demand",
+  "timestamp": "2026-12-06T01:03:32Z",
+  "kind": "build",
+  "subject": null,
+  "fingerprint": null,
+  "projection": "sheet",
+  "demand_records": [
+    {
+      "id": "demand-001",
+      "kind": "build",
+      "subject": null,
+      "fingerprint": null,
+      "note": "projected-by-repscan-demand"
+    }
+  ],
+  "status": "projected",
+  "count": 1
+}
