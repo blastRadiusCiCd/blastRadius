@@ -1,47 +1,93 @@
 {
+ "tool": "the-wrench",
+ "version": 1,
+ "inventory_classes": [
+  "FleetToolPhoneHooks"
+ ],
  "artifacts": [
   {
    "id": "tool-tree",
    "kind": "directory",
-   "note": "the promoted tool tree (wrench.py + battery.py + wrappers); the home-node copy on ymfm is a factory-sync projection of this tree, hash-matched to the registry entry",
-   "own": true,
    "path": "{toolshop}/the-wrench",
-   "rebuild": {"method": "payload"},
+   "own": true,
+   "teardown": "remove",
+   "rebuild": {
+    "method": "payload"
+   },
    "state_class": "disposable",
-   "teardown": "remove"
+   "note": "the tool's own payload tree"
   },
   {
    "id": "registry-entry",
    "kind": "shared_entry",
-   "note": "the toolshop REGISTRY.json entry for the-wrench; owned by the promotion pipeline, never hand-edited or torn down by this tool",
-   "own": false,
    "path": "{toolshop}/REGISTRY.json",
-   "rebuild": {"method": "none"},
+   "own": false,
+   "teardown": "leave-inert",
+   "rebuild": {
+    "method": "none"
+   },
    "state_class": "rides_along",
-   "teardown": "leave-inert"
+   "note": "the toolshop REGISTRY.json entry for this tool; owned by the promotion pipeline"
   },
   {
-   "id": "ymfm-tree",
+   "id": "home-projection",
    "kind": "directory",
-   "note": "home-node projection at /home/blast-radius/workspace/toolshop/the-wrench on ymfm, delivered by factory sync and hash-verified; the wrench runs there against the local parameter index",
-   "own": false,
    "path": "{home}/workspace/toolshop/the-wrench",
-   "rebuild": {"method": "payload"},
+   "own": false,
+   "teardown": "leave-inert",
+   "rebuild": {
+    "method": "payload"
+   },
    "state_class": "rides_along",
-   "teardown": "leave-inert"
+   "note": "home-node projection of the tool tree, delivered by factory sync"
   },
   {
    "id": "param-index",
-   "kind": "directory",
-   "note": "the phone-side parameter index on ymfm (indexes/system/param-index.acl + ruleset-archive + indexes/incoming/aql_params.json): the wrench is its sole writer but does not own it; the index is never torn down with the tool",
+   "kind": "file",
+   "path": "{home}/workspace/indexes/system/param-index.acl",
    "own": false,
-   "path": "{home}/workspace/indexes",
-   "rebuild": {"method": "none"},
+   "teardown": "leave-inert",
+   "rebuild": {
+    "method": "none"
+   },
    "state_class": "rides_along",
-   "teardown": "leave-inert"
+   "note": "parameter index — output the tool writes at runtime"
+  },
+  {
+   "id": "file-index",
+   "kind": "file",
+   "path": "{home}/workspace/indexes/system/file-index.acl",
+   "own": false,
+   "teardown": "leave-inert",
+   "rebuild": {
+    "method": "none"
+   },
+   "state_class": "rides_along",
+   "note": "file index — output the tool writes at runtime"
+  },
+  {
+   "id": "aql-params",
+   "kind": "file",
+   "path": "{home}/workspace/indexes/incoming/aql_params.json",
+   "own": false,
+   "teardown": "leave-inert",
+   "rebuild": {
+    "method": "none"
+   },
+   "state_class": "rides_along",
+   "note": "aql params — output the tool writes at runtime"
+  },
+  {
+   "id": "ruleset-archive",
+   "kind": "directory",
+   "path": "{home}/workspace/indexes/system/ruleset-archive",
+   "own": false,
+   "teardown": "leave-inert",
+   "rebuild": {
+    "method": "none"
+   },
+   "state_class": "rides_along",
+   "note": "ruleset archive — output the tool writes at runtime"
   }
- ],
- "inventory_classes": ["FleetToolPhoneHooks"],
- "tool": "the-wrench",
- "version": 1
+ ]
 }
