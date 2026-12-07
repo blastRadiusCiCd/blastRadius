@@ -18,9 +18,9 @@ It provides deterministic classification (retryable/fatal/unknown), applies appr
 ## Usage
 
 ```bash
-python entry.py < events.jsonl
+python3 entry.py < events.jsonl
 # or
-python entry.py events.jsonl
+python3 entry.py events.jsonl
 ```
 
 Output is a structured JSON report containing classified batches and a processing summary.
