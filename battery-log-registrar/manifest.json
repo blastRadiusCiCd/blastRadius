@@ -1,0 +1,13 @@
+{
+ "name": "battery-log-registrar",
+ "purpose": "the battery carries exact staged copies of the ymfm-canonical log_registrar.py and shape_migrate.py, verifies them against staging-manifest.json, then exercises the real tool's register/shape_register/duplicate-refusal behaviour inside a fresh temp sandbox using only LOG_INDEX_DIR and LOG_REGISTRAR_DIR; main.py performs one bounded self-contained exercise that prints the canonical LOG line; all H2 hygiene and timeout rules are enforced; no missing-tool path is ever taken",
+ "entry": "main.py",
+ "invoke": "python3 main.py",
+ "inputs": "the carried staged/log_registrar.py, staged/shape_migrate.py and staging-manifest.json in its own tree; no other inputs",
+ "outputs": "production tool JSON outcomes, the line LOG:00000001 registered and verified by battery-log-registrar on stdout, and CASE protocol lines; exit 0 only when all five must cases pass",
+ "author_seat": "grok",
+ "replaces": "tsb-g14fr3 (the generation that produced a sha256 mismatch on the carried production source)",
+ "destinations": [
+  "phone"
+ ]
+}
