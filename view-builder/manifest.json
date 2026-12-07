@@ -1,0 +1,22 @@
+{
+ "name": "view-builder",
+ "purpose": "The tool constructs view definitions from a provided specification and associated source data. It parses source entries, validates the specification, performs a scan against existing definitions to detect duplicates or collapses, generates the registration request for the view consumer, creates any new parameter records, produces a preview of the resulting view, and prepares a handoff document. This provides a deterministic replacement for the previous repeated pass shape. Battery was the contradicting side (shallow dict copies of mutable spec objects caused test interference violating independent case semantics required by the charter); corrected the battery with deepcopies while the tool was already correct.",
+ "entry": "view_builder.py",
+ "invoke": "python3 view_builder.py build --spec SPEC.json --out-dir DIR [--view-index PATH]",
+ "inputs": [
+  "JSON specification with view_name, owner, source (queue_file), values, shape, filing_id, cites, ts, optional parameters and view_index",
+  "Source queue file referenced by the specification"
+ ],
+ "outputs": [
+  "view-registration-request.json - registration payload and scan result",
+  "parameter-records.acl - new parameter records",
+  "preview.txt - human readable draft of the view",
+  "delivery-handoff.json - file manifest with sha256 hashes",
+  "view-builder.log - append-only build journal"
+ ],
+ "author_seat": "grok",
+ "replaces": "the repeated pass shape with kind=None subject=None fingerprint=None",
+ "destinations": [
+  "phone"
+ ]
+}
