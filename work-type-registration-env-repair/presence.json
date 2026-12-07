@@ -42,17 +42,28 @@
    "note": "home-node projection of the tool tree, delivered by factory sync"
   },
   {
-   "id": "launch-env-repair-seed",
+   "id": "bt-engine",
+   "kind": "shared_entry",
+   "path": "{toolshop}/born-terminable",
+   "own": false,
+   "teardown": "leave-inert",
+   "rebuild": {
+    "method": "none"
+   },
+   "state_class": "rides_along",
+   "note": "born-terminable engine used during validation and cycle testing"
+  },
+  {
+   "id": "registration-seed",
    "kind": "file",
-   "path": "{workspace}/work-type-launch-environment-repair.seed.json",
+   "path": "{toolshop}/work-type-registration-env-repair/work-type-launch-environment-repair.seed.json",
    "own": true,
-   "teardown": "archive",
-   "archive_to": "{workspace}/archives/launch-environment-repair.seed.json",
+   "teardown": "remove",
    "rebuild": {
     "method": "recreate"
    },
-   "state_class": "archive_only",
-   "note": "launch environment repair work type seed — output the tool writes at runtime"
+   "state_class": "disposable",
+   "note": "registration seed — output the tool writes at runtime"
   }
  ]
 }
