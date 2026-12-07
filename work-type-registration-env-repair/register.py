@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Register launch-environment repair work type as a seed entry for the work type index.
+"""Emits a deterministic seed for the launch-environment repair work type.
 
-Implements the deterministic registration contract. Produces a seed artifact
-that the index build will incorporate as a founding row. No live recording
-occurs before the index exists.
+The seed JSON is consumed by the index builder as a founding record. All
+values are taken from the recorded configuration. No live side effects.
 """
 
 import json
@@ -20,7 +19,7 @@ def main() -> None:
         "bounds": "Values are taken ONLY from the recorded machine configuration (the feeder fix pattern: fill from the machine's own config, never invented). NO changes to any tool's own code — code defects stay on the evaluator -> build pipeline route.",
         "first_case": "BRK-20261205T185538Z-forge-maxout-ssl-crash",
         "grant_pattern": "grant-13",
-        "registered_by": "work-type-registration-env-repair"
+        "registered_by": "deterministic-seed-tool"
     }
 
     out_path = Path("work-type-launch-environment-repair.seed.json")
