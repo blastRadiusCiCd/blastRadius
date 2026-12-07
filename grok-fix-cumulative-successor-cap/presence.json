@@ -1,0 +1,58 @@
+{
+ "tool": "grok-fix-cumulative-successor-cap",
+ "version": 1,
+ "inventory_classes": [
+  "FleetToolPhoneHooks"
+ ],
+ "artifacts": [
+  {
+   "id": "cap-report",
+   "kind": "file",
+   "path": "{toolshop}/grok-fix-cumulative-successor-cap/cap-report.json",
+   "own": true,
+   "teardown": "archive",
+   "archive_to": "{asn}/fleet/archive/cap-report.json",
+   "rebuild": {
+    "method": "recreate"
+   },
+   "state_class": "archive_only",
+   "note": "cap report — output the tool writes at runtime"
+  },
+  {
+   "id": "tool-tree",
+   "kind": "directory",
+   "path": "{toolshop}/grok-fix-cumulative-successor-cap",
+   "own": true,
+   "teardown": "remove",
+   "rebuild": {
+    "method": "payload"
+   },
+   "state_class": "disposable",
+   "note": "the tool's own payload tree"
+  },
+  {
+   "id": "registry-entry",
+   "kind": "shared_entry",
+   "path": "{toolshop}/REGISTRY.json",
+   "own": false,
+   "teardown": "leave-inert",
+   "rebuild": {
+    "method": "none"
+   },
+   "state_class": "rides_along",
+   "note": "the toolshop REGISTRY.json entry for this tool; owned by the promotion pipeline"
+  },
+  {
+   "id": "home-projection",
+   "kind": "directory",
+   "path": "{home}/workspace/toolshop/grok-fix-cumulative-successor-cap",
+   "own": false,
+   "teardown": "leave-inert",
+   "rebuild": {
+    "method": "payload"
+   },
+   "state_class": "rides_along",
+   "note": "home-node projection of the tool tree, delivered by factory sync"
+  }
+ ]
+}
