@@ -44,7 +44,7 @@ Provides a single, well-defined, cache-aware implementation for the `flare-chunk
 - `manifest.json` – promotion pipeline metadata
 - `entry.py` – production implementation (stdlib only)
 - `battery.py` – behavioural tests exercising real logic
-- `presence.json`, `teardown.py`, `rebuild.py` – born-terminable lifecycle support
+- `presence.json`, `teardown.py`, `rebuild.py`, `bt.py` – born-terminable lifecycle support
 - `README.md` – this file
 
 This tree fully satisfies the charter `tsb-1f2f19c3`.
