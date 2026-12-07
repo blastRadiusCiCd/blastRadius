@@ -1,0 +1,13 @@
+{
+ "name": "grok-fix-cumulative-successor-cap",
+ "purpose": "Enforces a cumulative cap of 3 attempts per rework family by grouping distinct job_ids under a normalized root after stripping at most one generation (r<digits>) or short disambiguator (-<1-2 digits>) suffix.",
+ "entry": "main.py",
+ "invoke": "python3 main.py",
+ "inputs": "optional path to a .jsonl backlog (last-wins per job_id) or .json; defaults to production backlog located via __file__ ascent",
+ "outputs": "cap-report.json with per-family cumulative statistics and CAPPED lines on stdout for families at or above cap",
+ "author_seat": "grok",
+ "replaces": "per-job successor caps without family-level cumulative counting",
+ "destinations": [
+  "phone"
+ ]
+}
