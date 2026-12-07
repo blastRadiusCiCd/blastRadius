@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""rebuild wrapper for journalist-views-work-index-fix — thin wrapper over bt.py"""
-
+"""Born-Terminable rebuild for journalist-views-work-index-fix — thin wrapper over bt.py."""
+import subprocess
 import sys
-from bt import rebuild
+from pathlib import Path
 
 if __name__ == "__main__":
-    rebuild("journalist-views-work-index-fix")
-    sys.exit(0)
+    here = Path(__file__).parent
+    bt_path = here / "bt.py"
+    sys.exit(subprocess.call([sys.executable, str(bt_path), "rebuild"]))
