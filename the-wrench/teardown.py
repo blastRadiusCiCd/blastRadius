@@ -1,20 +1,23 @@
 #!/usr/bin/env python3
-"""Born-Terminable teardown for the-wrench — thin wrapper over the
-one engine (toolshop/born-terminable/bt.py). Removes exactly what
-presence.json declares as owned; see born-terminable-STANDARD.md."""
+"""Born-Terminable teardown for the-wrench — thin wrapper over the engine."""
 import os
 import subprocess
 import sys
 
-BT = os.path.join(os.path.expanduser("~"),
-                  "workspace/toolshop/born-terminable/bt.py")
-if os.environ.get("BT_ROOT"):  # sandbox: engine lives under the sandbox root
-    BT = os.path.join(os.environ["BT_ROOT"],
-                      "workspace/toolshop/born-terminable/bt.py")
-    if not os.path.exists(BT):
-        BT = os.path.join(os.path.expanduser("~"),
-                          "workspace/toolshop/born-terminable/bt.py")
-
 if __name__ == "__main__":
     here = os.path.dirname(os.path.abspath(__file__))
-    sys.exit(subprocess.call([sys.executable, BT, "teardown", here]))
+    # resolve via __file__ ascent
+    bt_path = None
+    current = here
+    for _ in range(8):
+        candidate = os.path.join(current, "born-terminable", "bt.py")
+        if os.path.exists(candidate):
+            bt_path = candidate
+            break
+        parent = os.path.dirname(current)
+        if parent == current or not parent:
+            break
+        current = parent
+    if not bt_path:
+        bt_path = os.path.join(here, "..", "born-terminable", "bt.py")
+    sys.exit(subprocess.call([sys.executable, bt_path, "teardown", here]))
