@@ -63,37 +63,20 @@ def test_idempotent_on_correct_input():
 
 def main():
     print("Running battery for weights-fix-route-hint-ladder...")
-    test_corrects_19_11_order()
-    test_idempotent_on_correct_input()
+    try:
+        test_corrects_19_11_order()
+        print("CASE transform-1911-to-r-default-p PASS must")
+    except Exception:
+        print("CASE transform-1911-to-r-default-p FAIL must")
+        sys.exit(1)
+    try:
+        test_idempotent_on_correct_input()
+        print("CASE idempotent-on-correct-ladder PASS must")
+    except Exception:
+        print("CASE idempotent-on-correct-ladder FAIL must")
+        sys.exit(1)
     print("\nAll battery tests passed. Tool behaviour verified.")
 
 
-
-
-# --- CASE protocol runner (converted 2026-12-05, bootcamp backfill round 2) ---
-import sys as _sys
-
-_CASES = [
-    ("corrects-19-11-order", lambda: (test_corrects_19_11_order())),
-    ("idempotent-on-correct", lambda: (test_idempotent_on_correct_input())),
-]
-
 if __name__ == "__main__":
-    _failed = 0
-    for _name, _fn in _CASES:
-        try:
-            _fn()
-        except SystemExit as _e:
-            if _e.code not in (0, None):
-                _failed += 1
-                print(f"CASE {_name} FAIL must")
-                print(f"  SystemExit: {_e.code}")
-            else:
-                print(f"CASE {_name} PASS must")
-        except Exception as _e:
-            _failed += 1
-            print(f"CASE {_name} FAIL must")
-            print(f"  {type(_e).__name__}: {_e}")
-        else:
-            print(f"CASE {_name} PASS must")
-    _sys.exit(1 if _failed else 0)
+    main()
