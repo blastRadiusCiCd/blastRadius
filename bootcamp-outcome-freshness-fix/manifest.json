@@ -1,0 +1,21 @@
+{
+ "name": "bootcamp-outcome-freshness-fix",
+ "purpose": "Implements timestamp-based freshness verification when resolving bootcamp outcomes for backlog jobs. It compares REGISTRY promotion timestamps and FAILURE.md modification times against the exact moment a job entered boot-camp (60s tolerance, attempt-time correlation, newest first) to ensure each build attempt receives its own verdict. This replaces repeated manual diagnosis and patching of stale-outcome parks in the consumer.",
+ "entry": "main.py",
+ "invoke": "python3 main.py",
+ "inputs": [
+  "backlog job history entries (with boot-camp transition timestamps)",
+  "REGISTRY.json promotion records",
+  "bootcamp/failed/*/FAILURE.md mtimes",
+  "toolshop_backlog.py consumer implementation"
+ ],
+ "outputs": [
+  "correct job status transitions (promoted/parked) based on fresh verdicts only",
+  "freshness analysis report written at runtime"
+ ],
+ "author_seat": "grok",
+ "replaces": "repeated manual fix passes for bootcamp-outcome-freshness-fix",
+ "destinations": [
+  "phone"
+ ]
+}
