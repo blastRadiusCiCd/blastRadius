@@ -1,0 +1,13 @@
+{
+ "name": "tsb-g14dr2",
+ "purpose": "Ingests boot camp rejection reports from the feeder queue for maintenance-rework jobs, identifies common violations of the fingerprint and born-terminable standards, and assembles a corrected tool tree using the exact candidate templates, sterile notes, and neutral actor/executor/session vocabulary. It replaces repeated manual maintenance-rework passes on the same rejection class.",
+ "entry": "main.py",
+ "invoke": "python3 main.py",
+ "inputs": "boot camp rejection report containing episode identifier, gate failure reasons, and candidate charter text",
+ "outputs": "rework report file recording neutralized violations plus the complete corrected tool tree",
+ "author_seat": "grok",
+ "replaces": "repeated maintenance-rework passes on boot-camp-rejected tsb-g14dr2 candidates",
+ "destinations": [
+  "phone"
+ ]
+}
