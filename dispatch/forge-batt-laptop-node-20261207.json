@@ -1,0 +1,5 @@
+{
+  "job_id": "forge-batt-laptop-node-20261207",
+  "script": "jobs/battery-laptop-node.py",
+  "nonce": "1-2026-12-07T02:21:03+00:00"
+}
