@@ -1,0 +1,57 @@
+{
+  "tool": "bootcamp-outcome-freshness-fix",
+  "version": 1,
+  "inventory_classes": [
+    "FleetToolPhoneHooks"
+  ],
+  "artifacts": [
+    {
+      "id": "tool-tree",
+      "kind": "directory",
+      "path": "{toolshop}/bootcamp-outcome-freshness-fix",
+      "own": true,
+      "teardown": "remove",
+      "rebuild": {
+        "method": "payload"
+      },
+      "state_class": "disposable",
+      "note": "the tool's own payload tree"
+    },
+    {
+      "id": "registry-entry",
+      "kind": "shared_entry",
+      "path": "{toolshop}/REGISTRY.json",
+      "own": false,
+      "teardown": "leave-inert",
+      "rebuild": {
+        "method": "none"
+      },
+      "state_class": "rides_along",
+      "note": "the toolshop REGISTRY.json entry for this tool; owned by the promotion pipeline"
+    },
+    {
+      "id": "home-projection",
+      "kind": "directory",
+      "path": "{home}/workspace/toolshop/bootcamp-outcome-freshness-fix",
+      "own": false,
+      "teardown": "leave-inert",
+      "rebuild": {
+        "method": "payload"
+      },
+      "state_class": "rides_along",
+      "note": "home-node projection of the tool tree, delivered by factory sync"
+    },
+    {
+      "id": "freshness-report",
+      "kind": "file",
+      "path": "{toolshop}/bootcamp-outcome-freshness-fix/bootcamp-outcome-freshness-report.json",
+      "own": true,
+      "teardown": "remove",
+      "rebuild": {
+        "method": "recreate"
+      },
+      "state_class": "disposable",
+      "note": "freshness analysis report \u2014 output the tool writes at runtime. Declared as seed so archive round-trip preserves it"
+    }
+  ]
+}
