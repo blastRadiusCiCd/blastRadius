@@ -1,0 +1,13 @@
+{
+ "name": "grok-fix-empty-build-machinery",
+ "purpose": "Consolidates the empty-build root fix by providing criteria-loaded packet assembly that resolves and inlines operative code for any charter that names functions, methods, branches or target tools, tolerant section parsing that normalizes markdown decorations and code fences, and a materialization guard that performs exactly one automatic re-call on refusal or unparseable output before emitting a visible failure with failure class.",
+ "entry": "main.py",
+ "invoke": "python3 main.py",
+ "inputs": "job charters, model response text, workspace source trees",
+ "outputs": "guaranteed evidence packets, parsed file sections, materialization outcomes with guard logic",
+ "author_seat": "grok",
+ "replaces": "build_manifest, materialize, packet_evidence.collect_evidence and the strict FILE_RE",
+ "destinations": [
+  "phone"
+ ]
+}
