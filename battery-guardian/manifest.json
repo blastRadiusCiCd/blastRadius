@@ -1,12 +1,12 @@
 {
  "name": "battery-guardian",
- "purpose": "Provides a deterministic battery that exercises the real behaviour of the guardian production tool when present at its registered path, invokes it under a sandboxed HOME, and explicitly reports its absence when the tool does not exist. It replaces the previous self-referential battery pattern.",
+ "purpose": "the battery stages the carried production guardian.sh (TOOL:00000007@2:b13f3fb36b98a29c, resident on ymfm) into a fresh temp sandbox, rewrites only the WS line, creates the required guard stubs and daemon_health stub, runs it with --once under redirected HOME, verifies the shape-A log line, invocation records, sandbox isolation and hygiene; staging integrity is verified against staging-manifest.json on every run; it never passes on a missing-tool report",
  "entry": "main.py",
  "invoke": "python3 main.py",
- "inputs": "The guardian tool at its real production path under the toolshop and a sandboxed HOME environment for isolation testing",
- "outputs": "Stdout status report containing the guardian tool state or explicit absence notification together with any tool output",
+ "inputs": "the carried staged/guardian.sh and staging-manifest.json in its own tree; no other inputs",
+ "outputs": "the production tool's shape-A cycle line and invocation evidence on stdout; exit 0 only when the real behaviour verifies; all log output stays inside the temp sandbox",
  "author_seat": "grok",
- "replaces": "the previous self-referential battery pattern",
+ "replaces": "the earlier battery-guardian generations that asserted missing-tool behaviour or looked for main.py",
  "destinations": [
   "phone"
  ]
