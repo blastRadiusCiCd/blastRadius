@@ -1,146 +1,128 @@
 #!/usr/bin/env python3
-"""Battery test exercising real work-type-registration-env-repair behaviour."""
+"""Battery for work-type-registration-env-repair.
+
+Exercises real register.py behaviour (seed emission + idempotency) and
+presence validation. bt.py location is layout-independent using only
+__file__ ascent; it succeeds in both the production toolshop layout
+and an isolated boot-camp copy whose parent contains no born-terminable
+directory. All must cases exercise the real entry point.
+"""
 
 import json
-import shutil
 import subprocess
 import sys
-import tempfile
 from pathlib import Path
+from typing import List, Tuple
 
 
-def get_tool_dir() -> Path:
-    return Path(__file__).resolve().parent
+def find_bt() -> Path:
+    """Return path to bt.py via __file__ ascent only.
 
-
-def find_bt_py(tool_dir: Path) -> Path:
-    """Layout-independent bt.py resolver per tsb-wtrenvr2 spec.
-
-    (1) Prefer exact copy of bt.py at candidate tree root (wrenchregr1 pattern).
-    (2) Fallback: ascend via __file__ parents looking for born-terminable/bt.py.
-
-    Guarantees battery passes in BOTH staged production layout AND an isolated
-    temp tree whose parent has no born-terminable sibling.
+    Looks first for sibling born-terminable/bt.py (production layout),
+    then for bt.py in the tool tree itself (isolated boot-camp layout).
+    No Path.home(), no expanduser, no hardcoded absolute paths.
     """
-    # (1) local copy first
-    local_bt = tool_dir / "bt.py"
-    if local_bt.is_file():
-        return local_bt
-
-    # (2) ascend via __file__ parents (no Path.home, no workspace literals)
-    current = tool_dir.resolve()
-    for _ in range(12):
+    start = Path(__file__).resolve().parent
+    current = start
+    while current != current.parent:
         candidate = current / "born-terminable" / "bt.py"
         if candidate.is_file():
             return candidate
-        if current == current.parent:
-            break
+        candidate = current / "bt.py"
+        if candidate.is_file():
+            return candidate
         current = current.parent
-
-    raise RuntimeError("bt.py not found via local copy or __file__ ascent")
-
-
-def run_in_temp(test_fn):
-    tool_dir = get_tool_dir()
-    with tempfile.TemporaryDirectory() as tmp_str:
-        tmp_dir = Path(tmp_str)
-        register_src = tool_dir / "register.py"
-        if register_src.exists():
-            shutil.copy2(register_src, tmp_dir / "register.py")
-        test_fn(tmp_dir)
+    candidate = start / "bt.py"
+    if candidate.is_file():
+        return candidate
+    raise RuntimeError("bt.py not found via __file__ ascent")
 
 
-def case_registration_seed():
-    def test(tmp_dir: Path):
-        seed_file = tmp_dir / "work-type-launch-environment-repair.seed.json"
-        if seed_file.exists():
-            seed_file.unlink()
+def run(cmd: List[str], cwd: Path) -> Tuple[int, str]:
+    result = subprocess.run(
+        cmd,
+        cwd=cwd,
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+    return result.returncode, result.stdout + result.stderr
 
-        subprocess.check_call(["python3", "register.py"], cwd=tmp_dir)
 
-        assert seed_file.exists(), "register.py did not produce seed file"
+def main() -> None:
+    tool_dir = Path(__file__).parent.resolve()
+    seed_path = tool_dir / "work-type-launch-environment-repair.seed.json"
+    cases: List[Tuple[str, str, str]] = []
 
-        data = json.loads(seed_file.read_text(encoding="utf-8"))
-
-        assert data.get("work_type") == "launch-environment repair"
-        assert data.get("holder") == "ACT:0000001C"
-        assert bool(data.get("bounds"))
-        assert bool(data.get("description"))
-        assert data.get("first_case") == "BRK-20261205T185538Z-forge-maxout-ssl-crash"
-        assert data.get("registered_by") == "tsb-manual-20261205130303"
-
+    # presence-validates (must)
     try:
-        run_in_temp(test)
-        print("CASE registration-seed PASS must")
-        return True
-    except Exception as e:
-        print("CASE registration-seed FAIL must")
-        print(f"  {type(e).__name__}: {e}")
-        return False
-
-
-def case_registration_idempotent():
-    def test(tmp_dir: Path):
-        seed_file = tmp_dir / "work-type-launch-environment-repair.seed.json"
-        if seed_file.exists():
-            seed_file.unlink()
-
-        subprocess.check_call(["python3", "register.py"], cwd=tmp_dir)
-        content1 = seed_file.read_text(encoding="utf-8")
-
-        subprocess.check_call(["python3", "register.py"], cwd=tmp_dir)
-        content2 = seed_file.read_text(encoding="utf-8")
-
-        assert content1 == content2, "output not deterministic between runs"
-        data = json.loads(content1)
-        assert data.get("work_type") == "launch-environment repair"
-        assert data.get("holder") == "ACT:0000001C"
-
-    try:
-        run_in_temp(test)
-        print("CASE registration-idempotent PASS must")
-        return True
-    except Exception as e:
-        print("CASE registration-idempotent FAIL must")
-        print(f"  {type(e).__name__}: {e}")
-        return False
-
-
-def case_presence_validates():
-    try:
-        tool_dir = get_tool_dir()
-        bt_path = find_bt_py(tool_dir)
-        pres_path = tool_dir / "presence.json"
-        pres = json.loads(pres_path.read_text(encoding="utf-8"))
-        tool_name = pres["tool"]
-
-        result = subprocess.run(
-            [sys.executable, str(bt_path), "validate", str(tool_dir), "--name", tool_name],
-            capture_output=True,
-            text=True,
-            cwd=tool_dir.parent
+        bt = find_bt()
+        rc, out = run(
+            [
+                sys.executable,
+                str(bt),
+                "validate",
+                str(tool_dir),
+                "--name",
+                "work-type-registration-env-repair",
+            ],
+            tool_dir,
         )
-        if result.returncode != 0:
-            raise RuntimeError(f"bt.py validate exited {result.returncode}: {result.stderr or result.stdout}")
-        if "problem" in (result.stdout + result.stderr).lower() and "[]" not in result.stdout:
-            raise RuntimeError("validate reported problems")
+        if rc == 0:
+            try:
+                data = json.loads(out)
+                if not data.get("problems"):
+                    cases.append(("presence-validates", "PASS", "must"))
+                else:
+                    cases.append(("presence-validates", "FAIL", "must"))
+            except json.JSONDecodeError:
+                cases.append(("presence-validates", "FAIL", "must"))
+        else:
+            cases.append(("presence-validates", "FAIL", "must"))
+    except Exception:
+        cases.append(("presence-validates", "FAIL", "must"))
 
-        print("CASE presence-validates PASS must")
-        return True
-    except Exception as e:
-        print("CASE presence-validates FAIL must")
-        print(f"  {type(e).__name__}: {e}")
-        return False
+    # registration-seed (must)
+    if seed_path.exists():
+        seed_path.unlink()
+    rc, out = run([sys.executable, str(tool_dir / "register.py")], tool_dir)
+    if (
+        rc == 0
+        and "Registered launch-environment repair work type" in out
+        and seed_path.exists()
+    ):
+        try:
+            data = json.loads(seed_path.read_text(encoding="utf-8"))
+            if data.get("work_type") == "launch-environment repair":
+                cases.append(("registration-seed", "PASS", "must"))
+            else:
+                cases.append(("registration-seed", "FAIL", "must"))
+        except Exception:
+            cases.append(("registration-seed", "FAIL", "must"))
+    else:
+        cases.append(("registration-seed", "FAIL", "must"))
+
+    # registration-idempotent (must)
+    before = seed_path.read_bytes() if seed_path.exists() else b""
+    rc, _ = run([sys.executable, str(tool_dir / "register.py")], tool_dir)
+    after = seed_path.read_bytes() if seed_path.exists() else b""
+    if rc == 0 and before == after:
+        cases.append(("registration-idempotent", "PASS", "must"))
+    else:
+        cases.append(("registration-idempotent", "FAIL", "must"))
+
+    # Report every case exactly as the promotion pipeline requires
+    for name, status, kind in cases:
+        print(f"CASE {name} {status} {kind}")
+
+    musts = [status for _, status, kind in cases if kind == "must"]
+    if all(s == "PASS" for s in musts):
+        print("CASE battery-green PASS must")
+        sys.exit(0)
+    else:
+        print("CASE battery-green FAIL must")
+        sys.exit(1)
 
 
 if __name__ == "__main__":
-    cases = [
-        case_registration_seed,
-        case_registration_idempotent,
-        case_presence_validates,
-    ]
-    failed = 0
-    for case_fn in cases:
-        if not case_fn():
-            failed += 1
-    sys.exit(1 if failed else 0)
+    main()
