@@ -1,0 +1,9 @@
+{
+  "source_host": "ymfm",
+  "staged_date": "2026-12-06",
+  "log_registrar": {
+    "log_registrar.py": "d78b79d363f198a73fe9eb147ac1f1ce943fd3aa91ebd40105bc3bcb15644f1d",
+    "shape_migrate.py": "451d98cdeb40d496be9e34af616326a489c28949c8f15f70f87bdc303f27f642"
+  },
+  "note": "hashes verified identical on ymfm and phone; renewed 2026-12-06 per G-40"
+}
