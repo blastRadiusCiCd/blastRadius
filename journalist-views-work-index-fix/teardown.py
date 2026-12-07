@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""teardown wrapper for journalist-views-work-index-fix — thin wrapper over bt.py"""
-
+"""Born-Terminable teardown for journalist-views-work-index-fix — thin wrapper over bt.py."""
+import subprocess
 import sys
-from bt import teardown
+from pathlib import Path
 
 if __name__ == "__main__":
-    teardown("journalist-views-work-index-fix")
-    sys.exit(0)
+    here = Path(__file__).parent
+    bt_path = here / "bt.py"
+    sys.exit(subprocess.call([sys.executable, str(bt_path), "teardown"]))
