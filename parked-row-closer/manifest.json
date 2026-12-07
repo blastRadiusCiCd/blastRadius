@@ -1,0 +1,13 @@
+{
+ "name": "parked-row-closer",
+ "purpose": "Closes planted stale parked rows in the backlog for tools promoted to production in REGISTRY.json by appending a parked->promoted transition via the toolshop_backlog library with the registry promotion as evidence. The tool is idempotent on re-run and makes zero edits to the library.",
+ "entry": "main.py",
+ "invoke": "python3 main.py",
+ "inputs": "REGISTRY.json containing branch entries with production status and the toolshop backlog containing parked job rows",
+ "outputs": "Backlog transition records marking promoted tools as promoted via the append_job library path",
+ "author_seat": "grok",
+ "replaces": "the repeated pass shape with 0/4 battery must-cases green",
+ "destinations": [
+  "phone"
+ ]
+}
