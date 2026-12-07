@@ -1,0 +1,12 @@
+{
+  "tool": "bootcamp-outcome-freshness-fix",
+  "generated_at": "2026-12-07T06:21:15",
+  "stale_verdicts_detected": 0,
+  "status": "clean",
+  "note": "freshness verified using job entry timestamps",
+  "correlation_method": "attempt_time",
+  "skew_tolerance_seconds": 60,
+  "ordering": "newest_first",
+  "freshness_checks_performed": 2,
+  "logic_version": "1.0"
+}
