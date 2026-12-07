@@ -1,0 +1,5 @@
+{
+  "job_id": "forge-batt-conductor-20261207",
+  "script": "jobs/battery-conductor.py",
+  "nonce": "1-2026-12-07T02:14:08+00:00"
+}
