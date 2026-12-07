@@ -1,14 +1,20 @@
 #!/usr/bin/env python3
-"""Thin wrapper over the born-terminable engine (bt.py)."""
-
+"""Born-Terminable rebuild for repscan-groq-check-transport-error — thin wrapper over the
+one engine (toolshop/born-terminable/bt.py). Restores exactly what
+presence.json declares, from the payload tree; see
+born-terminable-STANDARD.md."""
+import os
 import subprocess
 import sys
-from pathlib import Path
+
+if os.environ.get("BT_ROOT"):
+    BT = os.path.join(os.environ["BT_ROOT"],
+                      "workspace/toolshop/born-terminable/bt.py")
+else:
+    BT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                      "born-terminable",
+                      "bt.py")
 
 if __name__ == "__main__":
-    here = Path(__file__).resolve().parent
-    bt = here.parent / "born-terminable" / "bt.py"
-    if not bt.is_file():
-        bt = Path.home() / "workspace" / "toolshop" / "born-terminable" / "bt.py"
-    r = subprocess.run([sys.executable, str(bt), "rebuild", str(here)])
-    sys.exit(r.returncode)
+    here = os.path.dirname(os.path.abspath(__file__))
+    sys.exit(subprocess.call([sys.executable, BT, "rebuild", here]))
