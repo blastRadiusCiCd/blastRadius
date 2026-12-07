@@ -2,7 +2,7 @@
 """Deterministic false-stop classifier for repetition scanner streams.
 
 Reads a JSON object from stdin and emits a classification object to stdout.
-Uses only stdlib. Implements stable heuristics derived from observed
+Uses only stdlib. Implements stable heuristics derived from observed Phoenix
 classification patterns.
 """
 import sys
@@ -59,13 +59,18 @@ def classify_false_stop(data: Dict[str, Any]) -> Dict[str, Any]:
 
 if __name__ == "__main__":
     try:
-        input_data = json.load(sys.stdin)
+        if sys.stdin.isatty():
+            input_data = {}
+        else:
+            input_data = json.load(sys.stdin)
         result = classify_false_stop(input_data)
         print(json.dumps(result, indent=2))
     except Exception as e:
         print(json.dumps({
             "is_false_stop": False,
             "confidence": 0.0,
-            "reason": f"Classifier error: {str(e)}"
-        }, indent=2), file=sys.stderr)
+            "reason": f"Classifier error: {str(e)}",
+            "repetition_score": 0.0,
+            "stop_reason": "unknown"
+        }, indent=2))
         sys.exit(1)
