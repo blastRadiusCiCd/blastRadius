@@ -2,13 +2,13 @@
  "tool": "arch-index-gitops",
  "version": 1,
  "inventory_classes": [
-  "FleetToolPhoneHooks"
+  "ArchIndexGitOps"
  ],
  "artifacts": [
   {
    "id": "tool-tree",
    "kind": "directory",
-   "note": "the tool's own payload tree (entry, battery.py, manifest.json, presence/teardown/rebuild wrappers); production copy is owned by the toolshop versions system, this manifest governs the mechanic's lifecycle",
+   "note": "the arch-index-gitops tool tree (main.py, battery.py, manifest.json, README.md, presence.json, teardown.py, rebuild.py). Production copy owned by toolshop versions system; this manifest governs lifecycle.",
    "own": true,
    "path": "{toolshop}/arch-index-gitops",
    "rebuild": {
@@ -18,28 +18,27 @@
    "teardown": "remove"
   },
   {
-   "id": "registry-entry",
-   "kind": "shared_entry",
-   "note": "the toolshop REGISTRY.json entry for this tool; owned by the promotion pipeline, never hand-edited or torn down by this tool",
-   "own": false,
-   "path": "{toolshop}/REGISTRY.json",
-   "rebuild": {
-    "method": "none"
-   },
-   "state_class": "rides_along",
-   "teardown": "leave-inert"
-  },
-  {
-   "id": "pycache",
-   "kind": "directory",
-   "note": "interpreter residue under the tool tree; swept by pattern at teardown",
+   "id": "claim-index",
+   "kind": "file",
+   "note": "GitOps-managed architecture claim index",
    "own": true,
-   "path": "{toolshop}/arch-index-gitops/__pycache__",
+   "path": "{workspace}/index/claim-index.json",
    "rebuild": {
     "method": "recreate"
    },
-   "residue": true,
-   "state_class": "disposable",
+   "state_class": "rides_along",
+   "teardown": "remove"
+  },
+  {
+   "id": "drift-report",
+   "kind": "file",
+   "note": "associated drift detection report",
+   "own": true,
+   "path": "{workspace}/index/drift-report.txt",
+   "rebuild": {
+    "method": "recreate"
+   },
+   "state_class": "rides_along",
    "teardown": "remove"
   }
  ]
