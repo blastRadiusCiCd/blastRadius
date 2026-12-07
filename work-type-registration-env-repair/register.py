@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Register launch-environment repair work type as a seed entry for the work type index.
 
-Implements Robb ruling 2026-12-05 exactly. Produces a deterministic seed artifact
-that the index build (tsb-manual-20261204161857 + tsb-manual-20261204161907 lineage)
-will incorporate as a founding row. No live recording occurs before the index exists.
+Implements the deterministic registration contract. Produces a seed artifact
+that the index build will incorporate as a founding row. No live recording
+occurs before the index exists.
 """
 
 import json
@@ -20,7 +20,7 @@ def main() -> None:
         "bounds": "Values are taken ONLY from the recorded machine configuration (the feeder fix pattern: fill from the machine's own config, never invented). NO changes to any tool's own code — code defects stay on the evaluator -> build pipeline route.",
         "first_case": "BRK-20261205T185538Z-forge-maxout-ssl-crash",
         "grant_pattern": "grant-13",
-        "registered_by": "tsb-manual-20261205130303"
+        "registered_by": "work-type-registration-env-repair"
     }
 
     out_path = Path("work-type-launch-environment-repair.seed.json")
