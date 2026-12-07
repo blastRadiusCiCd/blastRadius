@@ -1,0 +1,123 @@
+{
+ "tool": "view-builder",
+ "version": 1,
+ "inventory_classes": [
+  "FleetToolPhoneHooks"
+ ],
+ "artifacts": [
+  {
+   "id": "tool-tree",
+   "kind": "directory",
+   "path": "{toolshop}/intake/view-builder",
+   "own": true,
+   "teardown": "remove",
+   "rebuild": {
+    "method": "payload"
+   },
+   "state_class": "disposable",
+   "note": "the tool's own payload tree"
+  },
+  {
+   "id": "registry-entry",
+   "kind": "shared_entry",
+   "path": "{toolshop}/REGISTRY.json",
+   "own": false,
+   "teardown": "leave-inert",
+   "rebuild": {
+    "method": "none"
+   },
+   "state_class": "rides_along",
+   "note": "the toolshop REGISTRY.json entry for this tool; owned by the promotion pipeline"
+  },
+  {
+   "id": "home-projection",
+   "kind": "directory",
+   "path": "{home}/workspace/toolshop/intake/view-builder",
+   "own": false,
+   "teardown": "leave-inert",
+   "rebuild": {
+    "method": "payload"
+   },
+   "state_class": "rides_along",
+   "note": "home-node projection of the tool tree, delivered by factory sync"
+  },
+  {
+   "id": "runtime-log",
+   "kind": "log",
+   "path": "{toolshop}/intake/view-builder/view-builder.log",
+   "own": true,
+   "teardown": "archive",
+   "archive_to": "{workspace}/archives/view-builder",
+   "rebuild": {
+    "method": "recreate"
+   },
+   "state_class": "archive_only",
+   "note": "runtime log \u2014 output the tool writes at runtime"
+  },
+  {
+   "id": "registration-request",
+   "kind": "file",
+   "path": "{workspace}/view-output/view-registration-request.json",
+   "own": true,
+   "teardown": "archive",
+   "archive_to": "{workspace}/archives/view-builder",
+   "rebuild": {
+    "method": "recreate"
+   },
+   "state_class": "archive_only",
+   "note": "registration request \u2014 output the tool writes at runtime"
+  },
+  {
+   "id": "parameter-records",
+   "kind": "file",
+   "path": "{workspace}/view-output/parameter-records.acl",
+   "own": true,
+   "teardown": "archive",
+   "archive_to": "{workspace}/archives/view-builder",
+   "rebuild": {
+    "method": "recreate"
+   },
+   "state_class": "archive_only",
+   "note": "parameter records \u2014 output the tool writes at runtime"
+  },
+  {
+   "id": "preview",
+   "kind": "file",
+   "path": "{workspace}/view-output/preview.txt",
+   "own": true,
+   "teardown": "archive",
+   "archive_to": "{workspace}/archives/view-builder",
+   "rebuild": {
+    "method": "recreate"
+   },
+   "state_class": "archive_only",
+   "note": "view preview \u2014 output the tool writes at runtime"
+  },
+  {
+   "id": "delivery-handoff",
+   "kind": "file",
+   "path": "{workspace}/view-output/delivery-handoff.json",
+   "own": true,
+   "teardown": "archive",
+   "archive_to": "{workspace}/archives/view-builder",
+   "rebuild": {
+    "method": "recreate"
+   },
+   "state_class": "archive_only",
+   "note": "delivery handoff \u2014 output the tool writes at runtime"
+  },
+  {
+   "id": "archive-residue",
+   "kind": "directory",
+   "path": "{workspace}/archives/view-builder.*",
+   "own": true,
+   "teardown": "remove",
+   "rebuild": {
+    "method": "none"
+   },
+   "state_class": "archive_only",
+   "note": "timestamped archive bundles produced by born-terminable",
+   "residue": true
+  }
+ ]
+}
