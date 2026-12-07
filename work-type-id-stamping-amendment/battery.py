@@ -85,15 +85,19 @@ def main() -> int:
 
     results = [run_test(case["name"], case["payload"]) for case in test_cases]
 
+    for result in results:
+        verdict = "PASS" if result["status"] == "passed" else "FAIL"
+        print(f"CASE {result['test']} {verdict} must")
+
     print(json.dumps(results, indent=2))
 
-    failures = 0
-    for r in results:
-        ok = r["status"] == "passed"
-        if not ok:
-            failures += 1
-        print(f"CASE {r['test']} {'PASS' if ok else 'FAIL'} must")
-    return 1 if failures else 0
+    failures = [r for r in results if r["status"] == "failed"]
+    if failures:
+        print(f"\n{len(failures)} battery test(s) failed.")
+        return 1
+
+    print("\nAll battery tests passed.")
+    return 0
 
 
 if __name__ == "__main__":
