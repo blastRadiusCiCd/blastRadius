@@ -1,6 +1,6 @@
 {
   "name": "repscan-false-stop-stream-classification",
-  "purpose": "Deterministically classifies whether a generation stop in a stream constitutes a false stop according to repetition-scanner heuristics, replacing the manual primary-actor activity pattern false-stop-stream-classification (433 occurrences).",
+  "purpose": "Deterministically classifies whether a generation stop in a stream constitutes a false stop according to repetition-scanner heuristics, replacing the manual Phoenix activity pattern false-stop-stream-classification (433 occurrences).",
   "entry": "classify.py",
   "invoke": ["python", "classify.py"],
   "inputs": {
@@ -35,6 +35,14 @@
       "reason": {
         "type": "string",
         "description": "Human-readable explanation of the classification decision."
+      },
+      "repetition_score": {
+        "type": "number",
+        "description": "Echoed input repetition score."
+      },
+      "stop_reason": {
+        "type": "string",
+        "description": "Echoed input stop reason."
       }
     }
   },
