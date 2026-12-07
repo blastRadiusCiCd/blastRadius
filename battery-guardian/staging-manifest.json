@@ -1,0 +1,11 @@
+{
+  "title": "Step 8 G-14 Remainder Staging Manifest",
+  "timestamp": "2026-12-06 18:30 CST",
+  "source_host": "ymfm",
+  "tool": "guardian",
+  "canonical_path": "~/workspace/toolshop/guardian/guardian.sh",
+  "tool_record_pin": "TOOL:00000007@2:b13f3fb36b98a29c",
+  "sha256": "73b2ebfee8380f955378849c1e8b61e4f98de94940d1ce538347fba9d5fd7e26",
+  "filename": "guardian.sh",
+  "verified": "identical both hosts"
+}
