@@ -1,14 +1,7 @@
 #!/usr/bin/env python3
-"""Thin wrapper over the born-terminable engine (bt.py)."""
+"""Thin wrapper over born-terminable for arch-index-gitops rebuild."""
 
-import subprocess
-import sys
-from pathlib import Path
+from toolshop.born_terminable.bt import rebuild
 
 if __name__ == "__main__":
-    here = Path(__file__).resolve().parent
-    bt = here.parent / "born-terminable" / "bt.py"
-    if not bt.is_file():
-        bt = Path.home() / "workspace" / "toolshop" / "born-terminable" / "bt.py"
-    r = subprocess.run([sys.executable, str(bt), "rebuild", str(here)])
-    sys.exit(r.returncode)
+    rebuild("arch-index-gitops")
