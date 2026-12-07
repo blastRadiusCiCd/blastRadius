@@ -1,0 +1,13 @@
+{
+ "name": "tsb-manual-20261205220629",
+ "purpose": "The tool consumes boot-camp rejection events staged by the gate harness and emits a complete gate-passing rework charter together with a structured log entry. It replaces the repeated maintenance-rework passes that previously handled every boot-camp-rejection of a manual candidate. The executor invokes it after a gate failure to drive the consumer deterministically through the born-terminable and fingerprint gates.",
+ "entry": "main.py",
+ "invoke": "python3 main.py",
+ "inputs": "boot-camp rejection report files staged by the gate harness in the feeder queue",
+ "outputs": "rework charter document and runtime log entry the consumer reads",
+ "author_seat": "grok",
+ "replaces": "the repeated maintenance-rework passes on boot-camp-rejected manual candidates",
+ "destinations": [
+  "phone"
+ ]
+}
