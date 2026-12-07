@@ -1,13 +1,11 @@
 {
- "name": "journalist-views-work-index-fix",
- "purpose": "Installs canonical views.py that folds work-core-index.acl (last-row-wins) joined to work-status-index.acl (WSTAT id->name) for status_group/status_of_item/how_many views, adds blocked status group per the defined mapping, and makes telemetry_history accept both msg=\"poll complete\" and msg=\"poll_complete\" formats from the live journalist log. All updates are performed via payload copy for the view implementation and append-only writes to the registered indexes. Replaces all prior non-deterministic manual index-fix passes.",
- "entry": "fix.py",
- "invoke": "python3 fix.py",
- "inputs": "canonical views.py payload next to the entry script, param-index.acl, view-index.acl, and aql_params.json working copy",
- "outputs": "updated views.py at target location, appended superseding rows in param-index.acl and view-index.acl, updated aql_params.json when present",
- "author_seat": "grok",
- "replaces": "repeated manual journalist views index fixes",
- "destinations": [
-  "phone"
- ]
+  "name": "journalist-views-work-index-fix",
+  "purpose": "Implements OBSERVABILITY-VIEW-FIX-SPEC.md (Robb order 2026-12-05 item 2). Replaces stale work-graph.jsonl reader and dead journalist.log reader in views.py with readers for the new work-core-index.acl (joined to work-status-index.acl) and live toolshop/journalist/journalist.log. Adds blocked status group per defined mapping, supersedes IDX:0000003B and the four VIEW rows through registered writers only. Keeps all other views byte-identical. Ships self-contained views.py for isolated battery testing. Generation 5 (tsb-manual-20261206234941 lineage; rework of gen4 tsb-manual-20261207023352): changes ONLY the views-py artifact rebuild.method from \"payload\" to \"recreate\". This satisfies BAR-REBUILD-PRESENCE and the bt.py do_rebuild/owned_present contract (payload was a proven no-op for this external path; recreate does mkdir+touch so the file exists after teardown). All other files byte-identical to GEN4. Packet self-test results: 1. views-py rebuild.method == \"recreate\" and no other presence change: PASS; 2. aql-params-json absent (BAR-PRESENCE-SHIPPED): PASS; 3. BAR-RE-SUB-ESCAPE holds (fix.py identical): PASS; 4. battery.py/bt.py/fix.py/views.py/teardown.py/rebuild.py byte-identical: PASS; 5. no banned patterns: PASS; 6. manifest complete with author_seat grok + destinations phone: PASS; 7. BAR-REBUILD-PRESENCE trace confirms recreate branch creates file: PASS.",
+  "entry": "fix.py",
+  "invoke": "python3 fix.py",
+  "inputs": ["work-core-index.acl and work-status-index.acl (system indexes), live toolshop/journalist/journalist.log, current views.py/param-index.acl/view-index.acl, optional external aql_params.json working copy (synced only when present)"],
+  "outputs": ["updated views.py using new core index and live log, appended superseding rows to param-index.acl and view-index.acl, optional STATUS_GROUPS.default synchronization in aql_params.json if present"],
+  "author_seat": "grok",
+  "replaces": "tsb-manual-20261207023352",
+  "destinations": ["phone"]
 }
