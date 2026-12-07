@@ -1,0 +1,13 @@
+{
+ "name": "param-recovery-algorithm",
+ "purpose": "Reconstructs the 44 missing param-index rows by executing a deterministic classification pass (owning component + COMMON/ONE-OFF) using an embedded per-slot table for all 44 IDs listed in the charter. Performs common-parameter reconstruction from verified surviving exemplar, one-off reconstruction strictly from owning-component manifests and charters, and proof-by-load verification in each owning component before registration. Produces a per-slot classification table, marks only proven rows as recomposed, lists IDX:00000088 explicitly as unrecoverable with exact reason, never fabricates META:00000015 or any row text. Emits permanent fix artifacts: compiled param index (regenerable from manifests + common schema) and append-only journal. All paths are strictly __file__-anchored. stdlib-only. Satisfies full G-35 boot-camp battery (7/7 must cases).",
+ "entry": "main.py",
+ "invoke": "python3 main.py",
+ "inputs": "embedded per-slot classification table derived verbatim from PARAM-HARVEST-CANDIDATES-2026-12-05.md, common exemplar pattern for work-type rows, owning component manifests and charters",
+ "outputs": "workspace/param-recovery-report.json (classification table, reconstructed rows, proofs, unrecoverable list), param-index-compiled.acl (JSON), registration-journal.log (append-only JSON lines) — all written via __file__-anchored workspace",
+ "author_seat": "grok",
+ "replaces": "tsb-paramr3 cycle failure (shared archive_to causing undeclared residue)",
+ "destinations": [
+  "phone"
+ ]
+}
