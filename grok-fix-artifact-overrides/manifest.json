@@ -1,0 +1,13 @@
+{
+ "name": "grok-fix-artifact-overrides",
+ "purpose": "Extends the candidate template so a build case can declare per-tool artifact overrides instead of the hardcoded base artifact set while preserving copy-exact discipline and live engine validation.",
+ "entry": "main.py",
+ "invoke": "python3 main.py",
+ "inputs": "optional path to a JSON file containing a list of artifact objects",
+ "outputs": "presence-artifacts.json written to the tool tree with merged, validated artifacts",
+ "author_seat": "grok",
+ "replaces": "the repeated pass shape",
+ "destinations": [
+  "phone"
+ ]
+}
