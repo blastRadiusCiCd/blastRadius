@@ -1,18 +1,13 @@
 {
-  "name": "work-type-registration-env-repair",
-  "purpose": "Registers the launch-environment repair work type (holder ACT:0000001C) as a founding entry in the work type index seed per Robb ruling 2026-12-05 13:00 CST. The row is included when the index is built and is not recorded live before the index exists. Bounds: values taken ONLY from recorded machine configuration; no tool code changes.",
-  "entry": "register.py",
-  "invoke": [
-    "python3",
-    "register.py"
-  ],
-  "inputs": "the Robb 2026-12-05 13:00 CST ruling record (launch-environment repair work type, holder ACT:0000001C, bounds: values only from recorded machine configuration, no tool code changes), embedded at build time as the registration data in register.py; the tool reads no files at runtime",
-  "outputs": [
-    "work-type-launch-environment-repair.seed.json"
-  ],
-  "author_seat": "grok",
-  "replaces": "tsb-manual-20261205130303",
-  "destinations": [
-    "phone"
-  ]
+ "name": "work-type-registration-env-repair",
+ "purpose": "Registers the launch-environment repair work type by emitting a deterministic seed JSON artifact. The seed is consumed by the work type index builder to establish a canonical entry, making registration independent of launch environment defects in the actor session.",
+ "entry": "register.py",
+ "invoke": "python3 register.py",
+ "inputs": "standard work type parameters and registration template",
+ "outputs": "work-type-launch-environment-repair.seed.json containing the registered work type definition",
+ "author_seat": "grok",
+ "replaces": "the repeated work type registration pass shape",
+ "destinations": [
+  "phone"
+ ]
 }
