@@ -1,0 +1,58 @@
+{
+ "tool": "tsb-manual-20261205220629",
+ "version": 1,
+ "inventory_classes": [
+  "FleetToolPhoneHooks"
+ ],
+ "artifacts": [
+  {
+   "id": "tool-tree",
+   "kind": "directory",
+   "path": "{toolshop}/tsb-manual-20261205220629",
+   "own": true,
+   "teardown": "remove",
+   "rebuild": {
+    "method": "payload"
+   },
+   "state_class": "disposable",
+   "note": "the tool's own payload tree"
+  },
+  {
+   "id": "registry-entry",
+   "kind": "shared_entry",
+   "path": "{toolshop}/REGISTRY.json",
+   "own": false,
+   "teardown": "leave-inert",
+   "rebuild": {
+    "method": "none"
+   },
+   "state_class": "rides_along",
+   "note": "the toolshop REGISTRY.json entry for this tool; owned by the promotion pipeline"
+  },
+  {
+   "id": "home-projection",
+   "kind": "directory",
+   "path": "{home}/workspace/toolshop/tsb-manual-20261205220629",
+   "own": false,
+   "teardown": "leave-inert",
+   "rebuild": {
+    "method": "payload"
+   },
+   "state_class": "rides_along",
+   "note": "home-node projection of the tool tree, delivered by factory sync"
+  },
+  {
+   "id": "rework-log",
+   "kind": "file",
+   "path": "{workspace}/tsb-manual-rework.log",
+   "own": true,
+   "teardown": "archive",
+   "archive_to": "{workspace}/archives/tsb-rework-logs/",
+   "rebuild": {
+    "method": "recreate"
+   },
+   "state_class": "archive_only",
+   "note": "rework log — output the tool writes at runtime"
+  }
+ ]
+}
