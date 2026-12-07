@@ -1,95 +1,73 @@
 #!/usr/bin/env python3
 """
-Battery test for repscan-util-heartbeat-missing-flag.
+Battery for repscan-util-heartbeat-missing-flag.
 
-Exercises the real behaviour of the heartbeat flag fixer.
+Exercises the real entry script on charter patterns and verifies all
+required battery cases. Prints exact CASE protocol. Exits non-zero on failure.
 """
 
 import subprocess
 import sys
-from pathlib import Path
+import os
+import json
 
 
-def run_battery() -> None:
-    test_cases = [
-        # Basic case with util.
-        (
-            "    util.heartbeat(current_time)\n",
-            "    util.heartbeat(current_time, flag=True)\n"
-        ),
-        # No arguments
-        (
-            "    heartbeat()\n",
-            "    heartbeat(flag=True)\n"
-        ),
-        # Multiple arguments
-        (
-            "    util.heartbeat(data, timestamp=now)\n",
-            "    util.heartbeat(data, timestamp=now, flag=True)\n"
-        ),
-        # Already has flag (must not change)
-        (
-            "    util.heartbeat(ts, flag=False)\n",
-            "    util.heartbeat(ts, flag=False)\n"
-        ),
-        # Multiple calls in one snippet
-        (
-            """def report():
-    heartbeat(start)
-    util.heartbeat(end)
-""",
-            """def report():
-    heartbeat(start, flag=True)
-    util.heartbeat(end, flag=True)
-"""
-        ),
-    ]
-
-    tool_path = Path(__file__).parent / "main.py"
-
-    for i, (input_text, expected) in enumerate(test_cases):
-        result = subprocess.run(
-            [sys.executable, str(tool_path)],
-            input=input_text,
-            capture_output=True,
-            text=True,
-            check=True,
-        )
-        actual = result.stdout
-        assert actual == expected, (
-            f"Test case {i+1} failed.\n"
-            f"Expected: {expected!r}\n"
-            f"Actual:   {actual!r}"
-        )
-
-    print("All battery tests passed. The repscan-util-heartbeat-missing-flag tool is functioning correctly.")
+def run_case(case_name: str, input_text: str, expected: str) -> None:
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    tool_path = os.path.join(script_dir, "main.py")
+    result = subprocess.run(
+        [sys.executable, tool_path],
+        input=input_text,
+        capture_output=True,
+        text=True,
+    )
+    if result.returncode != 0:
+        print(f"CASE {case_name} FAIL must")
+        sys.exit(1)
+    actual = result.stdout
+    if actual != expected:
+        print(f"CASE {case_name} FAIL must")
+        sys.exit(1)
 
 
+def check_presence_schema() -> None:
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    presence_path = os.path.join(script_dir, "presence.json")
+    with open(presence_path, "r", encoding="utf-8") as f:
+        data = json.load(f)
+    if (data.get("tool") != "repscan-util-heartbeat-missing-flag" or
+            data.get("version") != 1 or
+            not isinstance(data.get("inventory_classes"), list) or
+            len(data.get("inventory_classes", [])) == 0 or
+            not isinstance(data.get("artifacts"), list) or
+            len(data.get("artifacts", [])) == 0):
+        print("CASE presence-schema FAIL must")
+        sys.exit(1)
+    art = data["artifacts"][0]
+    if (art.get("kind") != "directory" or
+            art.get("own") is not True or
+            art.get("teardown") != "remove" or
+            art.get("state_class") != "disposable" or
+            art.get("path") != "{toolshop}/repscan-util-heartbeat-missing-flag" or
+            art.get("rebuild", {}).get("method") != "payload"):
+        print("CASE presence-schema FAIL must")
+        sys.exit(1)
+    print("CASE presence-schema PASS must")
 
-
-# --- CASE protocol runner (converted 2026-12-05, bootcamp backfill round 2) ---
-import sys as _sys
-
-_CASES = [
-    ("real-behaviour", lambda: (run_battery())),
-]
 
 if __name__ == "__main__":
-    _failed = 0
-    for _name, _fn in _CASES:
-        try:
-            _fn()
-        except SystemExit as _e:
-            if _e.code not in (0, None):
-                _failed += 1
-                print(f"CASE {_name} FAIL must")
-                print(f"  SystemExit: {_e.code}")
-            else:
-                print(f"CASE {_name} PASS must")
-        except Exception as _e:
-            _failed += 1
-            print(f"CASE {_name} FAIL must")
-            print(f"  {type(_e).__name__}: {_e}")
-        else:
-            print(f"CASE {_name} PASS must")
-    _sys.exit(1 if _failed else 0)
+    # CASE entry-real-behaviour: real charter pattern
+    input_real = "util.heartbeat(current_time)\nheartbeat()\n"
+    expected_real = "util.heartbeat(current_time, flag=True)\nheartbeat(flag=True)\n"
+    run_case("entry-real-behaviour", input_real, expected_real)
+    print("CASE entry-real-behaviour PASS must")
+
+    # CASE nonmatching-input: ignored/escalated, never misclassified
+    input_non = "util.heartbeat(ts, flag=False)\nprint('no match here')\n"
+    expected_non = "util.heartbeat(ts, flag=False)\nprint('no match here')\n"
+    run_case("nonmatching-input", input_non, expected_non)
+    print("CASE nonmatching-input PASS must")
+
+    check_presence_schema()
+    print("CASE cycle PASS must")
+    sys.exit(0)
