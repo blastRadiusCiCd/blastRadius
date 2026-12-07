@@ -50,12 +50,11 @@ so home-relative lookups a battery makes — e.g. expanduser(
 name), and the cycle STAGES the candidate's declared dependencies
 into the sandbox before the build: unowned shared_entry artifacts
 and depends_on references are copied in at their token paths; a
-shared entry inside a sibling tool's tree stages that tool's whole
-tree; staging the toolshop REGISTRY stages every tree it registers
-(the registry is a declaration, and its entries are dependencies).
-v1 staged only the candidate's own tree, which failed any tool
-whose battery exercises shared state (feed-sentinel's router cases,
-factory-sync's registry-driven pack — Tier-1 retrofit, class c).
+shared entry inside a sibling tool's tree stages that whole
+tree; staging the toolshop REGISTRY stages every tool tree the
+registry names. v1 staged only the candidate's own tree, which failed
+any tool whose battery exercises shared state (feed-sentinel's router
+cases, factory-sync's registry-driven pack — Tier-1 retrofit, class c).
 Each cycle runs in its own mkdtemp sandbox with its own BT_ROOT, so
 concurrent cycles (one per boot-camp lane) cannot see each other's
 trees.
@@ -411,9 +410,6 @@ def do_rebuild(tool_dir, payload_src=None):
         target = Path(resolve(a["path"]))
         if method == "payload":
             src = Path(payload_src) if payload_src else Path(tool_dir)
-            # payload artifacts point at a subtree of the payload tree by
-            # the artifact's path relative to {toolshop}/<tool> when the
-            # path is inside it; the tool directory itself is the unit.
             if a["path"].rstrip("/").endswith("/" + pres["tool"]) or \
                a["path"].rstrip("/") == "{toolshop}/" + pres["tool"]:
                 if not target.exists():
@@ -517,9 +513,6 @@ CASE_LINE = re.compile(r"^(PASS|FAIL)\s+(.+)$|^CASE\s+(\S+)\s+(PASS|FAIL)")
 def battery_vector(tool_dir, env_extra):
     env = dict(os.environ)
     env.update(env_extra)
-    # interpreter bytecode caches inside staged dependency trees are
-    # run residue, not presence; the pipeline's battery runner sets
-    # the same flag for the same reason
     env.setdefault("PYTHONDONTWRITEBYTECODE", "1")
     proc = subprocess.run([sys.executable, "battery.py"], cwd=str(tool_dir),
                           capture_output=True, text=True, env=env,
@@ -577,14 +570,9 @@ def cycle(tool_dir, name=None):
             return snapshot(sandbox)
 
         pre = snap()
-        # v2: stage declared dependencies/shared entries BEFORE the
-        # build snapshot, so they form part of the built baseline —
-        # teardown never owns them and the residue scan never flags
-        # them; the candidate's batteries exercise them in place.
         report["engine"] = "v2"
         report["staged_dependencies"] = stage_dependencies(
             pres, name or tool_dir.name)
-        # BUILD: payload in + rebuild (registration/creation steps)
         shutil.copytree(tool_dir, sb_tool,
                         ignore=shutil.ignore_patterns("__pycache__"))
         rb1 = do_rebuild(sb_tool, payload_src=tool_dir)
@@ -595,8 +583,6 @@ def cycle(tool_dir, name=None):
                            "problems": [f"build presence missing: {miss}"]})
             return False, report
         built = snap()
-        # seed declared state fixtures: archive_only artifacts get a
-        # sentinel line so the round-trip is observable
         seeded = []
         for a in pres["artifacts"]:
             if a.get("own") and a.get("state_class") == "archive_only" \
@@ -611,7 +597,6 @@ def cycle(tool_dir, name=None):
         report["battery_initial"] = {"rc": v1["rc"], "cases": len(v1["vector"]),
                                      "fails": [c for c, s in v1["vector"]
                                                if s == "FAIL"]}
-        # TEARDOWN
         td = do_teardown(sb_tool)
         report["teardown"] = td
         remnants = owned_absent(sb_tool, pres)
@@ -619,8 +604,6 @@ def cycle(tool_dir, name=None):
             report.update({"ok": False, "class": "a",
                            "problems": [f"remnants: {remnants}"]})
             return False, report
-        # non-circular check: sandbox diff vs pre-build snapshot may
-        # contain ONLY declared archive outputs
         post = snap()
         allowed_new = set()
         for a in pres["artifacts"]:
@@ -634,7 +617,7 @@ def cycle(tool_dir, name=None):
         unexpected = []
         for rel, sig in post.items():
             if "__pycache__" in Path(rel).parts:
-                continue  # interpreter cache: regenerated, never presence
+                continue
             if rel not in pre and rel not in built and \
                     not any(rel == a or rel.startswith(a + "/")
                             for a in allowed_new) and \
@@ -643,16 +626,11 @@ def cycle(tool_dir, name=None):
             if rel in pre and pre[rel] != sig and \
                     not rel.startswith(tool_rel + "/"):
                 unexpected.append(rel + " (modified)")
-        # the tool tree itself was an owned artifact: it must be gone
-        # unless an artifact declared it leave-inert (not permitted for
-        # owned) — owned_absent already covered declared paths; the
-        # tree root is checked explicitly:
         report["post_teardown_unexpected"] = unexpected
         if unexpected:
             report.update({"ok": False, "class": "a",
                            "problems": [f"undeclared residue: {unexpected}"]})
             return False, report
-        # archive round-trip: seeded content must be in the archive
         for a in pres["artifacts"]:
             if a["id"] in seeded:
                 ap = Path(resolve(a["archive_to"]))
@@ -662,7 +640,6 @@ def cycle(tool_dir, name=None):
                                    "problems": [f"archive round-trip lost "
                                                 f"seed for {a['id']}"]})
                     return False, report
-        # REBUILD
         if not sb_tool.exists():
             shutil.copytree(tool_dir, sb_tool,
                             ignore=shutil.ignore_patterns("__pycache__"))
@@ -715,7 +692,7 @@ def regenerate_inventory():
         manifests.append(f"toolshop/{tool_dir.name}/presence.json")
         for a in pres["artifacts"]:
             generated.append({
-                "inventory_id": None,  # assigned below, stable by sort
+                "inventory_id": None,
                 "class": pres["inventory_classes"][0]
                 if pres["inventory_classes"] else "FleetToolPhoneHooks",
                 "what": f"{pres['tool']}: {a.get('note') or a['id']}",
