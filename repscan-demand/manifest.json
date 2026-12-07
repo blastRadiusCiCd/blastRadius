@@ -1,0 +1,17 @@
+{
+ "name": "repscan-demand",
+ "purpose": "Consumes demands of kind=build with subject=None and fingerprint=None from the work index and projects them into a sheet. The sheet becomes the input to the representative scan stage of the work circuit. This tool makes the projection step deterministic and replaces the previous repeated ad-hoc pass.",
+ "entry": "main.py",
+ "invoke": "python3 main.py",
+ "inputs": [
+  "work index entries of kind=build where subject=None and fingerprint=None"
+ ],
+ "outputs": [
+  "{workspace}/sheets/repscan-demand/repscan-demand.json"
+ ],
+ "author_seat": "grok",
+ "replaces": "repeated kind=build subject=None fingerprint=None pass",
+ "destinations": [
+  "phone"
+ ]
+}
