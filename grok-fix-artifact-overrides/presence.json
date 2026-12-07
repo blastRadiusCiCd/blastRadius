@@ -1,0 +1,58 @@
+{
+ "tool": "grok-fix-artifact-overrides",
+ "version": 1,
+ "inventory_classes": [
+  "FleetToolPhoneHooks"
+ ],
+ "artifacts": [
+  {
+   "id": "presence-artifacts",
+   "kind": "file",
+   "path": "{toolshop}/grok-fix-artifact-overrides/presence-artifacts.json",
+   "own": true,
+   "teardown": "archive",
+   "archive_to": "{asn}/fleet/archive/presence-artifacts.json",
+   "rebuild": {
+    "method": "recreate"
+   },
+   "state_class": "archive_only",
+   "note": "presence artifacts — output the tool writes at runtime"
+  },
+  {
+   "id": "tool-tree",
+   "kind": "directory",
+   "path": "{toolshop}/grok-fix-artifact-overrides",
+   "own": true,
+   "teardown": "remove",
+   "rebuild": {
+    "method": "payload"
+   },
+   "state_class": "disposable",
+   "note": "the tool's own payload tree"
+  },
+  {
+   "id": "registry-entry",
+   "kind": "shared_entry",
+   "path": "{toolshop}/REGISTRY.json",
+   "own": false,
+   "teardown": "leave-inert",
+   "rebuild": {
+    "method": "none"
+   },
+   "state_class": "rides_along",
+   "note": "the toolshop REGISTRY.json entry for this tool; owned by the promotion pipeline"
+  },
+  {
+   "id": "home-projection",
+   "kind": "directory",
+   "path": "{home}/workspace/toolshop/grok-fix-artifact-overrides",
+   "own": false,
+   "teardown": "leave-inert",
+   "rebuild": {
+    "method": "payload"
+   },
+   "state_class": "rides_along",
+   "note": "home-node projection of the tool tree, delivered by factory sync"
+  }
+ ]
+}
