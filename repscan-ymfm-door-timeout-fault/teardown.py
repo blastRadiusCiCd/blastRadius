@@ -1,14 +1,29 @@
 #!/usr/bin/env python3
-"""Thin wrapper over the born-terminable engine (bt.py)."""
-
+"""Born-Terminable teardown for repscan-ymfm-door-timeout-fault — thin wrapper over the
+one engine (bt.py). Removes exactly what presence.json declares as owned."""
+import os
 import subprocess
 import sys
-from pathlib import Path
+
+
+def locate_engine():
+    bt_root = os.environ.get("BT_ROOT")
+    if bt_root:
+        candidate = os.path.join(bt_root, "workspace", "toolshop", "born-terminable", "bt.py")
+        if os.path.exists(candidate):
+            return candidate
+    current = os.path.dirname(os.path.abspath(__file__))
+    for _ in range(8):
+        if os.path.basename(current) == "toolshop":
+            candidate = os.path.join(current, "born-terminable", "bt.py")
+            if os.path.exists(candidate):
+                return candidate
+        current = os.path.dirname(current)
+    print("ERROR: bt.py engine not found", file=sys.stderr)
+    sys.exit(1)
+
 
 if __name__ == "__main__":
-    here = Path(__file__).resolve().parent
-    bt = here.parent / "born-terminable" / "bt.py"
-    if not bt.is_file():
-        bt = Path.home() / "workspace" / "toolshop" / "born-terminable" / "bt.py"
-    r = subprocess.run([sys.executable, str(bt), "teardown", str(here)])
-    sys.exit(r.returncode)
+    bt = locate_engine()
+    here = os.path.dirname(os.path.abspath(__file__))
+    sys.exit(subprocess.call([sys.executable, bt, "teardown", here]))
