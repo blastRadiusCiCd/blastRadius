@@ -79,21 +79,24 @@ def build_sandbox(promoted=True) -> Path:
     return sandbox
 
 
-def run_tool(sandbox_root: Path) -> int:
+def run_tool(sandbox_root: Path, args=None):
+    if args is None:
+        args = []
     tool_dir = sandbox_root / "parked-row-closer"
     lib_dir = sandbox_root / "toolshop-backlog"
     env = {
         "PATH": os.environ.get("PATH", "/bin:/usr/bin"),
         "PYTHONPATH": str(lib_dir),
     }
+    cmd = [sys.executable, "main.py"] + args
     result = subprocess.run(
-        [sys.executable, "main.py"],
+        cmd,
         cwd=str(tool_dir),
         env=env,
         capture_output=True,
         text=True
     )
-    return result.returncode
+    return result.returncode, result.stdout.strip(), result.stderr.strip()
 
 
 def get_current_jobs(sandbox_root: Path):
@@ -122,7 +125,7 @@ print(json.dumps(jobs))
     return {}
 
 
-def setup_parked(sandbox_root: Path, job_id: str, tool_name: str):
+def setup_record(sandbox_root: Path, job_id: str, tool_name: str, initial_status: str, from_status: str = "new"):
     lib_dir = sandbox_root / "toolshop-backlog"
     env = {
         "PATH": os.environ.get("PATH", "/bin:/usr/bin"),
@@ -132,11 +135,11 @@ def setup_parked(sandbox_root: Path, job_id: str, tool_name: str):
 record = {{
     "job_id": "{job_id}",
     "tool_name": "{tool_name}",
-    "status": "parked",
+    "status": "{initial_status}",
     "priority": 10,
     "history": []
 }}
-toolshop_backlog.append_job(record, "new", "parked", "fixture parked row")
+toolshop_backlog.append_job(record, "{from_status}", "{initial_status}", "fixture setup")
 """
     subprocess.run(
         [sys.executable, "-c", code],
@@ -147,70 +150,169 @@ toolshop_backlog.append_job(record, "new", "parked", "fixture parked row")
     )
 
 
-def case_real_closure():
+def create_allowlist(sandbox_root: Path, job_ids, filename="allow.txt"):
+    tool_dir = sandbox_root / "parked-row-closer"
+    allow_path = tool_dir / filename
+    content = "\n".join(job_ids)
+    allow_path.write_text(content)
+    return allow_path
+
+
+def case_allowlist_closure():
     sandbox_root = build_sandbox(promoted=True)
-    setup_parked(sandbox_root, "job-real-1", "test-tool")
-    rc = run_tool(sandbox_root)
+    setup_record(sandbox_root, "job-a", "test-tool", "parked")
+    setup_record(sandbox_root, "job-a2", "test-tool", "promoted")
+    create_allowlist(sandbox_root, ["job-a"])
+    rc, stdout, _ = run_tool(sandbox_root, ["allow.txt"])
     if rc != 0:
         return False
+    if "CLOSED job-a test-tool successor=job-a2" not in stdout:
+        return False
     jobs = get_current_jobs(sandbox_root)
-    record = jobs.get("job-real-1")
+    record = jobs.get("job-a")
     if not record or record.get("status") != "promoted":
         return False
     history = record.get("history", [])
-    return any(
-        isinstance(h, dict) and h.get("to") == "promoted" for h in history
-    )
+    promoted_count = sum(1 for h in history if isinstance(h, dict) and h.get("to") == "promoted")
+    if promoted_count != 1:
+        return False
+    return True
 
 
-def case_no_op():
-    sandbox_root = build_sandbox(promoted=False)
-    setup_parked(sandbox_root, "job-noop-1", "test-tool")
-    rc = run_tool(sandbox_root)
+def case_tierB_listed_skipped():
+    sandbox_root = build_sandbox(promoted=True)
+    setup_record(sandbox_root, "job-b", "test-tool", "parked")
+    create_allowlist(sandbox_root, ["job-b"])
+    rc, stdout, _ = run_tool(sandbox_root, ["allow.txt"])
+    if rc != 0:
+        return False
+    if "SKIP job-b no-promoted-successor-same-tool" not in stdout:
+        return False
+    jobs = get_current_jobs(sandbox_root)
+    record = jobs.get("job-b")
+    return record is not None and record.get("status") == "parked"
+
+
+def case_unlisted_untouched():
+    sandbox_root = build_sandbox(promoted=True)
+    setup_record(sandbox_root, "job-c", "test-tool", "parked")
+    setup_record(sandbox_root, "job-c2", "test-tool", "promoted")
+    create_allowlist(sandbox_root, ["job-x"])
+    rc, stdout, _ = run_tool(sandbox_root, ["allow.txt"])
+    if rc != 0:
+        return False
+    if "SKIP job-x unknown-job-id" not in stdout:
+        return False
+    if "CLOSED" in stdout or "job-c" in stdout:
+        return False
+    jobs = get_current_jobs(sandbox_root)
+    record = jobs.get("job-c")
+    return record is not None and record.get("status") == "parked"
+
+
+def case_no_allowlist_closes_nothing():
+    sandbox_root = build_sandbox(promoted=True)
+    setup_record(sandbox_root, "job-d", "test-tool", "parked")
+    setup_record(sandbox_root, "job-d2", "test-tool", "promoted")
+    rc, stdout, _ = run_tool(sandbox_root, [])
+    if rc != 0:
+        return False
+    if "NO ALLOW-LIST: closing nothing" not in stdout:
+        return False
+    jobs = get_current_jobs(sandbox_root)
+    record = jobs.get("job-d")
+    return record is not None and record.get("status") == "parked"
+
+
+def case_empty_allowlist_closes_nothing():
+    sandbox_root = build_sandbox(promoted=True)
+    setup_record(sandbox_root, "job-e", "test-tool", "parked")
+    setup_record(sandbox_root, "job-e2", "test-tool", "promoted")
+    create_allowlist(sandbox_root, [], "empty.txt")
+    rc, stdout, _ = run_tool(sandbox_root, ["empty.txt"])
     if rc != 0:
         return False
     jobs = get_current_jobs(sandbox_root)
-    record = jobs.get("job-noop-1")
-    return record and record.get("status") == "parked"
+    record = jobs.get("job-e")
+    return record is not None and record.get("status") == "parked"
 
 
 def case_idempotent_second_run():
     sandbox_root = build_sandbox(promoted=True)
-    setup_parked(sandbox_root, "job-idem-1", "test-tool")
-    run_tool(sandbox_root)
-    rc2 = run_tool(sandbox_root)
-    if rc2 != 0:
+    setup_record(sandbox_root, "job-f", "test-tool", "parked")
+    setup_record(sandbox_root, "job-f2", "test-tool", "promoted")
+    create_allowlist(sandbox_root, ["job-f"])
+    rc1, stdout1, _ = run_tool(sandbox_root, ["allow.txt"])
+    if rc1 != 0 or "CLOSED job-f test-tool successor=job-f2" not in stdout1:
+        return False
+    rc2, stdout2, _ = run_tool(sandbox_root, ["allow.txt"])
+    if rc2 != 0 or "CLOSED" in stdout2:
         return False
     jobs = get_current_jobs(sandbox_root)
-    record = jobs.get("job-idem-1")
+    record = jobs.get("job-f")
     if not record or record.get("status") != "promoted":
         return False
     history = record.get("history", [])
-    promoted_count = sum(
-        1 for h in history
-        if isinstance(h, dict) and h.get("to") == "promoted"
-    )
+    promoted_count = sum(1 for h in history if isinstance(h, dict) and h.get("to") == "promoted")
     return promoted_count == 1
+
+
+def case_no_op():
+    sandbox_root = build_sandbox(promoted=False)
+    setup_record(sandbox_root, "job-g", "test-tool", "parked")
+    setup_record(sandbox_root, "job-g2", "test-tool", "promoted")
+    create_allowlist(sandbox_root, ["job-g"])
+    rc, stdout, _ = run_tool(sandbox_root, ["allow.txt"])
+    if rc != 0:
+        return False
+    if "SKIP job-g tool-not-production" not in stdout:
+        return False
+    jobs = get_current_jobs(sandbox_root)
+    record = jobs.get("job-g")
+    return record is not None and record.get("status") == "parked"
+
+
+def case_earlier_generation_not_successor():
+    sandbox_root = build_sandbox(promoted=True)
+    setup_record(sandbox_root, "job-xr3", "test-tool", "parked")
+    setup_record(sandbox_root, "job-xr1", "test-tool", "promoted")
+    create_allowlist(sandbox_root, ["job-xr3"])
+    rc, stdout, _ = run_tool(sandbox_root, ["allow.txt"])
+    if rc != 0:
+        return False
+    if "SKIP job-xr3 no-promoted-successor-same-tool" not in stdout:
+        return False
+    if "CLOSED" in stdout:
+        return False
+    jobs = get_current_jobs(sandbox_root)
+    record = jobs.get("job-xr3")
+    return record is not None and record.get("status") == "parked"
 
 
 def case_tool_invokable():
     sandbox_root = build_sandbox(promoted=True)
-    setup_parked(sandbox_root, "job-invoke-1", "test-tool")
-    rc = run_tool(sandbox_root)
-    return rc == 0
+    rc, stdout, _ = run_tool(sandbox_root, ["--self-test"])
+    if rc != 0:
+        return False
+    return "ROOT=" in stdout
 
 
 def main():
     print("parked-row-closer battery starting")
-    must_names = ["real-closure", "no-op", "idempotent_second_run", "tool_invokable"]
+    must_names = ["allowlist-closure", "tierB-listed-skipped", "unlisted-untouched", "no-allowlist-closes-nothing", "empty-allowlist-closes-nothing", "idempotent_second_run", "no-op", "tool_invokable", "earlier-generation-not-successor"]
     try:
         sandbox = build_sandbox(promoted=True)
         compile((sandbox / "toolshop-backlog" / "toolshop_backlog.py").read_text(encoding="utf-8"), "toolshop_backlog.py", "exec")
         must_cases = [
-            ("real-closure", case_real_closure),
-            ("no-op", case_no_op),
+            ("allowlist-closure", case_allowlist_closure),
+            ("tierB-listed-skipped", case_tierB_listed_skipped),
+            ("unlisted-untouched", case_unlisted_untouched),
+            ("no-allowlist-closes-nothing", case_no_allowlist_closes_nothing),
+            ("empty-allowlist-closes-nothing", case_empty_allowlist_closes_nothing),
             ("idempotent_second_run", case_idempotent_second_run),
-            ("tool_invokable", case_tool_invokable)
+            ("no-op", case_no_op),
+            ("tool_invokable", case_tool_invokable),
+            ("earlier-generation-not-successor", case_earlier_generation_not_successor)
         ]
         all_must_pass = True
         for name, func in must_cases:
