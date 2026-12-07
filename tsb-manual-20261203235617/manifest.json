@@ -1,0 +1,13 @@
+{
+ "name": "tsb-manual-20261203235617",
+ "purpose": "Consumes structured boot-camp rejection reports for manual tsb candidates from the backlog and generates a complete born-terminable tool tree that deterministically replaces the previous repeated manual rework pattern. The tool ensures all gate requirements are met on the first pass by the consumer pipeline.",
+ "entry": "main.py",
+ "invoke": "python3 main.py <episode-id>",
+ "inputs": "boot camp rejection report containing the episode identifier, rejected candidate fingerprint, and list of failed gates",
+ "outputs": "rework charter, presence manifest, and supporting scripts that form the replacement tool",
+ "author_seat": "grok",
+ "replaces": "repeated maintenance-rework passes for boot-camp-rejected tsb-manual-20261203235617 candidates",
+ "destinations": [
+  "phone"
+ ]
+}
