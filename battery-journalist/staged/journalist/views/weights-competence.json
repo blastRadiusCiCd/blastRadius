@@ -1,0 +1,14 @@
+{
+  "id": "weights-competence",
+  "version": "1",
+  "ratified": "ladder-ratification-2026-11-29 \u00a78",
+  "description": "Extracts competence scores per actor and task-class from ACL events. No derivations; filter/project only.",
+  "filter": "kind == 'weight_update' and dimension == 'competence'",
+  "projection": [
+    "seat",
+    "task_class",
+    "competence",
+    "ts"
+  ],
+  "owner": "weights-updater"
+}
