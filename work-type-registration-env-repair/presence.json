@@ -1,57 +1,58 @@
 {
+ "tool": "work-type-registration-env-repair",
+ "version": 1,
+ "inventory_classes": [
+  "FleetToolPhoneHooks"
+ ],
  "artifacts": [
   {
    "id": "tool-tree",
    "kind": "directory",
-   "note": "the promoted tool tree for work-type-registration-env-repair (entry script + battery.py + wrappers); the home-node copy on ymfm is a factory-sync projection of this tree, hash-matched to the registry entry",
-   "own": true,
    "path": "{toolshop}/work-type-registration-env-repair",
+   "own": true,
+   "teardown": "remove",
    "rebuild": {
     "method": "payload"
    },
    "state_class": "disposable",
-   "teardown": "remove"
+   "note": "the tool's own payload tree"
   },
   {
    "id": "registry-entry",
    "kind": "shared_entry",
-   "note": "the toolshop REGISTRY.json entry for work-type-registration-env-repair; owned by the promotion pipeline, never hand-edited or torn down by this tool",
-   "own": false,
    "path": "{toolshop}/REGISTRY.json",
+   "own": false,
+   "teardown": "leave-inert",
    "rebuild": {
     "method": "none"
    },
    "state_class": "rides_along",
-   "teardown": "leave-inert"
+   "note": "the toolshop REGISTRY.json entry for this tool; owned by the promotion pipeline"
   },
   {
-   "id": "ymfm-tree",
+   "id": "home-projection",
    "kind": "directory",
-   "note": "home-node projection at /home/blast-radius/workspace/toolshop/work-type-registration-env-repair on ymfm, delivered by factory sync and hash-verified",
-   "own": false,
    "path": "{home}/workspace/toolshop/work-type-registration-env-repair",
+   "own": false,
+   "teardown": "leave-inert",
    "rebuild": {
     "method": "payload"
    },
    "state_class": "rides_along",
-   "teardown": "leave-inert"
+   "note": "home-node projection of the tool tree, delivered by factory sync"
   },
   {
-   "id": "generated-seed",
+   "id": "launch-env-repair-seed",
    "kind": "file",
-   "note": "the work-type seed JSON the tool writes into the caller's working directory at runtime; a disposable output, regenerated on each run",
+   "path": "{workspace}/work-type-launch-environment-repair.seed.json",
    "own": true,
-   "path": "{toolshop}/work-type-registration-env-repair/work-type-launch-environment-repair.seed.json",
+   "teardown": "archive",
+   "archive_to": "{workspace}/archives/launch-environment-repair.seed.json",
    "rebuild": {
     "method": "recreate"
    },
-   "state_class": "disposable",
-   "teardown": "remove"
+   "state_class": "archive_only",
+   "note": "launch environment repair work type seed — output the tool writes at runtime"
   }
- ],
- "inventory_classes": [
-  "FleetToolPhoneHooks"
- ],
- "tool": "work-type-registration-env-repair",
- "version": 1
+ ]
 }
