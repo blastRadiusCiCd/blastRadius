@@ -1,0 +1,13 @@
+{
+ "name": "tsb-g07",
+ "purpose": "Automates the conversion of boot camp rejection reports into structured rework charters. It parses the gate failure details from the report and populates a standardized template with the specific rejection fingerprint, failure classes, and remediation guidance. This eliminates the repeated manual rework pattern for tsb-g07 candidates by making the post-rejection processing deterministic and reproducible.",
+ "entry": "main.py",
+ "invoke": "python3 main.py <rejection_report.txt>",
+ "inputs": "Boot camp rejection report (text file) containing the detailed gate verdicts, failure taxonomy, and sandbox evidence",
+ "outputs": "rework-charter.json containing parsed rejection data, failed gates, primary failure class, and suggested remediation",
+ "author_seat": "grok",
+ "replaces": "repeated manual maintenance-rework passes on boot-camp-rejected tsb-g07 candidates",
+ "destinations": [
+  "phone"
+ ]
+}
