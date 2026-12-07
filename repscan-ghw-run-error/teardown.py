@@ -1,14 +1,26 @@
 #!/usr/bin/env python3
-"""Thin wrapper over the born-terminable engine (bt.py)."""
-
+"""Born-Terminable teardown for repscan-ghw-run-error — thin wrapper over the
+one engine (bt.py). Removes exactly what presence.json declares as owned; see
+born-terminable-STANDARD.md."""
+import os
 import subprocess
 import sys
-from pathlib import Path
+
+
+def locate_bt():
+    if os.environ.get("BT_ROOT"):
+        root = os.environ["BT_ROOT"]
+        return os.path.join(root, "workspace", "toolshop", "born-terminable", "bt.py")
+    d = os.path.dirname(os.path.abspath(__file__))
+    for _ in range(10):
+        candidate = os.path.join(d, "born-terminable", "bt.py")
+        if os.path.exists(candidate):
+            return candidate
+        d = os.path.dirname(d)
+    raise RuntimeError("bt.py not found")
+
 
 if __name__ == "__main__":
-    here = Path(__file__).resolve().parent
-    bt = here.parent / "born-terminable" / "bt.py"
-    if not bt.is_file():
-        bt = Path.home() / "workspace" / "toolshop" / "born-terminable" / "bt.py"
-    r = subprocess.run([sys.executable, str(bt), "teardown", str(here)])
-    sys.exit(r.returncode)
+    bt = locate_bt()
+    here = os.path.dirname(os.path.abspath(__file__))
+    sys.exit(subprocess.call([sys.executable, bt, "teardown", here]))
