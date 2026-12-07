@@ -1,0 +1,5 @@
+{
+  "job_id": "forge-batt-stop-lint-20261207",
+  "script": "jobs/battery-stop-lint.py",
+  "nonce": "1-2026-12-07T02:30:46+00:00"
+}
