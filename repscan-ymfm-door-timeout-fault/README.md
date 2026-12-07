@@ -12,4 +12,4 @@ Instead of re-performing those probe/check/fault-handling passes, pipe the relev
 cat excerpt.log | python3 entry.py
 ```
 
-Part of the repetition-scanner family. Author actor: grok. Destination: phone.
+Part of the repetition-scanner family. Author seat: grok. Destination: phone.
