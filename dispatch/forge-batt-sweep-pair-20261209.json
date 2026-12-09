@@ -1,0 +1,5 @@
+{
+  "job_id": "forge-batt-sweep-pair-20261209",
+  "script": "jobs/battery-sweep-pair.py",
+  "nonce": "1-2026-12-09T03:10:48+00:00"
+}
