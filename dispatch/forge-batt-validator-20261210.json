@@ -1,0 +1,5 @@
+{
+  "job_id": "forge-batt-validator-20261210",
+  "script": "jobs/battery-validator.py",
+  "nonce": "1-2026-12-10T03:15:30+00:00"
+}
