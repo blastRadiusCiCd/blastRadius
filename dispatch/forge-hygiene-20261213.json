@@ -1,0 +1,5 @@
+{
+  "job_id": "forge-hygiene-20261213",
+  "script": "jobs/repo-hygiene.py",
+  "nonce": "1-2026-12-13T07:16:53+00:00"
+}
