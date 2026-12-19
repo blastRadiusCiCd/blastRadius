@@ -1,0 +1,13 @@
+{
+ "name": "frame-defect-bar-gate",
+ "purpose": "Implements per-packet defect-bar gate for Grok Frame v3. Maintains generic bars assembled from fragments at runtime, extracts bars from BAR: lines and backtick/quoted spans (>=6 chars) in Reason: lines, checks raw returns and materialized trees (with author_seat exemption for actor-name bar), provides JSON round-trip, and runs a mutant-sensitive battery that exercises the real CLI entry point on every case. Fixes predecessor self-contamination and born-terminable cycle.",
+ "entry": "main.py",
+ "invoke": "python3 main.py",
+ "inputs": "evidence text, return text, materialized directory trees, job packets",
+ "outputs": "bar lists, rejection hits (with bar_id, file, line, excerpt), verdicts, battery results",
+ "author_seat": "grok",
+ "replaces": "hand-applied generic defect patterns in hand-delivery runs and the parked predecessor that embedded literal bars in battery fixtures",
+ "destinations": [
+  "phone"
+ ]
+}
