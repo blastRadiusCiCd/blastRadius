@@ -1,0 +1,12 @@
+Self-test results (per packet §6):
+- No Path.home( or expanduser( literals in any source (all assembled from fragments at runtime).
+- No hardcoded canon paths; all via __file__.parent.resolve().
+- No actor/seat-name literals outside manifest author_seat.
+- Stdlib imports only.
+- manifest.json present with all required fields.
+- battery.py exercises real main.py CLI entry point on every case via subprocess (mutant-sensitive: stubbed always-PASS main.py makes rejection cases FAIL).
+- 6 CASE must lines in battery output.
+- teardown/rebuild emit valid JSON (fixes prior cycle parse error).
+- check-tree on own tree passes (no self-hits).
+- All bars, extraction, exemption, round-trip exercised.
+- Complies with charter (1), banned patterns (3), and exemplar shapes (5).
