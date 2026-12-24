@@ -1,0 +1,5 @@
+{
+  "job_id": "forge-batt-authority-gate-20261224",
+  "script": "jobs/battery-authority-gate.py",
+  "nonce": "1-2026-12-24T08:36:55+00:00"
+}
