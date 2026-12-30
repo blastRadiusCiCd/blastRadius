@@ -1,0 +1,5 @@
+{
+  "job_id": "forge-batt-governor-20261230",
+  "script": "jobs/battery-governor.py",
+  "nonce": "1-2026-12-30T09:31:57+00:00"
+}
