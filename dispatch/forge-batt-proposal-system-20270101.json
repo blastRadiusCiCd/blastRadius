@@ -1,0 +1,5 @@
+{
+  "job_id": "forge-batt-proposal-system-20270101",
+  "script": "jobs/battery-proposal-system.py",
+  "nonce": "1-2027-01-01T12:16:32+00:00"
+}
