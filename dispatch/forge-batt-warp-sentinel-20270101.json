@@ -1,0 +1,5 @@
+{
+  "job_id": "forge-batt-warp-sentinel-20270101",
+  "script": "jobs/battery-warp-sentinel.py",
+  "nonce": "1-2027-01-01T06:20:21+00:00"
+}
